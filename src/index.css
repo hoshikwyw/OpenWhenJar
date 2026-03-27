@@ -1,0 +1,166 @@
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&family=Kalam:wght@300;400;700&family=Indie+Flower&family=Pacifico&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  --font-heading: 'Dancing Script', cursive;
+  --font-body: 'Kalam', cursive;
+  --font-note: 'Indie Flower', cursive;
+  --font-logo: 'Pacifico', cursive;
+
+  --color-cream: #FFF5E4;
+  --color-blush: #F4B6C2;
+  --color-dusty-rose: #D4818A;
+  --color-lavender: #E8D5E0;
+  --color-peach: #FFE0CC;
+  --color-gold: #D4A574;
+  --color-taupe: #B8A9A0;
+  --color-plum: #6B4C5A;
+  --color-night: #2D2438;
+  --color-sage: #B5C5A3;
+  --color-soft-pink: #FCEEF1;
+  --color-warm-white: #FFFAF5;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--color-cream);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Floating animation for jar elements */
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  25% { transform: translateY(-8px) rotate(5deg); }
+  50% { transform: translateY(-15px) rotate(-3deg); }
+  75% { transform: translateY(-5px) rotate(2deg); }
+}
+
+@keyframes float-delayed {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  33% { transform: translateY(-12px) rotate(-5deg); }
+  66% { transform: translateY(-6px) rotate(4deg); }
+}
+
+@keyframes wiggle {
+  0%, 100% { transform: rotate(0deg); }
+  15% { transform: rotate(-3deg); }
+  30% { transform: rotate(3deg); }
+  45% { transform: rotate(-2deg); }
+  60% { transform: rotate(2deg); }
+  75% { transform: rotate(-1deg); }
+}
+
+@keyframes glow-pulse {
+  0%, 100% { filter: drop-shadow(0 0 8px rgba(244, 182, 194, 0.4)); }
+  50% { filter: drop-shadow(0 0 20px rgba(244, 182, 194, 0.8)); }
+}
+
+@keyframes sparkle {
+  0%, 100% { opacity: 0; transform: scale(0) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1) rotate(180deg); }
+}
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(30px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes lid-open {
+  0% { transform: translateY(0) rotate(0deg); }
+  40% { transform: translateY(-20px) rotate(-15deg); }
+  100% { transform: translateY(-10px) rotate(-8deg); }
+}
+
+@keyframes heart-beat {
+  0%, 100% { transform: scale(1); }
+  15% { transform: scale(1.15); }
+  30% { transform: scale(1); }
+  45% { transform: scale(1.1); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Cute floating hearts rising up */
+@keyframes heart-rise {
+  0% { opacity: 0; transform: translateY(0) scale(0) rotate(0deg); }
+  10% { opacity: 1; transform: scale(1); }
+  90% { opacity: 0.8; }
+  100% { opacity: 0; transform: translateY(-100vh) scale(0.5) rotate(25deg); }
+}
+
+/* Gentle sway left-right */
+@keyframes sway {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(15px); }
+  75% { transform: translateX(-15px); }
+}
+
+/* Twinkle stars */
+@keyframes twinkle {
+  0%, 100% { opacity: 0.2; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+/* Bounce in entrance */
+@keyframes bounce-in {
+  0% { opacity: 0; transform: scale(0.3); }
+  50% { opacity: 1; transform: scale(1.08); }
+  70% { transform: scale(0.95); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+/* Butterfly flutter path */
+@keyframes butterfly {
+  0% { transform: translate(0, 0) rotate(0deg) scale(1); }
+  15% { transform: translate(30px, -20px) rotate(10deg) scale(1.05); }
+  30% { transform: translate(10px, -50px) rotate(-5deg) scale(0.95); }
+  45% { transform: translate(50px, -30px) rotate(15deg) scale(1.1); }
+  60% { transform: translate(20px, -60px) rotate(-10deg) scale(1); }
+  75% { transform: translate(60px, -40px) rotate(5deg) scale(0.95); }
+  90% { transform: translate(30px, -80px) rotate(-8deg) scale(1.05); }
+  100% { transform: translate(0, -100px) rotate(0deg) scale(0); opacity: 0; }
+}
+
+/* Confetti pop */
+@keyframes confetti-fall {
+  0% { opacity: 1; transform: translateY(0) rotate(0deg); }
+  100% { opacity: 0; transform: translateY(120px) rotate(720deg); }
+}
+
+/* Pulse glow for the jar after open */
+@keyframes jar-breathe {
+  0%, 100% { filter: drop-shadow(0 0 15px rgba(244, 182, 194, 0.4)); }
+  50% { filter: drop-shadow(0 0 30px rgba(244, 182, 194, 0.7)) drop-shadow(0 0 60px rgba(212, 165, 116, 0.3)); }
+}
+
+/* Gentle text shimmer */
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+/* Music note bounce */
+@keyframes note-dance {
+  0%, 100% { transform: translateY(0) rotate(-10deg); }
+  25% { transform: translateY(-8px) rotate(5deg); }
+  50% { transform: translateY(-3px) rotate(-5deg); }
+  75% { transform: translateY(-10px) rotate(10deg); }
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-blush);
+  border-radius: 3px;
+}
