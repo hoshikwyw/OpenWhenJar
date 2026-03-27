@@ -1,16 +1,123 @@
-# React + Vite
+# Open When... Jar
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A digital "Open When" letter jar for your long-distance partner. Tap the jar, pick a mood, and read a heartfelt message written just for them. Built with React, Tailwind CSS, and a lot of love.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Interactive jar** - Tap to open with lid animation, confetti burst, and glowing pulse
+- **10 mood categories** - "Open when you need a hug", "...you're feeling sad", "...you need a laugh", and more
+- **Multiple messages per mood** - Shuffle through different messages each time
+- **Photo & voice note support** - Attach photos and audio recordings to any message
+- **Ambient sounds** - 7 built-in sounds: Rain, Ocean Waves, Lofi Chords, Lullaby (music box), Fireplace, Bird Song, and Wind Chimes
+- **"I Was Here" heart ping** - Send a notification to your partner via Discord webhook
+- **Countdown timer** - Live countdown to your next date or anniversary
+- **Time-based greetings** - Morning, afternoon, evening, and late-night messages
+- **Floating particles** - Hearts, butterflies, sparkles, and bubbles drift across the background
+- **Cute animations** - Shimmer text, bouncy cards, breathing glow, staggered entrances
+- **Mobile-first** - Responsive design that works beautifully on phones
 
-## React Compiler
+## Quick Start
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+npm install
+npm run dev
+```
 
-## Expanding the ESLint configuration
+Open [http://localhost:5173](http://localhost:5173) in your browser.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Customize It
+
+All personalization lives in a single file: **`src/data/messages.js`**
+
+### Set her name
+
+```js
+export const PARTNER_NAME = "Babe";
+```
+
+### Set your countdown date
+
+```js
+export const COUNTDOWN_DATE = "2025-08-14";
+export const COUNTDOWN_LABEL = "until our next adventure";
+```
+
+### Add your own messages
+
+Each category has a `messages` array. Add as many as you want:
+
+```js
+{
+  text: "Your heartfelt message here...",
+  photo: "/photos/your-photo.jpg",   // optional
+  audio: "/audio/your-voice.mp3",    // optional
+  note: "A little post-it note",     // optional
+}
+```
+
+### Add photos and voice notes
+
+1. Place images in `public/photos/`
+2. Place audio files in `public/audio/`
+3. Reference them in your messages as `/photos/filename.jpg` and `/audio/filename.mp3`
+
+### Set up the heart ping (optional)
+
+To get a Discord notification when she opens the jar:
+
+1. Go to your Discord server
+2. Channel Settings > Integrations > Webhooks
+3. Create a webhook and copy the URL
+4. Paste it in `messages.js`:
+
+```js
+export const WEBHOOK_URL = "https://discord.com/api/webhooks/...";
+```
+
+## Deploy
+
+Build for production:
+
+```bash
+npm run build
+```
+
+The `dist/` folder is ready to deploy to any static host:
+
+- **Vercel** - `npx vercel`
+- **Netlify** - Drag and drop the `dist` folder
+- **GitHub Pages** - Push `dist` to a `gh-pages` branch
+
+## Tech Stack
+
+- [React 19](https://react.dev/) - UI framework
+- [Vite 8](https://vite.dev/) - Build tool
+- [Tailwind CSS 4](https://tailwindcss.com/) - Styling
+- Web Audio API - Ambient sounds (no external audio files needed)
+
+## Project Structure
+
+```
+src/
+  components/
+    JarSvg.jsx          # Animated SVG jar with floating items inside
+    Greeting.jsx         # Time-based greeting with shimmer text
+    MoodTags.jsx         # Mood category grid with bounce-in cards
+    MessageModal.jsx     # Message display with photo/audio support
+    AmbientToggle.jsx    # Sound picker with 7 generated ambient sounds
+    HeartPing.jsx        # "I was here" button with Discord webhook
+    Countdown.jsx        # Live countdown timer
+    FloatingParticles.jsx # Background hearts and sparkles
+    ConfettiBurst.jsx    # Confetti explosion on jar open
+  data/
+    messages.js          # All your messages and configuration
+  index.css              # Animations and theme colors
+  App.jsx                # Main app layout
+public/
+  photos/                # Your photos go here
+  audio/                 # Your voice notes go here
+```
+
+## License
+
+Made with love. Use it however you want.
