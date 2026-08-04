@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { useAudioUnlock, useSound } from './hooks/useSound'
 import Greeting from './components/Greeting'
 import JarSvg from './components/JarSvg'
@@ -11,14 +11,24 @@ import FloatingParticles from './components/FloatingParticles'
 import ConfettiBurst from './components/ConfettiBurst'
 import SoundToggle from './components/SoundToggle'
 
+/** Lets the lid finish lifting before the mood grid slides in. */
+const MOODS_REVEAL_DELAY_MS = 600
+
 function App() {
   const [selectedCategory, setSelectedCategory] = useState(null)
   const [jarOpen, setJarOpen] = useState(false)
   const [showMoods, setShowMoods] = useState(false)
   const [confettiKey, setConfettiKey] = useState(0)
+
+  const revealTimerRef = useRef(null)
   const { play } = useSound()
 
   useAudioUnlock()
+
+  useEffect(() => () => clearTimeout(revealTimerRef.current), [])
+
+  // Stable so the modal's focus-trap effect does not re-run on every render.
+  const handleCloseModal = useCallback(() => setSelectedCategory(null), [])
 
   const handleJarClick = () => {
     if (jarOpen) {
@@ -28,21 +38,12 @@ function App() {
 
     play('jarOpen')
     setJarOpen(true)
-    setConfettiKey((k) => k + 1)
-    setTimeout(() => setShowMoods(true), 600)
-  }
-
-  const handleMoodSelect = (category) => {
-    setSelectedCategory(category)
-  }
-
-  const handleCloseModal = () => {
-    setSelectedCategory(null)
+    setConfettiKey((key) => key + 1)
+    revealTimerRef.current = setTimeout(() => setShowMoods(true), MOODS_REVEAL_DELAY_MS)
   }
 
   return (
     <div className="min-h-screen bg-cream flex flex-col items-center justify-start py-6 px-4 relative overflow-x-hidden">
-      {/* Background floating hearts & sparkles */}
       <FloatingParticles active />
 
       {/* Sound controls */}
@@ -53,23 +54,17 @@ function App() {
 
       <ConfettiBurst trigger={confettiKey} />
 
-      <div className="animate-[bounce-in_0.8s_ease-out] relative z-10">
+      <header className="animate-[bounce-in_0.8s_ease-out] relative z-10">
         <Greeting />
-      </div>
+      </header>
 
-      <div className="flex-1 flex flex-col items-center justify-center gap-6 w-full max-w-lg relative z-10">
-        {/* Jar with breathing glow after open */}
+      <main className="flex-1 flex flex-col items-center justify-center gap-6 w-full max-w-lg relative z-10">
+        {/* The jar keeps a soft breathing glow once it has been opened */}
         <div
           className="transition-all duration-700"
-          style={{
-            animation: jarOpen ? 'jar-breathe 3s ease-in-out infinite' : 'none',
-          }}
+          style={{ animation: jarOpen ? 'jar-breathe 3s ease-in-out infinite' : 'none' }}
         >
-          <JarSvg
-            isGlowing={jarOpen}
-            isOpen={jarOpen}
-            onClick={handleJarClick}
-          />
+          <JarSvg isGlowing={jarOpen} isOpen={jarOpen} onClick={handleJarClick} />
         </div>
 
         {!showMoods && (
@@ -82,10 +77,7 @@ function App() {
 
         {showMoods && (
           <div className="animate-[bounce-in_0.5s_ease-out] w-full">
-            <MoodTags
-              onSelect={handleMoodSelect}
-              selectedId={selectedCategory?.id}
-            />
+            <MoodTags onSelect={setSelectedCategory} selectedId={selectedCategory?.id} />
           </div>
         )}
 
@@ -94,10 +86,11 @@ function App() {
         <div className="pb-6">
           <HeartPing />
         </div>
-      </div>
+      </main>
 
       {selectedCategory && (
         <MessageModal
+          key={selectedCategory.id}
           category={selectedCategory}
           onClose={handleCloseModal}
         />

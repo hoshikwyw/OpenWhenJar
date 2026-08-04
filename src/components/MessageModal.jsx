@@ -1,49 +1,80 @@
-import { useState, useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { useModalA11y } from "../hooks/useModalA11y";
 import { useSound } from "../hooks/useSound";
+import { randomBetween } from "../lib/random";
+
+const CLOSE_ANIMATION_MS = 300;
+
+/**
+ * Bar heights for the voice-note waveform.
+ *
+ * Fixed at module load: these used to be randomised during render, so the
+ * whole waveform reshuffled every time playback was toggled.
+ */
+const WAVEFORM_BARS = Array.from({ length: 20 }, (_, i) => randomBetween(i + 1, 8, 24));
 
 export default function MessageModal({ category, onClose }) {
-  const { play } = useSound();
   const [messageIndex, setMessageIndex] = useState(() =>
-    Math.floor(Math.random() * category.messages.length)
+    Math.floor(Math.random() * category.messages.length),
   );
   const [isVisible, setIsVisible] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
+
   const audioRef = useRef(null);
+  const dialogRef = useRef(null);
+  const closeTimerRef = useRef(null);
+  const { play } = useSound();
 
   const message = category.messages[messageIndex];
+  const titleId = `mood-${category.id}-title`;
 
   useEffect(() => {
-    requestAnimationFrame(() => setIsVisible(true));
-    document.body.style.overflow = "hidden";
+    const frame = requestAnimationFrame(() => setIsVisible(true));
     return () => {
-      document.body.style.overflow = "";
+      cancelAnimationFrame(frame);
+      clearTimeout(closeTimerRef.current);
     };
   }, []);
 
-  const handleClose = () => {
+  const handleClose = useCallback(() => {
+    // Guard against double-dismissal (Escape while the backdrop click lands).
+    if (closeTimerRef.current) return;
+
     play("close");
     setIsVisible(false);
-    setTimeout(onClose, 300);
-  };
+    closeTimerRef.current = setTimeout(onClose, CLOSE_ANIMATION_MS);
+  }, [onClose, play]);
+
+  useModalA11y(dialogRef, handleClose);
 
   const handleShuffle = () => {
+    if (category.messages.length < 2) return;
+
     play("shuffle");
-    let next;
-    do {
-      next = Math.floor(Math.random() * category.messages.length);
-    } while (next === messageIndex && category.messages.length > 1);
-    setMessageIndex(next);
+    setMessageIndex((current) => {
+      let next = current;
+      while (next === current) {
+        next = Math.floor(Math.random() * category.messages.length);
+      }
+      return next;
+    });
   };
 
   const toggleAudio = () => {
-    if (!audioRef.current) return;
+    const audio = audioRef.current;
+    if (!audio) return;
+
     play("tap");
     if (isPlaying) {
-      audioRef.current.pause();
+      audio.pause();
+      setIsPlaying(false);
     } else {
-      audioRef.current.play();
+      // play() rejects if the browser blocks it — keep the icon truthful.
+      audio.play().then(
+        () => setIsPlaying(true),
+        () => setIsPlaying(false),
+      );
     }
-    setIsPlaying(!isPlaying);
   };
 
   return (
@@ -54,32 +85,37 @@ export default function MessageModal({ category, onClose }) {
       onClick={handleClose}
     >
       <div
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={titleId}
+        tabIndex={-1}
+        onClick={(event) => event.stopPropagation()}
+        style={{ animation: isVisible ? "slide-up 0.4s ease-out" : "none" }}
         className={`
           relative w-full max-w-sm sm:max-w-md
           bg-warm-white rounded-3xl
           shadow-2xl border border-blush/30
-          overflow-hidden
+          overflow-hidden focus:outline-none
           transition-all duration-300
           ${isVisible ? "opacity-100 scale-100" : "opacity-0 scale-90"}
         `}
-        onClick={(e) => e.stopPropagation()}
-        style={{ animation: isVisible ? "slide-up 0.4s ease-out" : "none" }}
       >
-        {/* Header band */}
-        <div
-          className={`${category.color} px-5 py-4 flex items-center justify-between`}
-        >
-          <div className="flex items-center gap-2">
-            <span className="text-2xl">{category.emoji}</span>
-            <h3
-              className={`font-heading text-lg sm:text-xl ${category.textColor}`}
-            >
+        {/* Header */}
+        <div className={`${category.color} px-5 py-4 flex items-center justify-between gap-3`}>
+          <div className="flex items-center gap-2 min-w-0">
+            <span className="text-2xl shrink-0" aria-hidden="true">
+              {category.emoji}
+            </span>
+            <h3 id={titleId} className={`font-heading text-lg sm:text-xl ${category.textColor}`}>
               {category.label.replace("Open when... ", "")}
             </h3>
           </div>
           <button
+            type="button"
             onClick={handleClose}
-            className={`${category.textColor} hover:opacity-70 transition-opacity text-xl font-bold w-8 h-8 flex items-center justify-center rounded-full hover:bg-white/20`}
+            aria-label="Close message"
+            className={`${category.textColor} shrink-0 w-8 h-8 flex items-center justify-center rounded-full text-xl font-bold transition-opacity hover:opacity-70 hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-current`}
           >
             ×
           </button>
@@ -87,107 +123,72 @@ export default function MessageModal({ category, onClose }) {
 
         {/* Content */}
         <div className="p-5 sm:p-6 space-y-4 max-h-[65vh] overflow-y-auto">
-          {/* Photo area */}
           {message.photo && (
             <div className="rounded-2xl overflow-hidden shadow-md">
-              <img
-                src={message.photo}
-                alt="Memory"
-                className="w-full h-40 sm:h-48 object-cover"
-              />
+              <img src={message.photo} alt="A memory of us" loading="lazy" className="w-full h-40 sm:h-48 object-cover" />
             </div>
           )}
 
-          {/* Voice note */}
           {message.audio && (
             <div className="flex items-center gap-3 bg-cream rounded-xl p-3">
               <button
+                type="button"
                 onClick={toggleAudio}
-                className="w-10 h-10 rounded-full bg-blush flex items-center justify-center text-white hover:bg-dusty-rose transition-colors shrink-0"
+                aria-label={isPlaying ? "Pause voice note" : "Play voice note"}
+                className="w-10 h-10 shrink-0 rounded-full bg-blush flex items-center justify-center text-white transition-colors hover:bg-dusty-rose focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plum"
               >
-                {isPlaying ? (
-                  <svg
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="currentColor"
-                  >
-                    <rect x="6" y="4" width="4" height="16" rx="1" />
-                    <rect x="14" y="4" width="4" height="16" rx="1" />
-                  </svg>
-                ) : (
-                  <svg
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="currentColor"
-                  >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  {isPlaying ? (
+                    <>
+                      <rect x="6" y="4" width="4" height="16" rx="1" />
+                      <rect x="14" y="4" width="4" height="16" rx="1" />
+                    </>
+                  ) : (
                     <polygon points="5,3 19,12 5,21" />
-                  </svg>
-                )}
+                  )}
+                </svg>
               </button>
-              <div className="flex-1">
-                <p className="font-body text-xs text-taupe">
-                  🎤 Voice note from me
-                </p>
-                <div className="flex gap-0.5 mt-1">
-                  {[...Array(20)].map((_, i) => (
+
+              <div className="flex-1 min-w-0">
+                <p className="font-body text-xs text-taupe">🎤 Voice note from me</p>
+                <div className="flex gap-0.5 mt-1" aria-hidden="true">
+                  {WAVEFORM_BARS.map((height, i) => (
                     <div
                       key={i}
-                      className="w-1 rounded-full bg-blush/60"
-                      style={{
-                        height: `${8 + Math.random() * 16}px`,
-                        opacity: isPlaying ? 1 : 0.5,
-                        transition: "opacity 0.3s",
-                      }}
+                      className="w-1 rounded-full bg-blush/60 transition-opacity duration-300"
+                      style={{ height: `${height}px`, opacity: isPlaying ? 1 : 0.5 }}
                     />
                   ))}
                 </div>
               </div>
-              <audio
-                ref={audioRef}
-                src={message.audio}
-                onEnded={() => setIsPlaying(false)}
-              />
+
+              <audio ref={audioRef} src={message.audio} onEnded={() => setIsPlaying(false)} />
             </div>
           )}
 
-          {/* Main message - handwritten style */}
+          {/* The letter itself */}
           <div className="bg-cream/70 rounded-2xl p-4 sm:p-5 border border-gold/20">
-            <p className="font-note text-base sm:text-lg text-plum leading-relaxed">
-              {message.text}
-            </p>
+            <p className="font-note text-base sm:text-lg text-plum leading-relaxed">{message.text}</p>
           </div>
 
-          {/* Post-it note */}
           {message.note && (
-            <div
-              className="relative bg-peach/60 rounded-lg p-3 sm:p-4 shadow-sm ml-4"
-              style={{ transform: "rotate(-1deg)" }}
-            >
-              <div className="absolute -top-2 left-6 w-8 h-3 bg-gold/30 rounded-sm" />
-              <p className="font-note text-sm text-plum/80 italic">
-                — {message.note}
-              </p>
+            <div className="relative bg-peach/60 rounded-lg p-3 sm:p-4 shadow-sm ml-4" style={{ transform: "rotate(-1deg)" }}>
+              {/* Strip of tape holding the note on */}
+              <div className="absolute -top-2 left-6 w-8 h-3 bg-gold/30 rounded-sm" aria-hidden="true" />
+              <p className="font-note text-sm text-plum/80 italic">— {message.note}</p>
             </div>
           )}
         </div>
 
         {/* Footer */}
-        <div className="px-5 py-3 border-t border-blush/20 flex items-center justify-between bg-soft-pink/30">
+        <div className="px-5 py-3 border-t border-blush/20 flex items-center justify-between gap-3 bg-soft-pink/30">
           <button
+            type="button"
             onClick={handleShuffle}
-            className="flex items-center gap-2 text-taupe hover:text-plum transition-colors font-body text-sm"
+            disabled={category.messages.length < 2}
+            className="flex items-center gap-2 font-body text-sm text-taupe transition-colors hover:text-plum disabled:opacity-40 disabled:hover:text-taupe focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plum rounded"
           >
-            <svg
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-            >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
               <polyline points="16 3 21 3 21 8" />
               <line x1="4" y1="20" x2="21" y2="3" />
               <polyline points="21 16 21 21 16 21" />
@@ -196,7 +197,7 @@ export default function MessageModal({ category, onClose }) {
             </svg>
             Another message
           </button>
-          <span className="text-xs text-taupe/60 font-body">
+          <span className="text-xs text-taupe/60 font-body whitespace-nowrap">
             {messageIndex + 1} of {category.messages.length}
           </span>
         </div>

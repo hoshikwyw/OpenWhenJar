@@ -1,14 +1,25 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { WEBHOOK_URL } from "../data/messages";
 import { useSound } from "../hooks/useSound";
 
+const ANIMATION_MS = 1500;
+const RESET_MS = 6000;
+
+/**
+ * "I was here" button — optionally pings a Discord webhook, and always plays
+ * the animation so it feels the same whether or not a webhook is configured.
+ */
 export default function HeartPing() {
   const [sent, setSent] = useState(false);
-  const [animate, setAnimate] = useState(false);
+  const [isSending, setIsSending] = useState(false);
+  const timersRef = useRef([]);
   const { play } = useSound();
 
+  // Clear any pending timers so state is never set after unmount.
+  useEffect(() => () => timersRef.current.forEach(clearTimeout), []);
+
   const sendPing = async () => {
-    setAnimate(true);
+    setIsSending(true);
     play("heart");
 
     if (WEBHOOK_URL) {
@@ -21,53 +32,47 @@ export default function HeartPing() {
           }),
         });
       } catch {
-        // Silent fail — the animation is the important part
+        // Silent fail — the gesture matters more than the delivery receipt.
       }
     }
 
-    setTimeout(() => {
-      setSent(true);
-      setAnimate(false);
-    }, 1500);
-
-    // Reset after 5 seconds so she can send again
-    setTimeout(() => setSent(false), 6000);
+    timersRef.current = [
+      setTimeout(() => {
+        setSent(true);
+        setIsSending(false);
+      }, ANIMATION_MS),
+      // Reset so it can be sent again later.
+      setTimeout(() => setSent(false), RESET_MS),
+    ];
   };
 
   return (
     <button
+      type="button"
       onClick={sendPing}
-      disabled={animate}
+      disabled={isSending}
+      title="Let them know you're here"
       className={`
         group relative
         flex items-center gap-2
         px-4 py-2 rounded-full
         font-body text-sm
         transition-all duration-300
-        ${
-          sent
-            ? "bg-blush/20 text-dusty-rose"
-            : "bg-white/60 text-taupe hover:bg-blush/10 hover:text-plum"
-        }
+        ${sent ? "bg-blush/20 text-dusty-rose" : "bg-white/60 text-taupe hover:bg-blush/10 hover:text-plum"}
         backdrop-blur-sm border border-blush/20
-        active:scale-95
+        active:scale-95 disabled:cursor-default
+        focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plum focus-visible:ring-offset-2 focus-visible:ring-offset-cream
       `}
-      title="Let them know you're here"
     >
       <span
-        className={`text-lg ${animate ? "animate-[heart-beat_0.6s_ease-in-out_infinite]" : ""}`}
-        style={{ display: "inline-block" }}
+        aria-hidden="true"
+        className={`inline-block text-lg ${isSending ? "animate-[heart-beat_0.6s_ease-in-out_infinite]" : ""}`}
       >
         {sent ? "💗" : "🤍"}
       </span>
-      <span className="text-xs sm:text-sm">
-        {sent ? "They know you're here!" : "I was here"}
-      </span>
+      <span className="text-xs sm:text-sm">{sent ? "They know you're here!" : "I was here"}</span>
 
-      {/* Ripple effect */}
-      {animate && (
-        <span className="absolute inset-0 rounded-full border-2 border-blush animate-ping" />
-      )}
+      {isSending && <span className="absolute inset-0 rounded-full border-2 border-blush animate-ping" aria-hidden="true" />}
     </button>
   );
 }

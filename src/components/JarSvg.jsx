@@ -1,6 +1,8 @@
 import { useState } from "react";
+import { randomBetween } from "../lib/random";
 
-const floatingItems = [
+/** Contents drifting inside the jar. Coordinates are in the 100x130 viewBox. */
+const FLOATING_ITEMS = [
   { type: "heart", x: 25, y: 40, size: 14, delay: 0, duration: 4 },
   { type: "star", x: 55, y: 30, size: 12, delay: 0.5, duration: 5 },
   { type: "heart", x: 70, y: 55, size: 10, delay: 1, duration: 3.5 },
@@ -11,16 +13,36 @@ const floatingItems = [
   { type: "paper", x: 50, y: 60, size: 12, delay: 1.2, duration: 5 },
 ];
 
+/** Size at which an item renders at its natural scale. */
+const BASE_SIZE = 12;
+
+/** Outline of the jar body, shared by the silhouette and the interior clip. */
+const JAR_BODY_PATH =
+  "M25,28 C20,35 18,45 18,55 L18,105 C18,115 25,120 50,120 C75,120 82,115 82,105 L82,55 C82,45 80,35 75,28 Z";
+
+/**
+ * Sparkles shown around the jar once it is open.
+ *
+ * Computed once at module load rather than per render — previously these
+ * re-rolled their position on every render, making them twitch.
+ */
+const SPARKLES = Array.from({ length: 6 }, (_, i) => ({
+  id: i,
+  style: {
+    top: `${randomBetween(i * 7 + 1, 15, 85)}%`,
+    left: `${randomBetween(i * 7 + 2, 10, 90)}%`,
+    fontSize: `${randomBetween(i * 7 + 3, 8, 16)}px`,
+    animation: `sparkle ${randomBetween(i * 7 + 4, 1.5, 2.5)}s ease-in-out ${i * 0.3}s infinite`,
+  },
+}));
+
 function FloatingHeart({ x, y, size, delay, duration }) {
+  const s = size / BASE_SIZE;
+
   return (
-    <g
-      style={{
-        animation: `float ${duration}s ease-in-out ${delay}s infinite`,
-        transformOrigin: `${x}% ${y}%`,
-      }}
-    >
+    <g style={{ animation: `float ${duration}s ease-in-out ${delay}s infinite`, transformOrigin: `${x}% ${y}%` }}>
       <path
-        d={`M${x},${y + 2} C${x - 3},${y - 2} ${x - 6},${y + 2} ${x},${y + 6} C${x + 6},${y + 2} ${x + 3},${y - 2} ${x},${y + 2}Z`}
+        d={`M${x},${y + 2 * s} C${x - 3 * s},${y - 2 * s} ${x - 6 * s},${y + 2 * s} ${x},${y + 6 * s} C${x + 6 * s},${y + 2 * s} ${x + 3 * s},${y - 2 * s} ${x},${y + 2 * s}Z`}
         fill="#F4B6C2"
         opacity="0.7"
         style={{ filter: "blur(0.3px)" }}
@@ -31,13 +53,9 @@ function FloatingHeart({ x, y, size, delay, duration }) {
 
 function FloatingStar({ x, y, size, delay, duration }) {
   const s = size / 3;
+
   return (
-    <g
-      style={{
-        animation: `float-delayed ${duration}s ease-in-out ${delay}s infinite`,
-        transformOrigin: `${x}% ${y}%`,
-      }}
-    >
+    <g style={{ animation: `float-delayed ${duration}s ease-in-out ${delay}s infinite`, transformOrigin: `${x}% ${y}%` }}>
       <polygon
         points={`${x},${y - s} ${x + s * 0.4},${y - s * 0.3} ${x + s},${y - s * 0.3} ${x + s * 0.5},${y + s * 0.2} ${x + s * 0.7},${y + s} ${x},${y + s * 0.5} ${x - s * 0.7},${y + s} ${x - s * 0.5},${y + s * 0.2} ${x - s},${y - s * 0.3} ${x - s * 0.4},${y - s * 0.3}`}
         fill="#D4A574"
@@ -48,56 +66,51 @@ function FloatingStar({ x, y, size, delay, duration }) {
 }
 
 function FloatingPaper({ x, y, size, delay, duration }) {
+  const s = size / BASE_SIZE;
+  const rotation = `rotate(${delay * 15}, ${x}, ${y})`;
+
   return (
-    <g
-      style={{
-        animation: `float ${duration}s ease-in-out ${delay}s infinite`,
-        transformOrigin: `${x}% ${y}%`,
-      }}
-    >
+    <g style={{ animation: `float ${duration}s ease-in-out ${delay}s infinite`, transformOrigin: `${x}% ${y}%` }}>
       <rect
-        x={x - 3}
-        y={y - 2}
-        width={6}
-        height={5}
+        x={x - 3 * s}
+        y={y - 2 * s}
+        width={6 * s}
+        height={5 * s}
         rx={0.5}
         fill="#FFE0CC"
         opacity="0.7"
-        transform={`rotate(${delay * 15}, ${x}, ${y})`}
+        transform={rotation}
       />
-      <line
-        x1={x - 1.5}
-        y1={y - 0.5}
-        x2={x + 1.5}
-        y2={y - 0.5}
-        stroke="#D4A574"
-        strokeWidth="0.4"
-        opacity="0.5"
-        transform={`rotate(${delay * 15}, ${x}, ${y})`}
-      />
-      <line
-        x1={x - 1.5}
-        y1={y + 0.5}
-        x2={x + 1}
-        y2={y + 0.5}
-        stroke="#D4A574"
-        strokeWidth="0.4"
-        opacity="0.5"
-        transform={`rotate(${delay * 15}, ${x}, ${y})`}
-      />
+      {/* Two lines of "handwriting" on the folded note. */}
+      <line x1={x - 1.5 * s} y1={y - 0.5 * s} x2={x + 1.5 * s} y2={y - 0.5 * s} stroke="#D4A574" strokeWidth="0.4" opacity="0.5" transform={rotation} />
+      <line x1={x - 1.5 * s} y1={y + 0.5 * s} x2={x + s} y2={y + 0.5 * s} stroke="#D4A574" strokeWidth="0.4" opacity="0.5" transform={rotation} />
     </g>
   );
 }
 
+const ITEM_COMPONENTS = {
+  heart: FloatingHeart,
+  star: FloatingStar,
+  paper: FloatingPaper,
+};
+
+/**
+ * The tappable "Open When..." jar.
+ *
+ * Rendered as a real <button> so it is reachable by keyboard and announced
+ * to screen readers.
+ */
 export default function JarSvg({ isGlowing, isOpen, onClick }) {
   const [isHovered, setIsHovered] = useState(false);
 
   return (
-    <div
-      className="relative cursor-pointer select-none"
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
+    <button
+      type="button"
       onClick={onClick}
+      onPointerEnter={() => setIsHovered(true)}
+      onPointerLeave={() => setIsHovered(false)}
+      aria-label={isOpen ? "The jar is open. Choose a mood below." : "Open the jar"}
+      className="relative select-none rounded-3xl cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plum focus-visible:ring-offset-4 focus-visible:ring-offset-cream"
       style={{
         animation: isHovered ? "wiggle 0.5s ease-in-out" : "none",
         filter: isGlowing
@@ -110,61 +123,30 @@ export default function JarSvg({ isGlowing, isOpen, onClick }) {
         viewBox="0 0 100 130"
         className="w-48 h-60 sm:w-56 sm:h-72 md:w-64 md:h-80"
         xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true"
       >
-        {/* Jar lid */}
-        <g
-          style={{
-            animation: isOpen ? "lid-open 0.6s ease-out forwards" : "none",
-            transformOrigin: "30% 15%",
-          }}
-        >
-          {/* Lid top */}
-          <rect
-            x="28"
-            y="5"
-            width="44"
-            height="8"
-            rx="3"
-            fill="#C9A87C"
-            stroke="#B8956A"
-            strokeWidth="0.8"
-          />
-          {/* Lid band */}
-          <rect
-            x="25"
-            y="13"
-            width="50"
-            height="6"
-            rx="1"
-            fill="#D4A574"
-            stroke="#C9A87C"
-            strokeWidth="0.5"
-          />
-          {/* Lid thread pattern */}
-          <line x1="30" y1="14" x2="30" y2="18" stroke="#C9A87C" strokeWidth="0.5" opacity="0.6" />
-          <line x1="40" y1="14" x2="40" y2="18" stroke="#C9A87C" strokeWidth="0.5" opacity="0.6" />
-          <line x1="50" y1="14" x2="50" y2="18" stroke="#C9A87C" strokeWidth="0.5" opacity="0.6" />
-          <line x1="60" y1="14" x2="60" y2="18" stroke="#C9A87C" strokeWidth="0.5" opacity="0.6" />
-          <line x1="70" y1="14" x2="70" y2="18" stroke="#C9A87C" strokeWidth="0.5" opacity="0.6" />
+        <defs>
+          <clipPath id="jarClip">
+            <path d={JAR_BODY_PATH} />
+          </clipPath>
+        </defs>
+
+        {/* Lid — lifts and tilts away when the jar opens */}
+        <g style={{ animation: isOpen ? "lid-open 0.6s ease-out forwards" : "none", transformOrigin: "30% 15%" }}>
+          <rect x="28" y="5" width="44" height="8" rx="3" fill="#C9A87C" stroke="#B8956A" strokeWidth="0.8" />
+          <rect x="25" y="13" width="50" height="6" rx="1" fill="#D4A574" stroke="#C9A87C" strokeWidth="0.5" />
+          {[30, 40, 50, 60, 70].map((x) => (
+            <line key={x} x1={x} y1="14" x2={x} y2="18" stroke="#C9A87C" strokeWidth="0.5" opacity="0.6" />
+          ))}
         </g>
 
-        {/* Jar neck */}
-        <path
-          d="M27,19 L25,28 L75,28 L73,19"
-          fill="rgba(255,255,255,0.3)"
-          stroke="rgba(200,180,160,0.4)"
-          strokeWidth="0.8"
-        />
+        {/* Neck */}
+        <path d="M27,19 L25,28 L75,28 L73,19" fill="rgba(255,255,255,0.3)" stroke="rgba(200,180,160,0.4)" strokeWidth="0.8" />
 
-        {/* Jar body - glass effect */}
-        <path
-          d="M25,28 C20,35 18,45 18,55 L18,105 C18,115 25,120 50,120 C75,120 82,115 82,105 L82,55 C82,45 80,35 75,28 Z"
-          fill="rgba(255,250,245,0.4)"
-          stroke="rgba(200,185,170,0.5)"
-          strokeWidth="1"
-        />
+        {/* Glass body */}
+        <path d={JAR_BODY_PATH} fill="rgba(255,250,245,0.4)" stroke="rgba(200,185,170,0.5)" strokeWidth="1" />
 
-        {/* Glass shine left */}
+        {/* Highlights */}
         <path
           d="M25,35 C23,45 22,60 23,80 C23,90 24,100 28,110"
           fill="none"
@@ -172,115 +154,38 @@ export default function JarSvg({ isGlowing, isOpen, onClick }) {
           strokeWidth="2"
           strokeLinecap="round"
         />
+        <ellipse cx="30" cy="38" rx="2" ry="4" fill="rgba(255,255,255,0.5)" transform="rotate(-15, 30, 38)" />
 
-        {/* Glass shine small */}
-        <ellipse
-          cx="30"
-          cy="38"
-          rx="2"
-          ry="4"
-          fill="rgba(255,255,255,0.5)"
-          transform="rotate(-15, 30, 38)"
-        />
-
-        {/* Floating items inside jar */}
+        {/* Contents, clipped to the inside of the glass */}
         <g clipPath="url(#jarClip)">
-          {floatingItems.map((item, i) => {
-            const Component =
-              item.type === "heart"
-                ? FloatingHeart
-                : item.type === "star"
-                ? FloatingStar
-                : FloatingPaper;
-            return <Component key={i} {...item} />;
+          {FLOATING_ITEMS.map((item, i) => {
+            const Item = ITEM_COMPONENTS[item.type];
+            return <Item key={i} {...item} />;
           })}
         </g>
 
-        {/* Clip path for jar interior */}
-        <defs>
-          <clipPath id="jarClip">
-            <path d="M25,28 C20,35 18,45 18,55 L18,105 C18,115 25,120 50,120 C75,120 82,115 82,105 L82,55 C82,45 80,35 75,28 Z" />
-          </clipPath>
-        </defs>
-
-        {/* Label on jar */}
-        <rect
-          x="30"
-          y="70"
-          width="40"
-          height="25"
-          rx="3"
-          fill="#FFF5E4"
-          stroke="#D4A574"
-          strokeWidth="0.8"
-          opacity="0.9"
-        />
-        <text
-          x="50"
-          y="81"
-          textAnchor="middle"
-          fontSize="5"
-          fontFamily="'Dancing Script', cursive"
-          fill="#6B4C5A"
-          fontWeight="600"
-        >
+        {/* Label */}
+        <rect x="30" y="70" width="40" height="25" rx="3" fill="#FFF5E4" stroke="#D4A574" strokeWidth="0.8" opacity="0.9" />
+        <text x="50" y="81" textAnchor="middle" fontSize="5" fontFamily="'Dancing Script', cursive" fill="#6B4C5A" fontWeight="600">
           Open When...
         </text>
-        <text
-          x="50"
-          y="89"
-          textAnchor="middle"
-          fontSize="3.5"
-          fontFamily="'Kalam', cursive"
-          fill="#B8A9A0"
-        >
+        <text x="50" y="89" textAnchor="middle" fontSize="3.5" fontFamily="'Kalam', cursive" fill="#B8A9A0">
           tap to explore
         </text>
 
-        {/* Ribbon/bow */}
-        <path
-          d="M38,65 Q50,60 62,65"
-          fill="none"
-          stroke="#F4B6C2"
-          strokeWidth="1.5"
-          strokeLinecap="round"
-        />
+        {/* Ribbon bow */}
+        <path d="M38,65 Q50,60 62,65" fill="none" stroke="#F4B6C2" strokeWidth="1.5" strokeLinecap="round" />
         <circle cx="50" cy="63" r="2" fill="#F4B6C2" />
-        <path
-          d="M48,63 Q42,58 44,65"
-          fill="none"
-          stroke="#F4B6C2"
-          strokeWidth="1"
-          strokeLinecap="round"
-        />
-        <path
-          d="M52,63 Q58,58 56,65"
-          fill="none"
-          stroke="#F4B6C2"
-          strokeWidth="1"
-          strokeLinecap="round"
-        />
+        <path d="M48,63 Q42,58 44,65" fill="none" stroke="#F4B6C2" strokeWidth="1" strokeLinecap="round" />
+        <path d="M52,63 Q58,58 56,65" fill="none" stroke="#F4B6C2" strokeWidth="1" strokeLinecap="round" />
       </svg>
 
-      {/* Sparkles around jar when glowing */}
-      {isGlowing && (
-        <>
-          {[...Array(6)].map((_, i) => (
-            <div
-              key={i}
-              className="absolute text-gold"
-              style={{
-                top: `${15 + Math.random() * 70}%`,
-                left: `${10 + Math.random() * 80}%`,
-                animation: `sparkle ${1.5 + Math.random()}s ease-in-out ${i * 0.3}s infinite`,
-                fontSize: `${8 + Math.random() * 8}px`,
-              }}
-            >
-              ✦
-            </div>
-          ))}
-        </>
-      )}
-    </div>
+      {isGlowing &&
+        SPARKLES.map((sparkle) => (
+          <span key={sparkle.id} className="absolute text-gold pointer-events-none" style={sparkle.style} aria-hidden="true">
+            ✦
+          </span>
+        ))}
+    </button>
   );
 }

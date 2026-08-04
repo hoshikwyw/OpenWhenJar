@@ -1,53 +1,62 @@
-import { useState, useEffect } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { randomBetween } from "../lib/random";
 
 const CONFETTI = ["💖", "🩷", "💕", "✨", "🌸", "💫", "🎀", "🦋", "💗", "🌷", "🫧", "💝"];
+const PIECE_COUNT = 24;
+const BURST_LIFETIME_MS = 3000;
 
+/**
+ * Lays out one radial burst. Pure — the same trigger always produces the
+ * same burst, so re-renders never reshuffle mid-flight.
+ */
+function createBurst(trigger) {
+  return Array.from({ length: PIECE_COUNT }, (_, i) => {
+    const seed = trigger * 100 + i;
+    const angleRad = ((i / PIECE_COUNT) * 360 * Math.PI) / 180;
+    const distance = randomBetween(seed, 60, 200);
+
+    return {
+      id: i,
+      emoji: CONFETTI[i % CONFETTI.length],
+      style: {
+        position: "absolute",
+        left: "50%",
+        top: "40%",
+        // Margins place the piece; the keyframes own `transform`.
+        marginLeft: `${Math.cos(angleRad) * distance}px`,
+        marginTop: `${Math.sin(angleRad) * distance - 80}px`,
+        fontSize: `${randomBetween(seed + 1, 14, 28)}px`,
+        opacity: 0,
+        animation: `confetti-fall ${randomBetween(seed + 2, 1, 2.5)}s ease-out ${i * 0.03}s forwards`,
+      },
+    };
+  });
+}
+
+/**
+ * Fires a confetti burst each time `trigger` changes to a new truthy value.
+ */
 export default function ConfettiBurst({ trigger }) {
-  const [pieces, setPieces] = useState([]);
+  const [spentTrigger, setSpentTrigger] = useState(0);
 
   useEffect(() => {
     if (!trigger) return;
-
-    const burst = Array.from({ length: 24 }, (_, i) => {
-      const emoji = CONFETTI[i % CONFETTI.length];
-      const angle = (i / 24) * 360;
-      const distance = 60 + Math.random() * 140;
-      const x = Math.cos((angle * Math.PI) / 180) * distance;
-      const y = Math.sin((angle * Math.PI) / 180) * distance - 80;
-      const size = 14 + Math.random() * 14;
-      const duration = 1 + Math.random() * 1.5;
-
-      return {
-        id: i,
-        emoji,
-        style: {
-          position: "absolute",
-          left: "50%",
-          top: "40%",
-          fontSize: `${size}px`,
-          animation: `confetti-fall ${duration}s ease-out forwards`,
-          transform: `translate(${x}px, ${y}px)`,
-          marginLeft: `${x}px`,
-          marginTop: `${y}px`,
-          opacity: 0,
-          animationDelay: `${i * 0.03}s`,
-        },
-      };
-    });
-
-    setPieces(burst);
-
-    const timer = setTimeout(() => setPieces([]), 3000);
+    const timer = setTimeout(() => setSpentTrigger(trigger), BURST_LIFETIME_MS);
     return () => clearTimeout(timer);
   }, [trigger]);
+
+  const pieces = useMemo(
+    () => (trigger && trigger !== spentTrigger ? createBurst(trigger) : []),
+    [trigger, spentTrigger],
+  );
 
   if (pieces.length === 0) return null;
 
   return (
-    <div className="fixed inset-0 pointer-events-none z-50 overflow-hidden">
-      {pieces.map((p) => (
-        <span key={p.id} style={p.style}>
-          {p.emoji}
+    <div className="fixed inset-0 pointer-events-none z-50 overflow-hidden" aria-hidden="true">
+      {pieces.map((piece) => (
+        <span key={piece.id} style={piece.style}>
+          {piece.emoji}
         </span>
       ))}
     </div>
