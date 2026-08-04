@@ -1,6 +1,8 @@
 import { useState, useEffect, useRef } from "react";
+import { useSound } from "../hooks/useSound";
 
 export default function MessageModal({ category, onClose }) {
+  const { play } = useSound();
   const [messageIndex, setMessageIndex] = useState(() =>
     Math.floor(Math.random() * category.messages.length)
   );
@@ -19,11 +21,13 @@ export default function MessageModal({ category, onClose }) {
   }, []);
 
   const handleClose = () => {
+    play("close");
     setIsVisible(false);
     setTimeout(onClose, 300);
   };
 
   const handleShuffle = () => {
+    play("shuffle");
     let next;
     do {
       next = Math.floor(Math.random() * category.messages.length);
@@ -33,6 +37,7 @@ export default function MessageModal({ category, onClose }) {
 
   const toggleAudio = () => {
     if (!audioRef.current) return;
+    play("tap");
     if (isPlaying) {
       audioRef.current.pause();
     } else {

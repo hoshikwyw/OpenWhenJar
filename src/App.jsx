@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import './App.css'
+import { useAudioUnlock, useSound } from './hooks/useSound'
 import Greeting from './components/Greeting'
 import JarSvg from './components/JarSvg'
 import MoodTags from './components/MoodTags'
@@ -9,19 +9,27 @@ import HeartPing from './components/HeartPing'
 import Countdown from './components/Countdown'
 import FloatingParticles from './components/FloatingParticles'
 import ConfettiBurst from './components/ConfettiBurst'
+import SoundToggle from './components/SoundToggle'
 
 function App() {
   const [selectedCategory, setSelectedCategory] = useState(null)
   const [jarOpen, setJarOpen] = useState(false)
   const [showMoods, setShowMoods] = useState(false)
   const [confettiKey, setConfettiKey] = useState(0)
+  const { play } = useSound()
+
+  useAudioUnlock()
 
   const handleJarClick = () => {
-    if (!jarOpen) {
-      setJarOpen(true)
-      setConfettiKey((k) => k + 1)
-      setTimeout(() => setShowMoods(true), 600)
+    if (jarOpen) {
+      play('tap')
+      return
     }
+
+    play('jarOpen')
+    setJarOpen(true)
+    setConfettiKey((k) => k + 1)
+    setTimeout(() => setShowMoods(true), 600)
   }
 
   const handleMoodSelect = (category) => {
@@ -37,7 +45,12 @@ function App() {
       {/* Background floating hearts & sparkles */}
       <FloatingParticles active />
 
-      <AmbientToggle />
+      {/* Sound controls */}
+      <div className="fixed top-4 right-4 z-40 flex items-center gap-2">
+        <SoundToggle />
+        <AmbientToggle />
+      </div>
+
       <ConfettiBurst trigger={confettiKey} />
 
       <div className="animate-[bounce-in_0.8s_ease-out] relative z-10">

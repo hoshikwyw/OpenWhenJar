@@ -1,6 +1,14 @@
 import { categories } from "../data/messages";
+import { useSound } from "../hooks/useSound";
 
 export default function MoodTags({ onSelect, selectedId }) {
+  const { play } = useSound();
+
+  const handleSelect = (category) => {
+    play("select");
+    onSelect(category);
+  };
+
   return (
     <div className="w-full max-w-lg mx-auto px-4">
       <h2 className="font-heading text-2xl sm:text-3xl text-plum text-center mb-4">
@@ -10,7 +18,9 @@ export default function MoodTags({ onSelect, selectedId }) {
         {categories.map((cat, i) => (
           <button
             key={cat.id}
-            onClick={() => onSelect(cat)}
+            type="button"
+            onClick={() => handleSelect(cat)}
+            onPointerEnter={(e) => e.pointerType === "mouse" && play("hover")}
             className={`
               group relative overflow-hidden
               ${cat.color} ${cat.textColor}

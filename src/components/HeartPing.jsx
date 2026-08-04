@@ -1,12 +1,15 @@
 import { useState } from "react";
 import { WEBHOOK_URL } from "../data/messages";
+import { useSound } from "../hooks/useSound";
 
 export default function HeartPing() {
   const [sent, setSent] = useState(false);
   const [animate, setAnimate] = useState(false);
+  const { play } = useSound();
 
   const sendPing = async () => {
     setAnimate(true);
+    play("heart");
 
     if (WEBHOOK_URL) {
       try {
