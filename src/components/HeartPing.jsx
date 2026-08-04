@@ -58,9 +58,12 @@ export default function HeartPing() {
         px-4 py-2 rounded-full
         font-body text-sm
         transition-all duration-300
-        ${sent ? "bg-blush/20 text-dusty-rose" : "bg-white/60 text-taupe hover:bg-blush/10 hover:text-plum"}
-        backdrop-blur-sm border border-blush/20
-        active:scale-95 disabled:cursor-default
+        ${sent
+          ? "bg-blush/25 text-dusty-rose border-blush/40"
+          : "bg-white/60 text-taupe border-white/70 hover:bg-white/85 hover:text-plum hover:-translate-y-0.5"}
+        backdrop-blur-md border shadow-soft
+        hover:shadow-lift active:scale-95 active:translate-y-0
+        disabled:cursor-default
         focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plum focus-visible:ring-offset-2 focus-visible:ring-offset-cream
       `}
     >

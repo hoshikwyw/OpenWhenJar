@@ -119,6 +119,20 @@ export default function JarSvg({ isGlowing, isOpen, onClick }) {
         transition: "filter 0.5s ease",
       }}
     >
+      {/* Warm pool of light behind the jar once it is open */}
+      {isGlowing && (
+        <span
+          aria-hidden="true"
+          className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[85%] h-[70%] rounded-[50%] bg-blush/25 blur-2xl -z-10"
+        />
+      )}
+
+      {/* Contact shadow — without it the jar floats with nothing beneath it */}
+      <span
+        aria-hidden="true"
+        className="absolute left-1/2 bottom-[7%] -translate-x-1/2 w-[52%] h-2.5 rounded-[50%] bg-plum/20 blur-[5px]"
+      />
+
       {/*
         Sized in vmin so the jar responds to whichever axis is scarcer — it
         shrinks on short landscape phones, not just narrow ones. Height comes

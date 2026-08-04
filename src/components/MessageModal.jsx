@@ -107,9 +107,12 @@ export default function MessageModal({ category, onClose }) {
         `}
       >
         {/* Header */}
-        <div className={`${category.color} shrink-0 px-5 py-3 sm:py-4 flex items-center justify-between gap-3`}>
-          <div className="flex items-center gap-2 min-w-0">
-            <span className="text-2xl shrink-0" aria-hidden="true">
+        <div className={`${category.color} relative shrink-0 px-5 py-3 sm:py-4 flex items-center justify-between gap-3`}>
+          {/* Light from above, matching the mood cards */}
+          <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-b from-white/30 to-transparent" />
+
+          <div className="relative flex items-center gap-2.5 min-w-0">
+            <span className="text-2xl shrink-0 drop-shadow-sm" aria-hidden="true">
               {category.emoji}
             </span>
             <h3 id={titleId} className={`font-heading text-lg sm:text-xl ${category.textColor}`}>
@@ -120,7 +123,7 @@ export default function MessageModal({ category, onClose }) {
             type="button"
             onClick={handleClose}
             aria-label="Close message"
-            className={`${category.textColor} shrink-0 w-8 h-8 flex items-center justify-center rounded-full text-xl font-bold transition-opacity hover:opacity-70 hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-current`}
+            className={`${category.textColor} relative shrink-0 w-8 h-8 flex items-center justify-center rounded-full text-xl font-bold leading-none transition-all hover:bg-white/30 active:scale-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-current`}
           >
             ×
           </button>
@@ -173,16 +176,29 @@ export default function MessageModal({ category, onClose }) {
             </div>
           )}
 
-          {/* The letter itself */}
-          <div className="bg-cream/70 rounded-2xl p-4 sm:p-5 border border-gold/20">
-            <p className="font-note text-fluid-body text-plum leading-relaxed">{message.text}</p>
+          {/* The letter itself — faint ruled lines so it reads as notepaper */}
+          <div
+            className="relative rounded-2xl border border-gold/25 bg-cream/70 p-4 sm:p-5 shadow-soft"
+            style={{
+              backgroundImage:
+                "repeating-linear-gradient(to bottom, transparent, transparent 1.65rem, rgba(212,165,116,0.14) 1.65rem, rgba(212,165,116,0.14) calc(1.65rem + 1px))",
+            }}
+          >
+            <p className="font-note text-fluid-body text-plum leading-[1.65rem]">{message.text}</p>
           </div>
 
           {message.note && (
-            <div className="relative bg-peach/60 rounded-lg p-3 sm:p-4 shadow-sm ml-4" style={{ transform: "rotate(-1deg)" }}>
+            <div
+              className="relative ml-4 mr-1 rounded-lg bg-peach/70 p-3 sm:p-4 shadow-soft"
+              style={{ transform: "rotate(-1.2deg)" }}
+            >
               {/* Strip of tape holding the note on */}
-              <div className="absolute -top-2 left-6 w-8 h-3 bg-gold/30 rounded-sm" aria-hidden="true" />
-              <p className="font-note text-sm text-plum/80 italic">— {message.note}</p>
+              <span
+                aria-hidden="true"
+                className="absolute -top-2 left-6 w-9 h-3.5 rounded-[2px] bg-gold/25 border-x border-gold/20 backdrop-blur-[1px]"
+                style={{ transform: "rotate(-3deg)" }}
+              />
+              <p className="font-note text-sm italic text-plum/80">— {message.note}</p>
             </div>
           )}
         </div>

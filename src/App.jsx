@@ -48,7 +48,7 @@ function App() {
     <div
       className="
         relative flex flex-col items-center justify-start
-        min-h-dvh bg-cream overflow-x-hidden
+        min-h-dvh overflow-x-hidden
         px-4 py-6 compact:py-3
         pt-[max(1.5rem,env(safe-area-inset-top))]
         pb-[max(1.5rem,env(safe-area-inset-bottom))]
@@ -56,15 +56,19 @@ function App() {
     >
       <FloatingParticles active={!reducedMotion} />
 
-      {/* Sound controls — kept clear of notches and rounded corners */}
+      {/* Sound controls — one pill rather than two loose circles, kept clear
+          of notches and rounded corners */}
       <div
         className="
-          fixed z-40 flex items-center gap-2
+          fixed z-40 flex items-center gap-0.5 p-1
+          rounded-full bg-white/70 backdrop-blur-md
+          border border-white/70 shadow-soft
           top-[max(1rem,env(safe-area-inset-top))]
           right-[max(1rem,env(safe-area-inset-right))]
         "
       >
         <SoundToggle />
+        <span className="w-px h-5 bg-blush/25" aria-hidden="true" />
         <AmbientToggle />
       </div>
 
@@ -90,8 +94,16 @@ function App() {
         </div>
 
         {!showMoods && (
-          <p className="font-body text-sm text-taupe text-center animate-[fade-in_2s_ease-out]">
-            <span className="inline-block animate-[float_3s_ease-in-out_infinite]">
+          <p className="animate-[fade-in_2s_ease-out] text-center">
+            <span
+              className="
+                inline-flex items-center gap-2 rounded-full
+                border border-white/70 bg-white/50 px-4 py-1.5
+                font-body text-sm text-taupe shadow-soft backdrop-blur-sm
+                animate-[float_3s_ease-in-out_infinite]
+              "
+            >
+              <span aria-hidden="true">👆</span>
               Tap the jar to open it
             </span>
           </p>

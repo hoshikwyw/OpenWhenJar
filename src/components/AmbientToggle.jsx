@@ -70,14 +70,12 @@ export default function AmbientToggle() {
         aria-label={activeId ? `Ambient sound: ${activeId}` : "Ambient sounds"}
         title="Ambient sounds"
         className={`
-          w-10 h-10 sm:w-11 sm:h-11 rounded-full
-          ${activeId ? "bg-blush text-white" : "bg-white/80 text-taupe"}
-          backdrop-blur-sm shadow-md
-          flex items-center justify-center text-lg
-          border border-blush/20
+          w-9 h-9 rounded-full
+          ${activeId ? "bg-blush text-white shadow-soft" : "text-taupe hover:bg-blush/15"}
+          flex items-center justify-center text-lg leading-none
           transition-all duration-200
-          hover:scale-110 active:scale-95
-          focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plum focus-visible:ring-offset-2 focus-visible:ring-offset-cream
+          active:scale-90
+          focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plum
         `}
       >
         <span className={activeId ? "inline-block animate-[note-dance_1.2s_ease-in-out_infinite]" : ""}>
@@ -88,7 +86,7 @@ export default function AmbientToggle() {
       {isOpen && (
         <div
           role="menu"
-          className="absolute right-0 top-12 sm:top-13 min-w-[150px] p-2 flex flex-col gap-1 rounded-2xl bg-white/90 backdrop-blur-md shadow-lg border border-blush/20 animate-[slide-up_0.2s_ease-out]"
+          className="absolute right-0 top-12 min-w-[158px] p-1.5 flex flex-col gap-0.5 rounded-2xl bg-warm-white/95 backdrop-blur-md shadow-float border border-white/80 animate-[slide-up_0.2s_ease-out]"
         >
           {AMBIENT_SOUNDS.map((sound, i) => {
             const isActive = activeId === sound.id;
