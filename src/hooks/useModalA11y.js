@@ -20,10 +20,29 @@ const FOCUSABLE_SELECTOR = [
 export function useModalA11y(containerRef, onDismiss) {
   useEffect(() => {
     const container = containerRef.current;
+    const { body, documentElement } = document;
     const previouslyFocused = document.activeElement;
-    const previousOverflow = document.body.style.overflow;
+    const previousOverflow = body.style.overflow;
+    const previousPaddingRight = body.style.paddingRight;
 
-    document.body.style.overflow = "hidden";
+    // Hiding overflow removes the scrollbar, which widens the page and makes
+    // everything behind the modal jump sideways. Measure whether that actually
+    // happened and pad the width back.
+    //
+    // Self-correcting on purpose: where `scrollbar-gutter: stable` or overlay
+    // scrollbars already hold the space, `shift` is 0 and nothing is added —
+    // padding unconditionally would push the page the *other* way.
+    const widthBefore = documentElement.clientWidth;
+    body.style.overflow = "hidden";
+    const shift = documentElement.clientWidth - widthBefore;
+
+    if (shift > 0) {
+      const currentPadding = parseFloat(getComputedStyle(body).paddingRight) || 0;
+      body.style.paddingRight = `${currentPadding + shift}px`;
+      // Fixed elements sit outside the body box, so they need their own nudge.
+      documentElement.style.setProperty("--scrollbar-shift", `${shift}px`);
+    }
+
     container?.focus({ preventScroll: true });
 
     const handleKeyDown = (event) => {
@@ -54,7 +73,9 @@ export function useModalA11y(containerRef, onDismiss) {
 
     return () => {
       document.removeEventListener("keydown", handleKeyDown);
-      document.body.style.overflow = previousOverflow;
+      body.style.overflow = previousOverflow;
+      body.style.paddingRight = previousPaddingRight;
+      documentElement.style.removeProperty("--scrollbar-shift");
       previouslyFocused?.focus?.({ preventScroll: true });
     };
   }, [containerRef, onDismiss]);

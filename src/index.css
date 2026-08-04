@@ -39,6 +39,13 @@
    width, is what runs out. */
 @custom-variant compact (@media (max-height: 700px));
 
+html {
+  /* Keep the scrollbar's space reserved at all times. Without this, locking
+     scroll to open a modal removes the scrollbar, the page gets wider, and
+     everything behind the modal jumps sideways. */
+  scrollbar-gutter: stable;
+}
+
 body {
   margin: 0;
   padding: 0;

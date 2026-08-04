@@ -79,15 +79,24 @@ export default function MessageModal({ category, onClose }) {
 
   return (
     <div
-      className={`
-        fixed inset-0 z-50 flex items-center justify-center
-        p-4 transition-[background-color,backdrop-filter] duration-300
+      className="
+        fixed inset-0 z-50 flex items-center justify-center p-4
         pt-[max(1rem,env(safe-area-inset-top))]
         pb-[max(1rem,env(safe-area-inset-bottom))]
-        ${isVisible ? "bg-plum/40 backdrop-blur-sm" : "bg-transparent"}
-      `}
+      "
       onClick={handleClose}
     >
+      {/*
+        Backdrop is its own layer so only its opacity animates. Transitioning
+        the blur radius itself re-blurs the whole screen every frame and makes
+        the page behind appear to warp.
+      */}
+      <div
+        aria-hidden="true"
+        className={`absolute inset-0 bg-plum/40 backdrop-blur-sm transition-opacity duration-300 ${
+          isVisible ? "opacity-100" : "opacity-0"
+        }`}
+      />
       <div
         ref={dialogRef}
         role="dialog"
@@ -95,15 +104,20 @@ export default function MessageModal({ category, onClose }) {
         aria-labelledby={titleId}
         tabIndex={-1}
         onClick={(event) => event.stopPropagation()}
-        style={{ animation: isVisible ? "slide-up 0.4s ease-out" : "none" }}
+        /*
+          Entrance is the transition alone. It previously also ran a `slide-up`
+          keyframe, and an animation and a transition both driving `transform`
+          fight each other — the animation wins while it runs, then hands back
+          mid-flight.
+        */
         className={`
           relative flex flex-col w-full max-w-sm sm:max-w-md
           max-h-[90dvh]
           bg-warm-white rounded-3xl
           shadow-2xl border border-blush/30
           overflow-hidden focus:outline-none
-          transition-[opacity,transform] duration-300
-          ${isVisible ? "opacity-100 scale-100" : "opacity-0 scale-90"}
+          transition-[opacity,transform] duration-300 ease-out
+          ${isVisible ? "opacity-100 scale-100 translate-y-0" : "opacity-0 scale-95 translate-y-4"}
         `}
       >
         {/* Header */}
