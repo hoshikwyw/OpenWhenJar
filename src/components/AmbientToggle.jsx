@@ -73,7 +73,7 @@ export default function AmbientToggle() {
           w-9 h-9 rounded-full
           ${activeId ? "bg-blush text-white shadow-soft" : "text-taupe hover:bg-blush/15"}
           flex items-center justify-center text-lg leading-none
-          transition-all duration-200
+          transition-[transform,background-color,color] duration-200
           active:scale-90
           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plum
         `}

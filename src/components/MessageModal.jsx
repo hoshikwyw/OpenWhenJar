@@ -81,7 +81,7 @@ export default function MessageModal({ category, onClose }) {
     <div
       className={`
         fixed inset-0 z-50 flex items-center justify-center
-        p-4 transition-all duration-300
+        p-4 transition-[background-color,backdrop-filter] duration-300
         pt-[max(1rem,env(safe-area-inset-top))]
         pb-[max(1rem,env(safe-area-inset-bottom))]
         ${isVisible ? "bg-plum/40 backdrop-blur-sm" : "bg-transparent"}
@@ -102,7 +102,7 @@ export default function MessageModal({ category, onClose }) {
           bg-warm-white rounded-3xl
           shadow-2xl border border-blush/30
           overflow-hidden focus:outline-none
-          transition-all duration-300
+          transition-[opacity,transform] duration-300
           ${isVisible ? "opacity-100 scale-100" : "opacity-0 scale-90"}
         `}
       >
@@ -123,7 +123,7 @@ export default function MessageModal({ category, onClose }) {
             type="button"
             onClick={handleClose}
             aria-label="Close message"
-            className={`${category.textColor} relative shrink-0 w-8 h-8 flex items-center justify-center rounded-full text-xl font-bold leading-none transition-all hover:bg-white/30 active:scale-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-current`}
+            className={`${category.textColor} relative shrink-0 w-8 h-8 flex items-center justify-center rounded-full text-xl font-bold leading-none transition-[transform,background-color] hover:bg-white/30 active:scale-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-current`}
           >
             ×
           </button>
@@ -195,7 +195,7 @@ export default function MessageModal({ category, onClose }) {
               {/* Strip of tape holding the note on */}
               <span
                 aria-hidden="true"
-                className="absolute -top-2 left-6 w-9 h-3.5 rounded-[2px] bg-gold/25 border-x border-gold/20 backdrop-blur-[1px]"
+                className="absolute -top-2 left-6 w-9 h-3.5 rounded-[2px] bg-gold/25 border-x border-gold/20"
                 style={{ transform: "rotate(-3deg)" }}
               />
               <p className="font-note text-sm italic text-plum/80">— {message.note}</p>

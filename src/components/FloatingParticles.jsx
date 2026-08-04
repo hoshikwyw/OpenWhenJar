@@ -25,12 +25,19 @@ function createParticle(staggered = false) {
   return {
     id: seed,
     emoji: randomPick(seed, EMOJIS),
-    style: {
+    // Outer element rises; inner element sways. Both animate `transform`, and
+    // two such animations on one element do not combine — the last one wins.
+    riseStyle: {
       left: `${randomBetween(seed + 10, 5, 95)}%`,
       bottom: "-30px",
       fontSize: `${randomBetween(seed + 20, 12, 30)}px`,
       opacity: 0.6,
-      animation: `${RISE_ANIMATION} ${duration}s ease-out ${delay}s forwards, sway ${sway}s ease-in-out ${delay}s infinite`,
+      willChange: "transform, opacity",
+      animation: `${RISE_ANIMATION} ${duration}s linear ${delay}s forwards`,
+    },
+    swayStyle: {
+      willChange: "transform",
+      animation: `sway ${sway}s ease-in-out ${delay}s infinite`,
     },
   };
 }
@@ -44,11 +51,12 @@ const createInitialBatch = () =>
  * Particles retire themselves when their rise animation ends, so there is no
  * timestamp bookkeeping and nothing accumulates off-screen.
  */
-export default function FloatingParticles({ active = true }) {
+export default function FloatingParticles({ active = true, paused = false }) {
   const [particles, setParticles] = useState(createInitialBatch);
 
   useEffect(() => {
-    if (!active) return;
+    // No point spawning particles that are frozen the moment they appear.
+    if (!active || paused) return;
 
     const interval = setInterval(() => {
       setParticles((prev) =>
@@ -57,7 +65,7 @@ export default function FloatingParticles({ active = true }) {
     }, SPAWN_INTERVAL_MS);
 
     return () => clearInterval(interval);
-  }, [active]);
+  }, [active, paused]);
 
   const retireParticle = useCallback((event, id) => {
     // The sway animation loops forever; only the rise marks the end of life.
@@ -68,15 +76,20 @@ export default function FloatingParticles({ active = true }) {
   if (!active) return null;
 
   return (
-    <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true">
+    <div
+      aria-hidden="true"
+      className={`fixed inset-0 pointer-events-none z-0 overflow-hidden ${paused ? "animations-paused" : ""}`}
+    >
       {particles.map((particle) => (
         <div
           key={particle.id}
           className="fixed pointer-events-none select-none"
-          style={particle.style}
+          style={particle.riseStyle}
           onAnimationEnd={(event) => retireParticle(event, particle.id)}
         >
-          {particle.emoji}
+          <span className="block" style={particle.swayStyle}>
+            {particle.emoji}
+          </span>
         </div>
       ))}
     </div>

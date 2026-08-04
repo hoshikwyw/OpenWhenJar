@@ -1,3 +1,4 @@
+import { memo } from "react";
 import { categories } from "../data/messages";
 import { useSound } from "../hooks/useSound";
 
@@ -5,7 +6,7 @@ import { useSound } from "../hooks/useSound";
 const STAGGER_STEP_S = 0.06;
 const MAX_STAGGER_S = 0.5;
 
-export default function MoodTags({ onSelect, selectedId }) {
+function MoodTags({ onSelect, selectedId }) {
   const { play } = useSound();
 
   const handleSelect = (category) => {
@@ -48,7 +49,7 @@ export default function MoodTags({ onSelect, selectedId }) {
                 rounded-2xl p-2.5 sm:p-4
                 border ${category.borderColor}
                 font-body
-                shadow-soft transition-all duration-300 ease-out
+                shadow-soft transition-[transform,box-shadow] duration-300 ease-out
                 hover:-translate-y-1 hover:scale-[1.03] hover:shadow-lift
                 active:scale-[0.96] active:translate-y-0
                 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plum focus-visible:ring-offset-2 focus-visible:ring-offset-cream
@@ -84,3 +85,6 @@ export default function MoodTags({ onSelect, selectedId }) {
     </section>
   );
 }
+
+/* Memoised so opening or closing a message does not re-render all 10 cards. */
+export default memo(MoodTags);

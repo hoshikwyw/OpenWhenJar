@@ -32,7 +32,9 @@ function App() {
   // Stable so the modal's focus-trap effect does not re-run on every render.
   const handleCloseModal = useCallback(() => setSelectedCategory(null), [])
 
-  const handleJarClick = () => {
+  // Identity only changes when the jar first opens, so the memoised JarSvg
+  // stays stable while modals open and close.
+  const handleJarClick = useCallback(() => {
     if (jarOpen) {
       play('tap')
       return
@@ -42,7 +44,7 @@ function App() {
     setJarOpen(true)
     setConfettiKey((key) => key + 1)
     revealTimerRef.current = setTimeout(() => setShowMoods(true), MOODS_REVEAL_DELAY_MS)
-  }
+  }, [jarOpen, play])
 
   return (
     <div
@@ -54,7 +56,7 @@ function App() {
         pb-[max(1.5rem,env(safe-area-inset-bottom))]
       "
     >
-      <FloatingParticles active={!reducedMotion} />
+      <FloatingParticles active={!reducedMotion} paused={Boolean(selectedCategory)} />
 
       {/* Sound controls — one pill rather than two loose circles, kept clear
           of notches and rounded corners */}
@@ -85,21 +87,15 @@ function App() {
         max-w-lg lg:max-w-4xl
         gap-4 sm:gap-6 compact:gap-3
       ">
-        {/* The jar keeps a soft breathing glow once it has been opened */}
-        <div
-          className="transition-all duration-700"
-          style={{ animation: jarOpen ? 'jar-breathe 3s ease-in-out infinite' : 'none' }}
-        >
-          <JarSvg isGlowing={jarOpen} isOpen={jarOpen} onClick={handleJarClick} />
-        </div>
+        <JarSvg isGlowing={jarOpen} isOpen={jarOpen} onClick={handleJarClick} />
 
         {!showMoods && (
           <p className="animate-[fade-in_2s_ease-out] text-center">
             <span
               className="
                 inline-flex items-center gap-2 rounded-full
-                border border-white/70 bg-white/50 px-4 py-1.5
-                font-body text-sm text-taupe shadow-soft backdrop-blur-sm
+                border border-white/70 bg-white/70 px-4 py-1.5
+                font-body text-sm text-taupe shadow-soft
                 animate-[float_3s_ease-in-out_infinite]
               "
             >

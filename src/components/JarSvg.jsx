@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { memo } from "react";
 import { randomBetween } from "../lib/random";
 
 /** Contents drifting inside the jar. Coordinates are in the 100x130 viewBox. */
@@ -100,30 +100,34 @@ const ITEM_COMPONENTS = {
  * Rendered as a real <button> so it is reachable by keyboard and announced
  * to screen readers.
  */
-export default function JarSvg({ isGlowing, isOpen, onClick }) {
-  const [isHovered, setIsHovered] = useState(false);
-
+function JarSvg({ isGlowing, isOpen, onClick }) {
   return (
     <button
       type="button"
       onClick={onClick}
-      onPointerEnter={() => setIsHovered(true)}
-      onPointerLeave={() => setIsHovered(false)}
       aria-label={isOpen ? "The jar is open. Choose a mood below." : "Open the jar"}
-      className="relative select-none rounded-3xl cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plum focus-visible:ring-offset-4 focus-visible:ring-offset-cream"
+      /* Hover wiggle is pure CSS — as React state it re-rendered this entire
+         SVG tree on every pointer enter and leave. */
+      className="
+        group relative select-none rounded-3xl cursor-pointer
+        hover:animate-[wiggle_0.5s_ease-in-out]
+        focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plum focus-visible:ring-offset-4 focus-visible:ring-offset-cream
+      "
       style={{
-        animation: isHovered ? "wiggle 0.5s ease-in-out" : "none",
-        filter: isGlowing
-          ? "drop-shadow(0 0 25px rgba(244, 182, 194, 0.8))"
-          : "drop-shadow(0 4px 12px rgba(107, 76, 90, 0.15))",
-        transition: "filter 0.5s ease",
+        filter: "drop-shadow(0 4px 12px rgba(107, 76, 90, 0.15))",
       }}
     >
-      {/* Warm pool of light behind the jar once it is open */}
+      {/* Warm pool of light behind the jar once it is open. A blurred element
+          whose opacity and scale animate, rather than an animated drop-shadow
+          on the jar itself — that could not be composited. */}
       {isGlowing && (
         <span
           aria-hidden="true"
-          className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[85%] h-[70%] rounded-[50%] bg-blush/25 blur-2xl -z-10"
+          className="absolute left-1/2 top-1/2 w-[85%] h-[70%] rounded-[50%] bg-blush/40 blur-2xl -z-10"
+          style={{
+            willChange: "transform, opacity",
+            animation: "glow-breathe 3s ease-in-out infinite",
+          }}
         />
       )}
 
@@ -208,3 +212,7 @@ export default function JarSvg({ isGlowing, isOpen, onClick }) {
     </button>
   );
 }
+
+/* Memoised: the SVG is a large static tree, and without this it re-rendered
+   every time the app opened or closed a message modal. */
+export default memo(JarSvg);

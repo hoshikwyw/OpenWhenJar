@@ -18,7 +18,7 @@ export default function SoundToggle() {
         w-9 h-9 rounded-full
         ${muted ? "text-taupe" : "text-plum"}
         flex items-center justify-center
-        transition-all duration-200
+        transition-[transform,background-color,color] duration-200
         hover:bg-blush/15 active:scale-90
         focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plum
       `}

@@ -38,7 +38,9 @@ export default function Countdown() {
 
   return (
     <div className="text-center py-2 sm:py-3 px-4">
-      <div className="inline-flex items-center gap-1 rounded-2xl border border-white/70 bg-white/55 px-2 py-1.5 shadow-soft backdrop-blur-md">
+      {/* Opaque enough to read without a backdrop-filter — one less surface to
+          re-blur every frame as particles drift past behind it */}
+      <div className="inline-flex items-center gap-1 rounded-2xl border border-white/70 bg-white/75 px-2 py-1.5 shadow-soft">
         {Object.entries(timeLeft).map(([unit, value], i) => (
           <div key={unit} className="flex items-center gap-1">
             {/* Separator between tiles, not before the first */}
