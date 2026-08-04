@@ -79,9 +79,13 @@ export default function MessageModal({ category, onClose }) {
 
   return (
     <div
-      className={`fixed inset-0 z-50 flex items-center justify-center p-4 transition-all duration-300 ${
-        isVisible ? "bg-plum/40 backdrop-blur-sm" : "bg-transparent"
-      }`}
+      className={`
+        fixed inset-0 z-50 flex items-center justify-center
+        p-4 transition-all duration-300
+        pt-[max(1rem,env(safe-area-inset-top))]
+        pb-[max(1rem,env(safe-area-inset-bottom))]
+        ${isVisible ? "bg-plum/40 backdrop-blur-sm" : "bg-transparent"}
+      `}
       onClick={handleClose}
     >
       <div
@@ -93,7 +97,8 @@ export default function MessageModal({ category, onClose }) {
         onClick={(event) => event.stopPropagation()}
         style={{ animation: isVisible ? "slide-up 0.4s ease-out" : "none" }}
         className={`
-          relative w-full max-w-sm sm:max-w-md
+          relative flex flex-col w-full max-w-sm sm:max-w-md
+          max-h-[90dvh]
           bg-warm-white rounded-3xl
           shadow-2xl border border-blush/30
           overflow-hidden focus:outline-none
@@ -102,7 +107,7 @@ export default function MessageModal({ category, onClose }) {
         `}
       >
         {/* Header */}
-        <div className={`${category.color} px-5 py-4 flex items-center justify-between gap-3`}>
+        <div className={`${category.color} shrink-0 px-5 py-3 sm:py-4 flex items-center justify-between gap-3`}>
           <div className="flex items-center gap-2 min-w-0">
             <span className="text-2xl shrink-0" aria-hidden="true">
               {category.emoji}
@@ -122,7 +127,9 @@ export default function MessageModal({ category, onClose }) {
         </div>
 
         {/* Content */}
-        <div className="p-5 sm:p-6 space-y-4 max-h-[65vh] overflow-y-auto">
+        {/* min-h-0 lets this shrink inside the flex column instead of forcing
+            the footer off the bottom of short screens */}
+        <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain p-4 sm:p-6 space-y-4">
           {message.photo && (
             <div className="rounded-2xl overflow-hidden shadow-md">
               <img src={message.photo} alt="A memory of us" loading="lazy" className="w-full h-40 sm:h-48 object-cover" />
@@ -168,7 +175,7 @@ export default function MessageModal({ category, onClose }) {
 
           {/* The letter itself */}
           <div className="bg-cream/70 rounded-2xl p-4 sm:p-5 border border-gold/20">
-            <p className="font-note text-base sm:text-lg text-plum leading-relaxed">{message.text}</p>
+            <p className="font-note text-fluid-body text-plum leading-relaxed">{message.text}</p>
           </div>
 
           {message.note && (
@@ -181,7 +188,7 @@ export default function MessageModal({ category, onClose }) {
         </div>
 
         {/* Footer */}
-        <div className="px-5 py-3 border-t border-blush/20 flex items-center justify-between gap-3 bg-soft-pink/30">
+        <div className="shrink-0 px-4 sm:px-5 py-3 border-t border-blush/20 flex items-center justify-between gap-3 bg-soft-pink/30">
           <button
             type="button"
             onClick={handleShuffle}

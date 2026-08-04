@@ -20,7 +20,18 @@
   --color-sage: #B5C5A3;
   --color-soft-pink: #FCEEF1;
   --color-warm-white: #FFFAF5;
+
+  /* Fluid type — scales with the viewport instead of stepping at breakpoints,
+     so the layout holds together on every screen between the breakpoints too. */
+  --text-fluid-hero: clamp(1.75rem, 6vw, 3.25rem);
+  --text-fluid-heading: clamp(1.375rem, 4.5vw, 2rem);
+  --text-fluid-lead: clamp(0.9375rem, 2.5vw, 1.125rem);
+  --text-fluid-body: clamp(0.9375rem, 2vw, 1.125rem);
 }
+
+/* Short viewports — landscape phones especially, where vertical space, not
+   width, is what runs out. */
+@custom-variant compact (@media (max-height: 700px));
 
 body {
   margin: 0;
@@ -28,6 +39,10 @@ body {
   background: var(--color-cream);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  /* Stop iOS from inflating text in landscape. */
+  -webkit-text-size-adjust: 100%;
+  /* Removes the 300ms tap delay and the grey flash on tap. */
+  -webkit-tap-highlight-color: transparent;
 }
 
 /* Floating animation for jar elements */
@@ -163,4 +178,34 @@ body {
 ::-webkit-scrollbar-thumb {
   background: var(--color-blush);
   border-radius: 3px;
+}
+
+/* ============================================================
+   Reduced motion
+   ------------------------------------------------------------
+   This page is built almost entirely out of movement, which can
+   trigger nausea or migraines for people with vestibular
+   disorders. When the OS asks for less motion, everything
+   settles into its final state instead.
+
+   Particles and confetti are removed in JS rather than stilled
+   here — frozen confetti mid-air would just be debris.
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  /* The shimmering gradient headline needs its paint restored, since the
+     animation is what moved the gradient into view. */
+  .reduce-motion-safe-text {
+    background-image: none !important;
+    color: var(--color-plum) !important;
+    -webkit-text-fill-color: var(--color-plum) !important;
+  }
 }

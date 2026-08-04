@@ -37,8 +37,8 @@ export default function Countdown() {
   if (!timeLeft) return null;
 
   return (
-    <div className="text-center py-3 px-4">
-      <div className="inline-flex items-center gap-2 sm:gap-3 bg-white/50 backdrop-blur-sm rounded-full px-4 sm:px-6 py-2 border border-blush/20">
+    <div className="text-center py-2 sm:py-3 px-4">
+      <div className="inline-flex items-center gap-2.5 sm:gap-3 bg-white/50 backdrop-blur-sm rounded-full px-4 sm:px-6 py-2 border border-blush/20">
         {Object.entries(timeLeft).map(([unit, value]) => (
           <div key={unit} className="flex flex-col items-center">
             <span className="font-heading text-xl sm:text-2xl text-plum leading-none tabular-nums">

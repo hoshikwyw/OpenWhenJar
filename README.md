@@ -9,12 +9,14 @@ A digital "Open When" letter jar for your long-distance partner. Tap the jar, pi
 - **Multiple messages per mood** - Shuffle through different messages each time
 - **Photo & voice note support** - Attach photos and audio recordings to any message
 - **Ambient sounds** - 7 built-in sounds: Rain, Ocean Waves, Lofi Chords, Lullaby (music box), Fireplace, Bird Song, and Wind Chimes
+- **Interactive sound effects** - Every tap responds: the jar opens with a sparkle arpeggio, mood cards pop, pages riffle when you shuffle. All synthesised in-browser, with a mute switch that remembers your choice
 - **"I Was Here" heart ping** - Send a notification to your partner via Discord webhook
 - **Countdown timer** - Live countdown to your next date or anniversary
 - **Time-based greetings** - Morning, afternoon, evening, and late-night messages
 - **Floating particles** - Hearts, butterflies, sparkles, and bubbles drift across the background
 - **Cute animations** - Shimmer text, bouncy cards, breathing glow, staggered entrances
-- **Mobile-first** - Responsive design that works beautifully on phones
+- **Mobile-first** - Fluid type and layout from small phones to desktop, including landscape and notched screens
+- **Accessible** - Full keyboard support, screen-reader labelling, and it respects "reduce motion"
 
 ## Quick Start
 
@@ -99,24 +101,44 @@ The `dist/` folder is ready to deploy to any static host:
 
 ```
 src/
+  audio/
+    engine.js             # Shared AudioContext + master gain (also the mute bus)
+    sfx.js                # Synthesised one-shot UI sound effects
+    ambient.js            # The 7 looping ambient soundscapes
   components/
-    JarSvg.jsx          # Animated SVG jar with floating items inside
-    Greeting.jsx         # Time-based greeting with shimmer text
-    MoodTags.jsx         # Mood category grid with bounce-in cards
-    MessageModal.jsx     # Message display with photo/audio support
-    AmbientToggle.jsx    # Sound picker with 7 generated ambient sounds
-    HeartPing.jsx        # "I was here" button with Discord webhook
-    Countdown.jsx        # Live countdown timer
+    JarSvg.jsx            # Animated SVG jar with floating items inside
+    Greeting.jsx          # Time-based greeting with shimmer text
+    MoodTags.jsx          # Mood category grid with bounce-in cards
+    MessageModal.jsx      # Message display with photo/audio support
+    AmbientToggle.jsx     # Ambient sound picker
+    SoundToggle.jsx       # Global mute switch
+    HeartPing.jsx         # "I was here" button with Discord webhook
+    Countdown.jsx         # Live countdown timer
     FloatingParticles.jsx # Background hearts and sparkles
-    ConfettiBurst.jsx    # Confetti explosion on jar open
+    ConfettiBurst.jsx     # Confetti explosion on jar open
+  hooks/
+    useSound.js           # Sound effects + mute state
+    useModalA11y.js       # Focus trap, Escape to close, scroll lock
+    usePrefersReducedMotion.js
+  lib/
+    random.js             # Seeded randomness for decorative elements
   data/
-    messages.js          # All your messages and configuration
-  index.css              # Animations and theme colors
-  App.jsx                # Main app layout
+    messages.js           # All your messages and configuration
+  index.css               # Theme tokens, animations, reduced-motion rules
+  App.jsx                 # Main app layout
 public/
-  photos/                # Your photos go here
-  audio/                 # Your voice notes go here
+  photos/                 # Your photos go here
+  audio/                  # Your voice notes go here
 ```
+
+## Sound
+
+Every sound is generated in the browser with the Web Audio API — there are no
+audio files to download, and nothing to configure.
+
+Sound is on by default but never plays until you interact with the page (browsers
+require a gesture before audio can start). The speaker button in the top-right
+mutes everything, and the choice is remembered in `localStorage`.
 
 ## License
 

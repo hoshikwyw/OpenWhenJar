@@ -119,9 +119,14 @@ export default function JarSvg({ isGlowing, isOpen, onClick }) {
         transition: "filter 0.5s ease",
       }}
     >
+      {/*
+        Sized in vmin so the jar responds to whichever axis is scarcer — it
+        shrinks on short landscape phones, not just narrow ones. Height comes
+        from the viewBox aspect ratio.
+      */}
       <svg
         viewBox="0 0 100 130"
-        className="w-48 h-60 sm:w-56 sm:h-72 md:w-64 md:h-80"
+        className="w-[clamp(8rem,38vmin,16rem)] h-auto"
         xmlns="http://www.w3.org/2000/svg"
         aria-hidden="true"
       >
