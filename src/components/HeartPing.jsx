@@ -64,7 +64,7 @@ export default function HeartPing() {
         transition-[transform,box-shadow,background-color,color] duration-300
         hover:shadow-lift active:scale-95 active:translate-y-0
         disabled:cursor-default
-        focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plum focus-visible:ring-offset-2 focus-visible:ring-offset-cream
+        focus-ring focus-ring-offset
       `}
     >
       <span

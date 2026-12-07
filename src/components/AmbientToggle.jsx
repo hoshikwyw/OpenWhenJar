@@ -75,7 +75,7 @@ export default function AmbientToggle() {
           flex items-center justify-center text-lg leading-none
           transition-[transform,background-color,color] duration-200
           active:scale-90
-          focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plum
+          focus-ring
         `}
       >
         <span className={activeId ? "inline-block animate-[note-dance_1.2s_ease-in-out_infinite]" : ""}>
@@ -102,7 +102,7 @@ export default function AmbientToggle() {
                   flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-body text-left
                   transition-colors duration-200
                   ${isActive ? "bg-blush/20 text-plum" : "text-taupe hover:bg-cream"}
-                  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blush
+                  focus-ring
                 `}
               >
                 <span className={isActive ? "animate-bounce" : ""}>{sound.icon}</span>

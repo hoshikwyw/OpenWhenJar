@@ -111,7 +111,7 @@ function JarSvg({ isGlowing, isOpen, onClick }) {
       className="
         group relative select-none rounded-3xl cursor-pointer
         hover:animate-[wiggle_0.5s_ease-in-out]
-        focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plum focus-visible:ring-offset-4 focus-visible:ring-offset-cream
+        focus-ring focus-visible:ring-offset-4 focus-visible:ring-offset-cream
       "
       style={{
         filter: "drop-shadow(0 4px 12px rgba(107, 76, 90, 0.15))",

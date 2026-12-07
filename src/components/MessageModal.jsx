@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useModalA11y } from "../hooks/useModalA11y";
 import { useSound } from "../hooks/useSound";
 import { randomBetween } from "../lib/random";
+import { PlayPauseIcon, ShuffleIcon } from "./icons";
 
 const CLOSE_ANIMATION_MS = 300;
 
@@ -159,18 +160,9 @@ export default function MessageModal({ category, onClose }) {
                 type="button"
                 onClick={toggleAudio}
                 aria-label={isPlaying ? "Pause voice note" : "Play voice note"}
-                className="w-10 h-10 shrink-0 rounded-full bg-blush flex items-center justify-center text-white transition-colors hover:bg-dusty-rose focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plum"
+                className="w-10 h-10 shrink-0 rounded-full bg-blush flex items-center justify-center text-white transition-colors hover:bg-dusty-rose focus-ring"
               >
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  {isPlaying ? (
-                    <>
-                      <rect x="6" y="4" width="4" height="16" rx="1" />
-                      <rect x="14" y="4" width="4" height="16" rx="1" />
-                    </>
-                  ) : (
-                    <polygon points="5,3 19,12 5,21" />
-                  )}
-                </svg>
+                <PlayPauseIcon playing={isPlaying} />
               </button>
 
               <div className="flex-1 min-w-0">
@@ -223,15 +215,9 @@ export default function MessageModal({ category, onClose }) {
             type="button"
             onClick={handleShuffle}
             disabled={category.messages.length < 2}
-            className="flex items-center gap-2 font-body text-sm text-taupe transition-colors hover:text-plum disabled:opacity-40 disabled:hover:text-taupe focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plum rounded"
+            className="flex items-center gap-2 font-body text-sm text-taupe transition-colors hover:text-plum disabled:opacity-40 disabled:hover:text-taupe focus-ring rounded"
           >
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-              <polyline points="16 3 21 3 21 8" />
-              <line x1="4" y1="20" x2="21" y2="3" />
-              <polyline points="21 16 21 21 16 21" />
-              <line x1="15" y1="15" x2="21" y2="21" />
-              <line x1="4" y1="4" x2="9" y2="9" />
-            </svg>
+            <ShuffleIcon />
             Another message
           </button>
           <span className="text-xs text-taupe/60 font-body whitespace-nowrap">

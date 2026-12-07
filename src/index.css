@@ -39,6 +39,17 @@
    width, is what runs out. */
 @custom-variant compact (@media (max-height: 700px));
 
+/* Keyboard focus indicator shared by every control. Pair with
+   `focus-ring-offset` on controls that sit directly on the cream page, so the
+   ring stands clear of the element's own colour. */
+@utility focus-ring {
+  @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plum;
+}
+
+@utility focus-ring-offset {
+  @apply focus-visible:ring-offset-2 focus-visible:ring-offset-cream;
+}
+
 html {
   /* Keep the scrollbar's space reserved at all times. Without this, locking
      scroll to open a modal removes the scrollbar, the page gets wider, and
