@@ -116,8 +116,11 @@ export default function MessageModal({ category, onClose }) {
             <span className="text-2xl sm:text-3xl shrink-0 drop-shadow-sm cramped:hidden" aria-hidden="true">
               {category.emoji}
             </span>
-            {/* "Open when…" lead-in, so the title reads as the full sentence */}
-            <h3 id={titleId} className={`flex flex-col min-w-0 leading-tight ${category.textColor}`}>
+            {/* "Open when…" lead-in, so the title reads as the full sentence.
+                Snug, not tight: Burmese marks above and below its letters
+                touched between the lead-in and the title, and between the
+                title's two lines on a phone */}
+            <h3 id={titleId} className={`flex flex-col min-w-0 leading-snug ${category.textColor}`}>
               {/* No letter-spacing: it pulls Burmese syllables apart */}
               <span className="font-body text-xs sm:text-sm opacity-80 cramped:pr-[44px]">
                 <span className="hidden cramped:inline" aria-hidden="true">
