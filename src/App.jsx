@@ -72,7 +72,7 @@ export default function App() {
           gap-4 sm:gap-6 compact:gap-3
         "
       >
-        <Jar isGlowing={jarOpen} isOpen={jarOpen} onClick={handleJarClick} />
+        <Jar isOpen={jarOpen} onClick={handleJarClick} />
 
         {showMoods ? (
           <div className="animate-[bounce-in_0.5s_ease-out] w-full">
