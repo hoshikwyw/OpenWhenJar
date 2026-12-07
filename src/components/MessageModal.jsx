@@ -130,7 +130,7 @@ export default function MessageModal({ category, onClose }) {
               {category.emoji}
             </span>
             <h3 id={titleId} className={`font-heading text-lg sm:text-xl ${category.textColor}`}>
-              {category.label.replace("Open when... ", "")}
+              {category.label}
             </h3>
           </div>
           <button

@@ -70,7 +70,7 @@ function MoodTags({ onSelect, selectedId }) {
                 {category.emoji}
               </span>
               <span className="block text-xs sm:text-sm leading-snug text-balance">
-                {category.label.replace("Open when... ", "")}
+                {category.label}
               </span>
 
               {/* Shimmer sweep on hover */}

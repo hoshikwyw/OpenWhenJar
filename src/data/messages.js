@@ -21,10 +21,17 @@ export const COUNTDOWN_LABEL = "until our next adventure ✨";
 // Set up: Discord Server → Channel Settings → Integrations → Webhooks
 export const WEBHOOK_URL = "";
 
+// Each category:
+//   id          Unique key
+//   label       Finishes the sentence "Open when..." — e.g. "you need a hug"
+//   emoji       Shown on the card and in the message header
+//   color, textColor, borderColor   Tailwind classes for the card
+//   glowColor   CSS colour for the glow around the selected card
+//   messages    { text, note?, photo?, audio? }[]
 export const categories = [
   {
     id: "hug",
-    label: "Open when... you need a hug",
+    label: "you need a hug",
     emoji: "🤗",
     color: "bg-blush",
     textColor: "text-plum",
@@ -49,7 +56,7 @@ export const categories = [
   },
   {
     id: "sad",
-    label: "Open when... you're feeling sad",
+    label: "you're feeling sad",
     emoji: "🌧️",
     color: "bg-lavender",
     textColor: "text-plum",
@@ -72,7 +79,7 @@ export const categories = [
   },
   {
     id: "laugh",
-    label: "Open when... you need a laugh",
+    label: "you need a laugh",
     emoji: "😂",
     color: "bg-peach",
     textColor: "text-plum",
@@ -95,7 +102,7 @@ export const categories = [
   },
   {
     id: "miss",
-    label: "Open when... you miss me",
+    label: "you miss me",
     emoji: "💭",
     color: "bg-[#FFD4A8]",
     textColor: "text-plum",
@@ -118,7 +125,7 @@ export const categories = [
   },
   {
     id: "stressed",
-    label: "Open when... you're stressed",
+    label: "you're stressed",
     emoji: "😮‍💨",
     color: "bg-sage",
     textColor: "text-plum",
@@ -141,7 +148,7 @@ export const categories = [
   },
   {
     id: "love",
-    label: "Open when... you're feeling lovey-dovey",
+    label: "you're feeling lovey-dovey",
     emoji: "💗",
     color: "bg-dusty-rose",
     textColor: "text-warm-white",
@@ -164,7 +171,7 @@ export const categories = [
   },
   {
     id: "angry",
-    label: "Open when... we just had a fight",
+    label: "we just had a fight",
     emoji: "🫂",
     color: "bg-taupe",
     textColor: "text-warm-white",
@@ -187,7 +194,7 @@ export const categories = [
   },
   {
     id: "bored",
-    label: "Open when... you're bored",
+    label: "you're bored",
     emoji: "🎲",
     color: "bg-[#C5B4E3]",
     textColor: "text-plum",
@@ -210,7 +217,7 @@ export const categories = [
   },
   {
     id: "confident",
-    label: "Open when... you need confidence",
+    label: "you need confidence",
     emoji: "👑",
     color: "bg-gold",
     textColor: "text-plum",
@@ -233,7 +240,7 @@ export const categories = [
   },
   {
     id: "sleep",
-    label: "Open when... you can't sleep",
+    label: "you can't sleep",
     emoji: "🌙",
     color: "bg-night",
     textColor: "text-lavender",
