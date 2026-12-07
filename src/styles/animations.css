@@ -29,9 +29,11 @@
   50% { opacity: 1; transform: scale(1) rotate(180deg); }
 }
 
-@keyframes slide-up {
-  from { opacity: 0; transform: translateY(30px) scale(0.95); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
+/* Dropdown entrance: settles down from its trigger rather than rising into
+   place. Pair with a transform-origin at the trigger's corner. */
+@keyframes menu-in {
+  from { opacity: 0; transform: translateY(-6px) scale(0.97); }
+  to { opacity: 1; transform: none; }
 }
 
 @keyframes lid-open {
@@ -52,6 +54,20 @@
   to { opacity: 1; }
 }
 
+/* Default entrance: a short rise with a fade. Small distances read as smooth;
+   large ones read as things flying in. */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Vertical bob for floating UI (the tap hint). Translation only — a tilting
+   pill of text looks unsteady rather than playful. */
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
 /* Cute floating hearts rising up.
    Applied to the OUTER particle element. `sway` runs on an inner element
    instead — two animations on one element that both touch `transform` do not
@@ -70,12 +86,12 @@
   75% { transform: translate3d(-15px, 0, 0) rotate(-6deg); }
 }
 
-/* Bounce in entrance */
-@keyframes bounce-in {
-  0% { opacity: 0; transform: scale(0.3); }
-  50% { opacity: 1; transform: scale(1.08); }
-  70% { transform: scale(0.95); }
-  100% { opacity: 1; transform: scale(1); }
+/* Entrance for cards: rises and grows slightly into place. Starting near
+   full size, with the bounce supplied by the spring easing curve, keeps it
+   lively without the jolt of growing from a third of the size. */
+@keyframes pop-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.94); }
+  to { opacity: 1; transform: none; }
 }
 
 /* Confetti pop */

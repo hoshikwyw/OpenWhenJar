@@ -37,7 +37,7 @@ function createParticle(staggered = false) {
     },
     swayStyle: {
       willChange: "transform",
-      animation: `sway ${sway}s ease-in-out ${delay}s infinite`,
+      animation: `sway ${sway}s var(--ease-gentle) ${delay}s infinite`,
     },
   };
 }

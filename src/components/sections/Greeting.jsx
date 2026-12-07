@@ -37,7 +37,7 @@ export default function Greeting() {
   const { title, subtitle } = getGreeting(new Date().getHours());
 
   return (
-    <div className="text-center py-2 sm:py-4 compact:py-1 px-4 animate-[fade-in_1s_ease-out]">
+    <div className="text-center py-2 sm:py-4 compact:py-1 px-4 animate-fade-in">
       <h1
         className="reduce-motion-safe-text font-logo text-fluid-hero mb-2 compact:mb-1 leading-tight bg-clip-text text-transparent text-balance"
         style={{
@@ -48,7 +48,7 @@ export default function Greeting() {
       >
         {title(PARTNER_NAME)}
       </h1>
-      <p className="font-body text-fluid-lead text-ink-soft animate-[fade-in_1.5s_ease-out] text-balance">
+      <p className="font-body text-fluid-lead text-ink-soft animate-fade-up [animation-delay:150ms] text-balance">
         {subtitle}
       </p>
     </div>

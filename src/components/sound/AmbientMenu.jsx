@@ -45,7 +45,7 @@ export default function AmbientMenu() {
           focus-ring
         `}
       >
-        <span className={activeId ? "inline-block animate-[note-dance_1.2s_ease-in-out_infinite]" : ""}>
+        <span className={activeId ? "inline-block animate-note-dance" : ""}>
           {activeId ? "♪" : "♫"}
         </span>
       </button>
@@ -57,7 +57,7 @@ export default function AmbientMenu() {
           className="
             absolute right-0 top-full mt-3 w-60 p-2
             rounded-2xl bg-warm-white border border-blush/20 shadow-float
-            animate-[slide-up_0.2s_ease-out]
+            origin-top-right animate-menu-in
           "
         >
           <div className="flex items-center justify-between gap-2 px-1.5 pb-2 mb-1.5 border-b border-blush/15">
@@ -87,7 +87,7 @@ export default function AmbientMenu() {
                   role="menuitemradio"
                   aria-checked={isActive}
                   onClick={() => selectSound(sound.id)}
-                  style={{ animation: `slide-up 0.15s ease-out ${i * 0.03}s both` }}
+                  style={{ animation: `fade-up 0.3s var(--ease-smooth) ${i * 0.025}s both` }}
                   className={`
                     flex items-center gap-2 px-2.5 py-2 pointer-coarse:py-2.5 rounded-xl text-sm font-body text-left
                     transition-colors duration-200

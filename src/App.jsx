@@ -39,7 +39,7 @@ export default function App() {
 
       {/* Top padding drops the headline below the fixed sound controls until
           the screen is wide enough for the two to sit side by side */}
-      <header className="relative z-10 w-full pt-14 md:pt-2 animate-[bounce-in_0.8s_ease-out]">
+      <header className="relative z-10 w-full pt-14 md:pt-2 animate-fade-up">
         <Greeting />
       </header>
 
@@ -54,7 +54,7 @@ export default function App() {
         <Jar isOpen={isOpen} onClick={handleJarClick} />
 
         {showMoods ? (
-          <div className="animate-[bounce-in_0.5s_ease-out] w-full">
+          <div className="animate-fade-up w-full">
             <MoodGrid onSelect={setSelectedCategory} selectedId={selectedCategory?.id} />
           </div>
         ) : (

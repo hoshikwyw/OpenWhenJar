@@ -38,11 +38,11 @@ function MoodGrid({ onSelect, selectedId }) {
               onPointerEnter={(event) => event.pointerType === "mouse" && play("hover")}
               aria-pressed={isSelected}
               style={{
-                animation: `bounce-in 0.5s ease-out ${Math.min(i * STAGGER_STEP_S, MAX_STAGGER_S)}s both`,
+                animationDelay: `${Math.min(i * STAGGER_STEP_S, MAX_STAGGER_S)}s`,
                 boxShadow: isSelected ? `0 0 24px ${category.glowColor}` : undefined,
               }}
               className={`
-                mood-grid-item group relative overflow-hidden isolate
+                mood-grid-item animate-pop-in group relative overflow-hidden isolate
                 ${category.color} ${category.textColor}
                 min-h-24 sm:min-h-[6.5rem]
                 flex flex-col items-center justify-center
@@ -50,7 +50,7 @@ function MoodGrid({ onSelect, selectedId }) {
                 border ${category.borderColor}
                 font-body
                 shadow-soft inset-shadow-[0_1px_0_rgb(255_255_255/0.6)]
-                transition-[transform,box-shadow] duration-300 ease-out
+                transition-[transform,box-shadow] duration-300 ease-smooth
                 hover:-translate-y-1 hover:scale-[1.03] hover:shadow-lift
                 active:scale-[0.96] active:translate-y-0
                 focus-ring focus-ring-offset
@@ -77,7 +77,7 @@ function MoodGrid({ onSelect, selectedId }) {
               {/* Shimmer sweep on hover */}
               <span
                 aria-hidden="true"
-                className="absolute inset-0 bg-linear-to-r from-transparent via-white/25 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-out"
+                className="absolute inset-0 bg-linear-to-r from-transparent via-white/25 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-smooth"
               />
             </button>
           );

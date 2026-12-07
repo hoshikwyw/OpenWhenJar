@@ -96,7 +96,7 @@ export default function JarArtwork({ isOpen }) {
   return (
     <svg
       viewBox="0 0 100 130"
-      className={`${isOpen ? OPEN_WIDTH : CLOSED_WIDTH} h-auto transition-[width] duration-700 ease-out`}
+      className={`${isOpen ? OPEN_WIDTH : CLOSED_WIDTH} h-auto transition-[width] duration-700 ease-smooth`}
       xmlns="http://www.w3.org/2000/svg"
       aria-hidden="true"
     >

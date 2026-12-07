@@ -57,7 +57,7 @@ export default function HeartPing() {
           ? "bg-blush/30 text-dusty-rose border-blush/40"
           : "bg-white/75 text-ink-soft border-white/70 hover:bg-white/95 hover:text-plum hover:-translate-y-0.5"}
         border shadow-soft
-        transition-[transform,box-shadow,background-color,color] duration-300
+        transition-[transform,box-shadow,background-color,color] duration-300 ease-smooth
         hover:shadow-lift active:scale-95 active:translate-y-0
         disabled:cursor-default
         focus-ring focus-ring-offset
@@ -65,7 +65,7 @@ export default function HeartPing() {
     >
       <span
         aria-hidden="true"
-        className={`inline-block text-lg ${isSending ? "animate-[heart-beat_0.6s_ease-in-out_infinite]" : ""}`}
+        className={`inline-block text-lg ${isSending ? "animate-heart-beat" : ""}`}
       >
         {sent ? "💗" : "🤍"}
       </span>

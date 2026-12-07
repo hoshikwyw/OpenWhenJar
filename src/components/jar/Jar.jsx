@@ -34,7 +34,7 @@ function Jar({ isOpen, onClick }) {
          SVG tree on every pointer enter and leave. */
       className="
         group relative select-none rounded-3xl cursor-pointer
-        hover:animate-[wiggle_0.5s_ease-in-out]
+        hover:animate-wiggle
         focus-ring focus-visible:ring-offset-4 focus-visible:ring-offset-cream
       "
       style={{

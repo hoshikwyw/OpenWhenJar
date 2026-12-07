@@ -70,7 +70,7 @@ export default function MessageModal({ category, onClose }) {
       */}
       <div
         aria-hidden="true"
-        className={`absolute inset-0 bg-plum/40 backdrop-blur-sm transition-opacity duration-300 ${
+        className={`absolute inset-0 bg-plum/40 backdrop-blur-sm transition-opacity duration-300 ease-smooth ${
           isVisible ? "opacity-100" : "opacity-0"
         }`}
       />
@@ -93,7 +93,7 @@ export default function MessageModal({ category, onClose }) {
           bg-warm-white rounded-3xl
           shadow-2xl border border-blush/30
           overflow-hidden focus:outline-none
-          transition-[opacity,transform] duration-300 ease-out
+          transition-[opacity,transform] duration-300 ease-smooth
           ${isVisible ? "opacity-100 scale-100 translate-y-0" : "opacity-0 scale-95 translate-y-4"}
         `}
       >
