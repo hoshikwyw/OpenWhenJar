@@ -18,6 +18,7 @@ A digital "Open When" letter jar for your long-distance partner. Tap the jar, pi
 - **Cute animations** - Shimmer text, bouncy cards, breathing glow, staggered entrances
 - **Mobile-first** - Fluid type and layout from small phones to large monitors, including landscape and notched screens
 - **Add to Home Screen** - Installs like an app, opening full-screen with its own jar icon
+- **Works offline** - After one visit the app, letters and fonts open with no signal; photos and voice notes once they have been seen. A new version you publish shows up the next time it is opened online
 - **Accessible** - Full keyboard support, screen-reader labelling, and it respects "reduce motion"
 
 ## Quick Start
@@ -155,6 +156,7 @@ src/
     useSound.js             # Sound effects + mute state
     useAmbientSound.js      # Which ambient bed is playing
     useModalA11y.js         # Focus trap, Escape to close, scroll lock
+    useCloseOnBack.js       # The phone's Back button closes a letter
     useDismiss.js           # Close a popover on outside click or Escape
     useTimers.js            # setTimeout that is cleared on unmount
     usePrefersReducedMotion.js
@@ -165,6 +167,8 @@ src/
   lib/
     random.js               # Seeded randomness for decorative elements
     timeOfDay.js            # Parts of the day, shared by the greeting and the background
+    offline.js              # Registers the offline worker (production builds only)
+    warnMissing.js          # Dev-time console warning for a missing photo or voice note
   styles/
     index.css               # Entry: imports Tailwind and the files below
     theme.css               # Design tokens: fonts, colours, type, shadows
@@ -175,6 +179,7 @@ public/
   favicon.svg               # The jar icon (browser tab)
   apple-touch-icon.png      # iPhone home-screen icon, rendered from favicon.svg
   manifest.webmanifest      # Makes it installable ("Add to Home Screen")
+  sw.js                     # Offline worker: keeps a copy of the app on the device
   icon-*.png                # App icons for the manifest, rendered from favicon.svg
   photos/                   # Your photos go here (create it)
   audio/                    # Your voice notes go here (create it)

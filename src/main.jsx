@@ -1,6 +1,7 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import App from "./App.jsx";
+import { registerOffline } from "./lib/offline";
 import { applyTimeOfDay } from "./lib/timeOfDay";
 
 // Handwriting fonts, served with the app rather than from Google Fonts: one
@@ -24,3 +25,5 @@ createRoot(document.getElementById("root")).render(
     <App />
   </StrictMode>,
 );
+
+registerOffline();
