@@ -1,17 +1,15 @@
-/** Floating "Tap the jar" prompt shown until the jar is opened. */
+/**
+ * "Tap the jar" caption shown until the jar is opened. A light caption rather
+ * than a button-like pill: it points at the jar, and should not look like
+ * something to tap itself.
+ */
 export default function TapHint() {
   return (
     <p className="animate-fade-up [animation-delay:400ms] text-center">
-      <span
-        className="
-          inline-flex items-center gap-2 rounded-full
-          border border-white/70 bg-white/70 px-4 py-1.5
-          font-body text-sm text-ink-soft shadow-soft
-          animate-bob
-        "
-      >
-        <span aria-hidden="true">👆</span>
+      <span className="inline-flex items-center gap-2 font-body text-fluid-lead text-ink-soft animate-bob">
+        <span aria-hidden="true" className="text-blush">✦</span>
         Tap the jar to open it
+        <span aria-hidden="true" className="text-blush">✦</span>
       </span>
     </p>
   );

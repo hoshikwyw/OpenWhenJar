@@ -63,9 +63,13 @@ export default function App() {
 
         <Countdown />
 
-        <div className="pb-4 sm:pb-6">
-          <HeartPing />
-        </div>
+        {/* "I was here" tells them the jar was opened, so it arrives with the
+            moods. Before that the closed jar has a single call to action. */}
+        {showMoods && (
+          <div className="pb-4 sm:pb-6 animate-fade-up [animation-delay:350ms]">
+            <HeartPing />
+          </div>
+        )}
       </main>
 
       {selectedCategory && (
