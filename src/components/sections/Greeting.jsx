@@ -37,9 +37,9 @@ export default function Greeting() {
   const { title, subtitle } = getGreeting(new Date().getHours());
 
   return (
-    <div className="text-center py-2 sm:py-4 px-4 animate-[fade-in_1s_ease-out]">
+    <div className="text-center py-2 sm:py-4 compact:py-1 px-4 animate-[fade-in_1s_ease-out]">
       <h1
-        className="reduce-motion-safe-text font-logo text-fluid-hero mb-2 leading-tight bg-clip-text text-transparent text-balance"
+        className="reduce-motion-safe-text font-logo text-fluid-hero mb-2 compact:mb-1 leading-tight bg-clip-text text-transparent text-balance"
         style={{
           backgroundImage: "linear-gradient(90deg, #6B4C5A, #D4818A, #D4A574, #6B4C5A)",
           backgroundSize: "200% auto",
