@@ -6,42 +6,95 @@ const MS_PER_MINUTE = MS_PER_SECOND * 60;
 const MS_PER_HOUR = MS_PER_MINUTE * 60;
 const MS_PER_DAY = MS_PER_HOUR * 24;
 
-/** Returns the remaining time, or `null` once the date has passed. */
-function calculateTimeLeft() {
-  const diff = new Date(`${COUNTDOWN_DATE}T00:00:00`) - new Date();
-  if (diff <= 0) return null;
+/** Each tile's label, singular and plural: "01 day", not "01 days". */
+const UNITS = {
+  days: ["day", "days"],
+  hours: ["hour", "hours"],
+  minutes: ["minute", "minutes"],
+  seconds: ["second", "seconds"],
+};
 
-  return {
-    days: Math.floor(diff / MS_PER_DAY),
-    hours: Math.floor((diff / MS_PER_HOUR) % 24),
-    minutes: Math.floor((diff / MS_PER_MINUTE) % 60),
-    seconds: Math.floor((diff / MS_PER_SECOND) % 60),
-  };
+/**
+ * COUNTDOWN_DATE as local midnight, or `null` if it is empty (no countdown)
+ * or not a real YYYY-MM-DD date. Strict on purpose: "2027-2-14" used to show
+ * "NaN" in every tile, and "2027-02-31" quietly counted to 3 March.
+ */
+function parseDate(value) {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+  if (!match) return null;
+  const [year, month, day] = match.slice(1).map(Number);
+  const date = new Date(year, month - 1, day);
+  return date.getMonth() === month - 1 && date.getDate() === day ? date : null;
 }
 
-/** Live countdown to the next anniversary or meetup. */
+const TARGET = parseDate(COUNTDOWN_DATE);
+
+if (COUNTDOWN_DATE && !TARGET && import.meta.env.DEV) {
+  console.warn(`COUNTDOWN_DATE "${COUNTDOWN_DATE}" is not a date like "2027-02-14", so the countdown is hidden. Check src/data/messages.js.`);
+}
+
+/**
+ * Where the countdown stands: the time left, `{ isToday: true }` all through
+ * the day itself, or `null` once it has passed (or there is no date).
+ */
+function getCountdown(now = Date.now()) {
+  if (!TARGET) return null;
+
+  const diff = TARGET - now;
+  if (diff > 0) {
+    return {
+      isToday: false,
+      parts: {
+        days: Math.floor(diff / MS_PER_DAY),
+        hours: Math.floor((diff / MS_PER_HOUR) % 24),
+        minutes: Math.floor((diff / MS_PER_MINUTE) % 60),
+        seconds: Math.floor((diff / MS_PER_SECOND) % 60),
+      },
+    };
+  }
+
+  const dayAfter = new Date(TARGET);
+  dayAfter.setDate(dayAfter.getDate() + 1);
+  return now < dayAfter ? { isToday: true } : null;
+}
+
+const PANEL = "rounded-2xl border border-white/70 bg-white/75 dark:border-white/12 dark:bg-white/8 shadow-soft";
+
+/** Live countdown to the next anniversary or meetup, and a greeting on the day. */
 export default function Countdown() {
-  const [timeLeft, setTimeLeft] = useState(calculateTimeLeft);
+  const [countdown, setCountdown] = useState(getCountdown);
 
   useEffect(() => {
+    if (!getCountdown()) return;
+
     const timer = setInterval(() => {
-      const next = calculateTimeLeft();
-      setTimeLeft(next);
-      // Stop ticking once the date has passed.
+      const next = getCountdown();
+      setCountdown(next);
+      // Stop ticking once the day has passed.
       if (!next) clearInterval(timer);
     }, MS_PER_SECOND);
 
     return () => clearInterval(timer);
   }, []);
 
-  if (!timeLeft) return null;
+  if (!countdown) return null;
+
+  if (countdown.isToday) {
+    return (
+      <div className="text-center py-2 sm:py-3 compact:py-1 px-4">
+        {/* Opaque enough to read without a backdrop-filter — one less surface
+            to re-blur every frame as particles drift past behind it */}
+        <p className={`${PANEL} inline-block px-5 py-2 font-heading text-xl sm:text-2xl text-plum dark:text-moon`}>
+          Today&rsquo;s the day <span aria-hidden="true">✨</span>
+        </p>
+      </div>
+    );
+  }
 
   return (
     <div className="text-center py-2 sm:py-3 compact:py-1 px-4">
-      {/* Opaque enough to read without a backdrop-filter — one less surface to
-          re-blur every frame as particles drift past behind it */}
-      <div className="inline-flex items-center gap-1 rounded-2xl border border-white/70 bg-white/75 dark:border-white/12 dark:bg-white/8 px-2 py-1.5 shadow-soft">
-        {Object.entries(timeLeft).map(([unit, value], i) => (
+      <div className={`${PANEL} inline-flex items-center gap-1 px-2 py-1.5`}>
+        {Object.entries(countdown.parts).map(([unit, value], i) => (
           <div key={unit} className="flex items-center gap-1">
             {/* Separator between tiles, not before the first */}
             {i > 0 && <span aria-hidden="true" className="w-px h-6 bg-blush/25" />}
@@ -50,7 +103,7 @@ export default function Countdown() {
                 {String(value).padStart(2, "0")}
               </span>
               <span className="font-body text-[9px] uppercase tracking-[0.14em] text-ink-soft dark:text-moon-soft">
-                {unit}
+                {UNITS[unit][value === 1 ? 0 : 1]}
               </span>
             </div>
           </div>

@@ -13,7 +13,8 @@
 
 export const PARTNER_NAME = "Babe"; // Her name for greetings
 
-// Anniversary or next meetup date (YYYY-MM-DD format)
+// Anniversary or next meetup date (YYYY-MM-DD format). On the day itself it
+// says "Today's the day"; afterwards, or left as "", there is no countdown.
 export const COUNTDOWN_DATE = "2025-08-14";
 export const COUNTDOWN_LABEL = "until our next adventure ✨";
 
