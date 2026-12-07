@@ -100,7 +100,7 @@ const ITEM_COMPONENTS = {
  * Rendered as a real <button> so it is reachable by keyboard and announced
  * to screen readers.
  */
-function JarSvg({ isGlowing, isOpen, onClick }) {
+function Jar({ isGlowing, isOpen, onClick }) {
   return (
     <button
       type="button"
@@ -215,4 +215,4 @@ function JarSvg({ isGlowing, isOpen, onClick }) {
 
 /* Memoised: the SVG is a large static tree, and without this it re-rendered
    every time the app opened or closed a message modal. */
-export default memo(JarSvg);
+export default memo(Jar);

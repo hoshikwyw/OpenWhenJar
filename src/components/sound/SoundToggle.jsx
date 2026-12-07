@@ -1,5 +1,5 @@
 import { useSound } from "@/hooks/useSound";
-import { SpeakerIcon } from "./icons";
+import { SpeakerIcon } from "@/components/ui/icons";
 
 /**
  * Global mute switch. Silences UI effects and ambient beds together by

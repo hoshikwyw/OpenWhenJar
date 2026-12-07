@@ -6,7 +6,7 @@ import { useSound } from "@/hooks/useSound";
 const STAGGER_STEP_S = 0.06;
 const MAX_STAGGER_S = 0.5;
 
-function MoodTags({ onSelect, selectedId }) {
+function MoodGrid({ onSelect, selectedId }) {
   const { play } = useSound();
 
   const handleSelect = (category) => {
@@ -87,4 +87,4 @@ function MoodTags({ onSelect, selectedId }) {
 }
 
 /* Memoised so opening or closing a message does not re-render all 10 cards. */
-export default memo(MoodTags);
+export default memo(MoodGrid);

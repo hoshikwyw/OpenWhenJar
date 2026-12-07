@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useModalA11y } from "@/hooks/useModalA11y";
 import { useSound } from "@/hooks/useSound";
 import { useTimers } from "@/hooks/useTimers";
-import { ShuffleIcon } from "./icons";
+import { ShuffleIcon } from "@/components/ui/icons";
 import MessageBody from "./MessageBody";
 
 const CLOSE_ANIMATION_MS = 300;

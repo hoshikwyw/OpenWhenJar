@@ -1,4 +1,4 @@
-import AmbientToggle from "./AmbientToggle";
+import AmbientMenu from "./AmbientMenu";
 import SoundToggle from "./SoundToggle";
 
 /**
@@ -21,7 +21,7 @@ export default function SoundControls() {
     >
       <SoundToggle />
       <span className="w-px h-5 bg-blush/25" aria-hidden="true" />
-      <AmbientToggle />
+      <AmbientMenu />
     </div>
   );
 }

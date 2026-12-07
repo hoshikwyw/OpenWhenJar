@@ -5,7 +5,7 @@ import { useDismiss } from "@/hooks/useDismiss";
 import { useSound } from "@/hooks/useSound";
 
 /** Ambient-sound button and its dropdown picker. */
-export default function AmbientToggle() {
+export default function AmbientMenu() {
   const [isOpen, setIsOpen] = useState(false);
   const containerRef = useRef(null);
   const { activeId, toggle, stop } = useAmbientSound();

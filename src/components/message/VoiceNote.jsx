@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useSound } from "@/hooks/useSound";
 import { randomBetween } from "@/lib/random";
-import { PlayPauseIcon } from "./icons";
+import { PlayPauseIcon } from "@/components/ui/icons";
 
 /**
  * Bar heights for the waveform.

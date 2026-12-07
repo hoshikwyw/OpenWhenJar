@@ -2,16 +2,16 @@ import { useCallback, useState } from "react";
 import { useAudioUnlock, useSound } from "@/hooks/useSound";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import { useTimers } from "@/hooks/useTimers";
-import ConfettiBurst from "@/components/ConfettiBurst";
-import Countdown from "@/components/Countdown";
-import FloatingParticles from "@/components/FloatingParticles";
-import Greeting from "@/components/Greeting";
-import HeartPing from "@/components/HeartPing";
-import JarSvg from "@/components/JarSvg";
-import MessageModal from "@/components/MessageModal";
-import MoodTags from "@/components/MoodTags";
-import SoundControls from "@/components/SoundControls";
-import TapHint from "@/components/TapHint";
+import ConfettiBurst from "@/components/effects/ConfettiBurst";
+import FloatingParticles from "@/components/effects/FloatingParticles";
+import Jar from "@/components/jar/Jar";
+import TapHint from "@/components/jar/TapHint";
+import MessageModal from "@/components/message/MessageModal";
+import MoodGrid from "@/components/moods/MoodGrid";
+import Countdown from "@/components/sections/Countdown";
+import Greeting from "@/components/sections/Greeting";
+import HeartPing from "@/components/sections/HeartPing";
+import SoundControls from "@/components/sound/SoundControls";
 
 /** Lets the lid finish lifting before the mood grid slides in. */
 const MOODS_REVEAL_DELAY_MS = 600;
@@ -31,7 +31,7 @@ export default function App() {
   // Stable so the modal's focus-trap effect does not re-run on every render.
   const handleCloseModal = useCallback(() => setSelectedCategory(null), []);
 
-  // Identity only changes when the jar first opens, so the memoised JarSvg
+  // Identity only changes when the jar first opens, so the memoised Jar
   // stays stable while modals open and close.
   const handleJarClick = useCallback(() => {
     if (jarOpen) {
@@ -72,11 +72,11 @@ export default function App() {
           gap-4 sm:gap-6 compact:gap-3
         "
       >
-        <JarSvg isGlowing={jarOpen} isOpen={jarOpen} onClick={handleJarClick} />
+        <Jar isGlowing={jarOpen} isOpen={jarOpen} onClick={handleJarClick} />
 
         {showMoods ? (
           <div className="animate-[bounce-in_0.5s_ease-out] w-full">
-            <MoodTags onSelect={setSelectedCategory} selectedId={selectedCategory?.id} />
+            <MoodGrid onSelect={setSelectedCategory} selectedId={selectedCategory?.id} />
           </div>
         ) : (
           <TapHint />
