@@ -87,8 +87,8 @@ export default function HeartPing() {
         title="ဒီမှာ ရောက်နေကြောင်း အသိပေးရန်"
         className={`
           group relative
-          flex items-center gap-2
-          px-4 py-2 rounded-full
+          flex items-center gap-2 max-w-full
+          px-4 cramped:px-[16px] py-2 rounded-full
           font-body text-sm
           ${sent
             ? "bg-blush/35 text-plum-deep border-blush/60 dark:bg-blush/20 dark:text-moon dark:border-blush/40"
@@ -108,7 +108,8 @@ export default function HeartPing() {
         >
           {sent ? "💗" : "🤍"}
         </span>
-        <span className="text-xs sm:text-sm">{LABELS[status]}</span>
+        {/* Never wider than the screen: with very large text the words wrap */}
+        <span className="min-w-0 text-xs sm:text-sm text-balance">{LABELS[status]}</span>
 
         {isSending && <span className="absolute inset-0 rounded-full border-2 border-blush animate-ping" aria-hidden="true" />}
       </button>

@@ -81,10 +81,10 @@ export default function Countdown() {
 
   if (countdown.isToday) {
     return (
-      <div className="text-center py-2 sm:py-3 compact:py-1 px-4">
+      <div className="text-center py-2 sm:py-3 compact:py-1 px-4 cramped:px-0">
         {/* Opaque enough to read without a backdrop-filter — one less surface
             to re-blur every frame as particles drift past behind it */}
-        <p className={`${PANEL} inline-block px-5 py-2 font-heading text-xl sm:text-2xl text-plum dark:text-moon`}>
+        <p className={`${PANEL} inline-block max-w-full px-5 cramped:px-[16px] py-2 font-heading text-balance text-xl sm:text-2xl text-plum dark:text-moon`}>
           ဒီနေ့ပဲ ရောက်ပြီ <span aria-hidden="true">✨</span>
         </p>
       </div>
@@ -92,12 +92,14 @@ export default function Countdown() {
   }
 
   return (
-    <div className="text-center py-2 sm:py-3 compact:py-1 px-4">
-      <div className={`${PANEL} inline-flex items-center gap-1 px-2 py-1.5`}>
+    <div className="text-center py-2 sm:py-3 compact:py-1 px-4 cramped:px-0">
+      {/* With very large text on a narrow phone (cramped) the four tiles
+          sit two by two; in one row they ran off both sides of the screen */}
+      <div className={`${PANEL} inline-flex cramped:grid cramped:grid-cols-2 cramped:gap-y-2 items-center gap-1 px-2 py-1.5 max-w-full`}>
         {Object.entries(countdown.parts).map(([unit, value], i) => (
           <div key={unit} className="flex items-center gap-1">
             {/* Separator between tiles, not before the first */}
-            {i > 0 && <span aria-hidden="true" className="w-px h-6 bg-blush/25" />}
+            {i > 0 && <span aria-hidden="true" className="w-px h-6 bg-blush/25 cramped:hidden" />}
             {/* Room between digit and label for the vowel marks Burmese puts
                 above its letters (they touched the digits); taken from the
                 tile padding, so the panel stays the height App.jsx aligns
@@ -106,15 +108,16 @@ export default function Countdown() {
               <span className="font-heading text-xl sm:text-2xl leading-none text-plum dark:text-moon tabular-nums">
                 {String(value).padStart(2, "0")}
               </span>
-              {/* Not letter-spaced: that pulls Burmese syllables apart */}
-              <span className="font-body text-[11px] leading-snug text-ink-soft dark:text-moon-soft">
+              {/* Not letter-spaced: that pulls Burmese syllables apart. In rem
+                  (11px at the usual size) so it grows with her text setting */}
+              <span className="font-body text-[0.6875rem] leading-snug text-ink-soft dark:text-moon-soft">
                 {UNITS[unit]}
               </span>
             </div>
           </div>
         ))}
       </div>
-      <p className="font-body text-xs text-ink-soft dark:text-moon-soft mt-2">{COUNTDOWN_LABEL}</p>
+      <p className="font-body text-xs text-ink-soft dark:text-moon-soft mt-2 text-balance">{COUNTDOWN_LABEL}</p>
     </div>
   );
 }
