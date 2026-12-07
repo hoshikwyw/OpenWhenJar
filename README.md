@@ -168,6 +168,8 @@ src/
     utilities.css           # focus-ring and other project utilities
     animations.css          # Keyframes and reduced-motion rules
 public/
+  favicon.svg               # The jar icon (browser tab)
+  apple-touch-icon.png      # iPhone home-screen icon, rendered from favicon.svg
   photos/                   # Your photos go here (create it)
   audio/                    # Your voice notes go here (create it)
 ```

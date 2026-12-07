@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- The jar from the app, simplified to read at 16px: cork lid, pink glass,
+       a paper label and a heart. -->
+  <defs>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#FFFFFF" />
+      <stop offset="0.45" stop-color="#FCE7EA" />
+      <stop offset="1" stop-color="#F2C9D1" />
+    </linearGradient>
+    <linearGradient id="lid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E3C196" />
+      <stop offset="1" stop-color="#B8895C" />
+    </linearGradient>
+  </defs>
+
+  <!-- Lid and band -->
+  <rect x="19" y="4" width="26" height="8" rx="3" fill="url(#lid)" stroke="#9E7450" stroke-width="1.5" />
+  <rect x="16" y="11" width="32" height="7" rx="2.5" fill="#C9A07A" stroke="#9E7450" stroke-width="1.5" />
+
+  <!-- Glass body -->
+  <path
+    d="M18,18 C13,24 11,30 11,37 L11,52 C11,58 17,61 32,61 C47,61 53,58 53,52 L53,37 C53,30 51,24 46,18 Z"
+    fill="url(#glass)"
+    stroke="#B48F86"
+    stroke-width="2"
+    stroke-linejoin="round"
+  />
+  <!-- Light down the left side -->
+  <path d="M17,30 C15.5,37 15.5,46 17.5,54" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" />
+
+  <!-- Heart -->
+  <path
+    d="M32,50 C24,44.5 21,40.5 21,36.5 C21,33.2 23.6,31 26.6,31 C29,31 30.8,32.4 32,34.3 C33.2,32.4 35,31 37.4,31 C40.4,31 43,33.2 43,36.5 C43,40.5 40,44.5 32,50 Z"
+    fill="#E5788F"
+  />
+</svg>
