@@ -63,7 +63,9 @@ export default function VoiceNote({ src }) {
   const progress = duration > 0 ? currentTime / duration : 0;
   const playedBars = Math.round(progress * WAVEFORM_BARS.length);
   // Before playback starts, show how long the note is; during it, how far in.
-  const timeLabel = currentTime > 0 ? `${formatTime(currentTime)} / ${formatTime(duration)}` : formatTime(duration);
+  // Nothing until the file reports its length, rather than a misleading 0:00.
+  const hasDuration = Number.isFinite(duration);
+  const timeLabel = !hasDuration ? null : currentTime > 0 ? `${formatTime(currentTime)} / ${formatTime(duration)}` : formatTime(duration);
 
   return (
     <div className="flex items-center gap-3 rounded-2xl border border-gold/20 bg-cream p-3 shadow-soft">
@@ -85,7 +87,9 @@ export default function VoiceNote({ src }) {
       <div className="flex-1 min-w-0">
         <div className="flex items-baseline justify-between gap-2">
           <p className="font-body text-xs text-ink-soft truncate">🎤 Voice note from me</p>
-          <span className="shrink-0 whitespace-nowrap font-body text-xs text-ink-soft tabular-nums">{timeLabel}</span>
+          {timeLabel && (
+            <span className="shrink-0 whitespace-nowrap font-body text-xs text-ink-soft tabular-nums">{timeLabel}</span>
+          )}
         </div>
         {/* The waveform spans the row and fills from the left as it plays.
             Bars are capped in width and spread out, so they stay slim in the

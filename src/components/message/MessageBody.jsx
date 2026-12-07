@@ -15,11 +15,26 @@ const RULED_TEXT = {
   backgroundImage: `repeating-linear-gradient(to bottom, transparent 0, transparent calc(${RULE} - 1px), ${RULE_COLOR} calc(${RULE} - 1px), ${RULE_COLOR} ${RULE})`,
 };
 
+/**
+ * A printed snapshot: white border, deeper at the bottom like an instant
+ * photo, taped in at a slight tilt the opposite way to the sticky note.
+ */
 function Photo({ src }) {
   return (
-    <div className="rounded-2xl overflow-hidden shadow-md">
-      <img src={src} alt="A memory of us" loading="lazy" className="w-full h-40 sm:h-48 object-cover" />
-    </div>
+    <figure className="relative mx-3 mt-2 rounded-md bg-white p-2 pb-5 sm:p-2.5 sm:pb-6 shadow-lift" style={{ transform: "rotate(1deg)" }}>
+      {/* Strip of tape holding the print on */}
+      <span
+        aria-hidden="true"
+        className="absolute -top-2 right-8 z-10 w-10 h-3.5 rounded-xs bg-gold/25 border-x border-gold/20"
+        style={{ transform: "rotate(4deg)" }}
+      />
+      <img
+        src={src}
+        alt="A memory of us"
+        loading="lazy"
+        className="block w-full h-40 sm:h-52 rounded-xs object-cover bg-peach/40"
+      />
+    </figure>
   );
 }
 
