@@ -5,18 +5,26 @@
 // opens with no signal. Registered in production only (see
 // src/lib/offline.js); the dev server is never cached.
 //
+// Every path is relative to where the site is served from (its scope),
+// so it works at a domain's root or in a folder like /repo-name/.
+//
 //   The page          Fresh from the network when there is one, so a
 //                     new version shows up on the next open. With no
 //                     signal, or none within a few seconds, the copy.
-//   /assets/*         Scripts, styles, fonts. Vite names them by their
+//   assets/*          Scripts, styles, fonts. Vite names them by their
 //                     content, so a copy can never be out of date:
 //                     served from the copy whenever there is one.
 //   Everything else   Photos, voice notes, icons: from the copy when
 //                     there is one, refreshed in the background.
 // ============================================================
 
-const CACHE = "openjar-v1";
-const PAGE = "/";
+const SCOPE = self.registration.scope; // e.g. "https://host/repo-name/"
+const SCOPE_PATH = new URL(SCOPE).pathname;
+const ASSETS_PATH = `${SCOPE_PATH}assets/`;
+// Named per scope, so two copies of the app on one host keep separate copies.
+const CACHE_PREFIX = "openjar-";
+const CACHE = `${CACHE_PREFIX}v1:${SCOPE_PATH}`;
+const PAGE = SCOPE;
 const NETWORK_TIMEOUT_MS = 3000;
 
 // Hosts often send `Vary: Origin`, and the page asks for its scripts with an
@@ -28,7 +36,7 @@ self.addEventListener("install", (event) => {
   event.waitUntil(
     caches
       .open(CACHE)
-      .then((cache) => cache.addAll([PAGE, "/manifest.webmanifest", "/favicon.svg", "/icon-192.png"]))
+      .then((cache) => cache.addAll([PAGE, ...["manifest.webmanifest", "favicon.svg", "icon-192.png"].map((file) => SCOPE + file)]))
       .then(() => self.skipWaiting()),
   );
 });
@@ -37,7 +45,14 @@ self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches
       .keys()
-      .then((names) => Promise.all(names.filter((name) => name !== CACHE).map((name) => caches.delete(name))))
+      .then((names) =>
+        Promise.all(
+          names
+            // Older versions of this copy only; never another app's caches.
+            .filter((name) => name.startsWith(CACHE_PREFIX) && name.endsWith(`:${SCOPE_PATH}`) && name !== CACHE)
+            .map((name) => caches.delete(name)),
+        ),
+      )
       .then(() => self.clients.claim()),
   );
 });
@@ -71,7 +86,7 @@ self.addEventListener("fetch", (event) => {
     event.respondWith(pageFromNetworkFirst(request));
   } else if (request.headers.has("range")) {
     event.respondWith(rangeFromCopy(request));
-  } else if (url.pathname.startsWith("/assets/")) {
+  } else if (url.pathname.startsWith(ASSETS_PATH)) {
     event.respondWith(copyFirst(request));
   } else {
     event.respondWith(copyThenRefresh(request, event));
@@ -115,7 +130,10 @@ async function pruneOldBuilds(cache, response) {
   const html = await response.text();
   for (const request of await cache.keys()) {
     const { pathname } = new URL(request.url);
-    if (/^\/assets\/.+\.(js|css)$/.test(pathname) && !html.includes(pathname)) cache.delete(request);
+    // The page links them relatively ("./assets/index-….js"), so look for
+    // the part after the scope.
+    const linked = html.includes(pathname.slice(SCOPE_PATH.length));
+    if (pathname.startsWith(ASSETS_PATH) && /\.(js|css)$/.test(pathname) && !linked) cache.delete(request);
   }
 }
 

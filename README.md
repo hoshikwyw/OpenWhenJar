@@ -120,6 +120,8 @@ The `dist/` folder is ready to deploy to any static host:
 - **Netlify** - Drag and drop the `dist` folder
 - **GitHub Pages** - Push `dist` to a `gh-pages` branch
 
+The build uses relative paths, so it works at a domain's root or in a folder: a GitHub Pages project site at `username.github.io/repo-name/` keeps its icons, offline mode and Add to Home Screen. Keep writing photo and voice note paths as `/photos/...` and `/audio/...`; they are read relative to wherever the site lives.
+
 ## Tech Stack
 
 - [React 19](https://react.dev/) - UI framework
@@ -176,6 +178,7 @@ src/
     random.js               # Seeded randomness for decorative elements
     timeOfDay.js            # Parts of the day, shared by the greeting and the background
     offline.js              # Registers the offline worker (production builds only)
+    assetUrl.js             # Makes "/photos/..." paths work when the site lives in a folder
     warnMissing.js          # Dev-time console warning for a missing photo or voice note
   styles/
     index.css               # Entry: imports Tailwind and the files below

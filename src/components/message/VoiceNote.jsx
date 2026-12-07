@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { duckAmbient } from "@/audio/engine";
 import { useSound } from "@/hooks/useSound";
 import { randomBetween } from "@/lib/random";
+import { assetUrl } from "@/lib/assetUrl";
 import { warnMissing } from "@/lib/warnMissing";
 import { PlayPauseIcon } from "@/components/ui/icons";
 
@@ -125,7 +126,7 @@ export default function VoiceNote({ src }) {
 
       <audio
         ref={audioRef}
-        src={src}
+        src={assetUrl(src)}
         preload="metadata"
         onLoadedMetadata={(event) => setDuration(event.currentTarget.duration)}
         onTimeUpdate={(event) => setCurrentTime(event.currentTarget.currentTime)}

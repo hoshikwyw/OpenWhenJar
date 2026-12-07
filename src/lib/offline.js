@@ -28,7 +28,8 @@ export function registerOffline() {
 
   window.addEventListener("load", () => {
     navigator.serviceWorker
-      .register("/sw.js")
+      // Relative: next to the page, wherever the site is served from.
+      .register(`${import.meta.env.BASE_URL}sw.js`)
       .then(() => navigator.serviceWorker.ready)
       .then((registration) => {
         // Files this visit loaded before the worker was running (all of

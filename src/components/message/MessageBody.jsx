@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { assetUrl } from "@/lib/assetUrl";
 import { warnMissing } from "@/lib/warnMissing";
 import VoiceNote from "./VoiceNote";
 
@@ -44,7 +45,7 @@ function Photo({ src }) {
         style={{ transform: "rotate(4deg)" }}
       />
       <img
-        src={src}
+        src={assetUrl(src)}
         alt="A memory of us"
         loading="lazy"
         onError={handleError}
