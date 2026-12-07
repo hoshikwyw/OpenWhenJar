@@ -1,32 +1,31 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useModalA11y } from "../hooks/useModalA11y";
 import { useSound } from "../hooks/useSound";
-import { randomBetween } from "../lib/random";
-import { PlayPauseIcon, ShuffleIcon } from "./icons";
+import { ShuffleIcon } from "./icons";
+import MessageBody from "./MessageBody";
 
 const CLOSE_ANIMATION_MS = 300;
 
-/**
- * Bar heights for the voice-note waveform.
- *
- * Fixed at module load: these used to be randomised during render, so the
- * whole waveform reshuffled every time playback was toggled.
- */
-const WAVEFORM_BARS = Array.from({ length: 20 }, (_, i) => randomBetween(i + 1, 8, 24));
+const randomIndex = (length) => Math.floor(Math.random() * length);
+
+/** A random index other than `current`. Needs `length >= 2`. */
+function randomOtherIndex(current, length) {
+  // Pick from the other length - 1 slots, then step over `current`.
+  const next = randomIndex(length - 1);
+  return next >= current ? next + 1 : next;
+}
 
 export default function MessageModal({ category, onClose }) {
-  const [messageIndex, setMessageIndex] = useState(() =>
-    Math.floor(Math.random() * category.messages.length),
-  );
-  const [isVisible, setIsVisible] = useState(false);
-  const [isPlaying, setIsPlaying] = useState(false);
+  const { messages } = category;
+  const canShuffle = messages.length > 1;
 
-  const audioRef = useRef(null);
+  const [messageIndex, setMessageIndex] = useState(() => randomIndex(messages.length));
+  const [isVisible, setIsVisible] = useState(false);
+
   const dialogRef = useRef(null);
   const closeTimerRef = useRef(null);
   const { play } = useSound();
 
-  const message = category.messages[messageIndex];
   const titleId = `mood-${category.id}-title`;
 
   useEffect(() => {
@@ -49,33 +48,9 @@ export default function MessageModal({ category, onClose }) {
   useModalA11y(dialogRef, handleClose);
 
   const handleShuffle = () => {
-    if (category.messages.length < 2) return;
-
+    if (!canShuffle) return;
     play("shuffle");
-    setMessageIndex((current) => {
-      let next = current;
-      while (next === current) {
-        next = Math.floor(Math.random() * category.messages.length);
-      }
-      return next;
-    });
-  };
-
-  const toggleAudio = () => {
-    const audio = audioRef.current;
-    if (!audio) return;
-
-    play("tap");
-    if (isPlaying) {
-      audio.pause();
-      setIsPlaying(false);
-    } else {
-      // play() rejects if the browser blocks it — keep the icon truthful.
-      audio.play().then(
-        () => setIsPlaying(true),
-        () => setIsPlaying(false),
-      );
-    }
+    setMessageIndex((current) => randomOtherIndex(current, messages.length));
   };
 
   return (
@@ -134,6 +109,7 @@ export default function MessageModal({ category, onClose }) {
               {category.label}
             </h3>
           </div>
+          {/* Ring follows the text colour: the header background changes per mood */}
           <button
             type="button"
             onClick={handleClose}
@@ -148,65 +124,8 @@ export default function MessageModal({ category, onClose }) {
         {/* min-h-0 lets this shrink inside the flex column instead of forcing
             the footer off the bottom of short screens */}
         <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain p-4 sm:p-6 space-y-4">
-          {message.photo && (
-            <div className="rounded-2xl overflow-hidden shadow-md">
-              <img src={message.photo} alt="A memory of us" loading="lazy" className="w-full h-40 sm:h-48 object-cover" />
-            </div>
-          )}
-
-          {message.audio && (
-            <div className="flex items-center gap-3 bg-cream rounded-xl p-3">
-              <button
-                type="button"
-                onClick={toggleAudio}
-                aria-label={isPlaying ? "Pause voice note" : "Play voice note"}
-                className="w-10 h-10 shrink-0 rounded-full bg-blush flex items-center justify-center text-white transition-colors hover:bg-dusty-rose focus-ring"
-              >
-                <PlayPauseIcon playing={isPlaying} />
-              </button>
-
-              <div className="flex-1 min-w-0">
-                <p className="font-body text-xs text-taupe">🎤 Voice note from me</p>
-                <div className="flex gap-0.5 mt-1" aria-hidden="true">
-                  {WAVEFORM_BARS.map((height, i) => (
-                    <div
-                      key={i}
-                      className="w-1 rounded-full bg-blush/60 transition-opacity duration-300"
-                      style={{ height: `${height}px`, opacity: isPlaying ? 1 : 0.5 }}
-                    />
-                  ))}
-                </div>
-              </div>
-
-              <audio ref={audioRef} src={message.audio} onEnded={() => setIsPlaying(false)} />
-            </div>
-          )}
-
-          {/* The letter itself — faint ruled lines so it reads as notepaper */}
-          <div
-            className="relative rounded-2xl border border-gold/25 bg-cream/70 p-4 sm:p-5 shadow-soft"
-            style={{
-              backgroundImage:
-                "repeating-linear-gradient(to bottom, transparent, transparent 1.65rem, rgba(212,165,116,0.14) 1.65rem, rgba(212,165,116,0.14) calc(1.65rem + 1px))",
-            }}
-          >
-            <p className="font-note text-fluid-body text-plum leading-[1.65rem]">{message.text}</p>
-          </div>
-
-          {message.note && (
-            <div
-              className="relative ml-4 mr-1 rounded-lg bg-peach/70 p-3 sm:p-4 shadow-soft"
-              style={{ transform: "rotate(-1.2deg)" }}
-            >
-              {/* Strip of tape holding the note on */}
-              <span
-                aria-hidden="true"
-                className="absolute -top-2 left-6 w-9 h-3.5 rounded-[2px] bg-gold/25 border-x border-gold/20"
-                style={{ transform: "rotate(-3deg)" }}
-              />
-              <p className="font-note text-sm italic text-plum/80">— {message.note}</p>
-            </div>
-          )}
+          {/* Keyed so each message starts fresh — a playing voice note stops on shuffle */}
+          <MessageBody key={messageIndex} message={messages[messageIndex]} />
         </div>
 
         {/* Footer */}
@@ -214,14 +133,14 @@ export default function MessageModal({ category, onClose }) {
           <button
             type="button"
             onClick={handleShuffle}
-            disabled={category.messages.length < 2}
+            disabled={!canShuffle}
             className="flex items-center gap-2 font-body text-sm text-taupe transition-colors hover:text-plum disabled:opacity-40 disabled:hover:text-taupe focus-ring rounded"
           >
             <ShuffleIcon />
             Another message
           </button>
           <span className="text-xs text-taupe/60 font-body whitespace-nowrap">
-            {messageIndex + 1} of {category.messages.length}
+            {messageIndex + 1} of {messages.length}
           </span>
         </div>
       </div>
