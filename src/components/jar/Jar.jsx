@@ -13,7 +13,12 @@ const SPARKLES = Array.from({ length: 6 }, (_, i) => ({
   style: {
     top: `${randomBetween(i * 7 + 1, 15, 85)}%`,
     left: `${randomBetween(i * 7 + 2, 10, 90)}%`,
-    fontSize: `${randomBetween(i * 7 + 3, 8, 16)}px`,
+    // 8–16px, drawn once at 16px and shrunk: a different font size per
+    // sparkle made the browser lay each one out afresh as the jar opened,
+    // a long freeze on slow phones. (`scale` combines with the keyframes'
+    // `transform` rather than being replaced by it.)
+    fontSize: "16px",
+    scale: randomBetween(i * 7 + 3, 8, 16) / 16,
     // `backwards` keeps each sparkle hidden until its turn; without it they all
     // flashed on at once, fully drawn, before their delays ran out.
     animation: `sparkle ${randomBetween(i * 7 + 4, 1.8, 2.8)}s var(--ease-gentle) ${0.4 + i * 0.3}s infinite backwards`,

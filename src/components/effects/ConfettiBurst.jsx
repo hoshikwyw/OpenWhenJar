@@ -5,6 +5,11 @@ const CONFETTI = ["💖", "🩷", "💕", "✨", "🌸", "💫", "🎀", "🦋",
 const PIECE_COUNT = 24;
 const BURST_LIFETIME_MS = 3000;
 
+/* Every piece is drawn at this one size and shrunk with `scale`. Colour emoji
+   at many different font sizes each had to be shaped and drawn from scratch:
+   on a slow phone that froze the jar opening for over a second. */
+const PIECE_FONT_PX = 26;
+
 /** Where the burst starts when no origin is given: upper middle of the screen. */
 function defaultOrigin() {
   const spread = Math.min(window.innerWidth, window.innerHeight) * 0.35;
@@ -29,13 +34,15 @@ function createBurst(trigger, origin) {
     return {
       id: i,
       emoji: CONFETTI[i % CONFETTI.length],
+      // 14–26px, as a scale of the one drawn size
+      scale: randomBetween(seed + 1, 14, 26) / PIECE_FONT_PX,
       style: {
         position: "absolute",
         left: `${origin.x}px`,
         top: `${origin.y}px`,
         // Centre on the origin with `translate`; the keyframes own `transform`.
         translate: "-50% -50%",
-        fontSize: `${randomBetween(seed + 1, 14, 26)}px`,
+        fontSize: `${PIECE_FONT_PX}px`,
         "--dx": `${Math.cos(angle) * distance}px`,
         // Biased upward, so the burst reads as thrown out of the jar.
         "--dy": `${Math.sin(angle) * distance * 0.8 - origin.spread * 0.25}px`,
@@ -72,7 +79,11 @@ export default function ConfettiBurst({ trigger, origin }) {
     <div className="fixed inset-0 pointer-events-none z-50 overflow-hidden" aria-hidden="true">
       {pieces.map((piece) => (
         <span key={piece.id} style={piece.style}>
-          {piece.emoji}
+          {/* Sized on an inner span: on the piece itself, `scale` would also
+              shrink the distance its keyframes throw it */}
+          <span className="inline-block" style={{ scale: piece.scale }}>
+            {piece.emoji}
+          </span>
         </span>
       ))}
     </div>
