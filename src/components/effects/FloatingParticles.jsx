@@ -1,7 +1,21 @@
 import { useCallback, useEffect, useState } from "react";
 import { randomBetween, randomPick } from "@/lib/random";
+import { getPeriod } from "@/lib/timeOfDay";
 
-const EMOJIS = ["💕", "💗", "🌸", "✨", "💫", "🦋", "🌷", "💖", "🫧", "🩷"];
+/**
+ * What drifts up the page in each part of the day, matching its light:
+ * blossoms in the morning, sunny yellows in the afternoon, warm sunset tones
+ * in the evening, and stars and moons late at night.
+ */
+const EMOJIS_BY_PERIOD = {
+  morning: ["💕", "💗", "🌸", "✨", "💫", "🦋", "🌷", "💖", "🫧", "🩷"],
+  afternoon: ["🌼", "💛", "✨", "🌸", "🦋", "💕", "🫧", "🌻", "💖"],
+  evening: ["💕", "🌸", "✨", "🧡", "💫", "🌷", "🦋", "💖", "🩷"],
+  night: ["✨", "⭐", "🌙", "💫", "🌟", "💜", "🫧", "✨", "💤"],
+};
+
+// Picked once per visit, like the greeting.
+const EMOJIS = EMOJIS_BY_PERIOD[getPeriod().id];
 const INITIAL_COUNT = 8;
 const MAX_PARTICLES = 12;
 const SPAWN_INTERVAL_MS = 2000;
@@ -46,7 +60,8 @@ const createInitialBatch = () =>
   Array.from({ length: INITIAL_COUNT }, () => createParticle(true));
 
 /**
- * Ambient background of hearts and sparkles drifting up the page.
+ * Ambient background of small emoji drifting up the page, chosen to suit the
+ * time of day.
  *
  * Particles retire themselves when their rise animation ends, so there is no
  * timestamp bookkeeping and nothing accumulates off-screen.
