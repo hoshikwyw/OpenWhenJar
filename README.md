@@ -161,6 +161,7 @@ src/
       ConfettiBurst.jsx     # Confetti explosion on jar open
     ui/
       ErrorBoundary.jsx     # A part that breaks closes instead of blanking the page
+      PageError.jsx         # "The jar got stuck" screen, with a reload button
       icons.jsx             # Small inline SVG icons
   hooks/
     useJarReveal.js         # Jar opening sequence (lid, confetti, mood reveal)

@@ -27,9 +27,40 @@
     <meta name="robots" content="noindex, nofollow, noarchive" />
 
     <title>Open When... 🫙💕</title>
+
+    <!-- For the note below, in plain CSS: if the app never starts, neither
+         do its styles. -->
+    <style>
+      body { margin: 0; }
+      .jar-wait { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 24px; box-sizing: border-box; text-align: center; font: 17px/1.5 system-ui, -apple-system, sans-serif; color: #6B4C5A; background: #FFF5E4; }
+      .jar-wait p { margin: 0; max-width: 20rem; }
+      .jar-wait .jar { font-size: 48px; line-height: 1; }
+      .jar-wait .big { font-size: 22px; font-weight: 600; }
+      /* Hidden from screen readers too until it shows */
+      .jar-wait.later { opacity: 0; visibility: hidden; animation: jar-wait-show 0.6s 6s forwards; }
+      @keyframes jar-wait-show { to { opacity: 1; visibility: visible; } }
+      @media (prefers-color-scheme: dark) { .jar-wait { color: #F3E6EC; background: #221B1F; } }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <!-- Replaced by the app the moment it starts. Shown only if it has not
+           after a few seconds: an old phone browser that cannot run it, a
+           script that failed to download, or a very slow connection. -->
+      <div class="jar-wait later">
+        <p class="jar" aria-hidden="true">🫙</p>
+        <p class="big">The jar is taking a while to open…</p>
+        <p>If nothing appears, check your connection and reload, or open this link in an up-to-date Chrome or Safari.</p>
+      </div>
+      <noscript>
+        <style>.jar-wait.later { display: none; }</style>
+        <div class="jar-wait">
+          <p class="jar" aria-hidden="true">🫙</p>
+          <p class="big">This jar needs JavaScript to open</p>
+          <p>Turn it on in your browser settings, then reload the page.</p>
+        </div>
+      </noscript>
+    </div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

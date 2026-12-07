@@ -1,0 +1,30 @@
+/**
+ * Shown in place of the whole page if something in it breaks: a gentle
+ * word and a way back, rather than an empty screen.
+ */
+export default function PageError() {
+  return (
+    <main className="min-h-dvh flex flex-col items-center justify-center gap-4 px-6 text-center">
+      <span className="text-6xl" aria-hidden="true">
+        🫙
+      </span>
+      <h1 className="font-heading text-3xl text-plum dark:text-moon text-balance">The jar got stuck</h1>
+      <p className="font-body text-ink-soft dark:text-moon-soft max-w-xs text-balance">
+        Something went wrong on this page. Opening it again usually fixes it.
+      </p>
+      <button
+        type="button"
+        onClick={() => window.location.reload()}
+        className="
+          mt-2 px-5 py-2.5 rounded-full border shadow-soft font-body
+          bg-white/75 text-plum border-white/70 hover:bg-white/95
+          dark:bg-white/8 dark:text-moon dark:border-white/12 dark:hover:bg-white/14
+          transition-colors duration-300 active:scale-95
+          focus-ring focus-ring-offset
+        "
+      >
+        Open it again
+      </button>
+    </main>
+  );
+}

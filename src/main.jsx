@@ -1,6 +1,8 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import App from "./App.jsx";
+import ErrorBoundary from "./components/ui/ErrorBoundary";
+import PageError from "./components/ui/PageError";
 import { registerOffline } from "./lib/offline";
 import { applyTimeOfDay } from "./lib/timeOfDay";
 
@@ -22,7 +24,10 @@ applyTimeOfDay();
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
-    <App />
+    {/* If something breaks, a way back rather than a blank page */}
+    <ErrorBoundary fallback={<PageError />}>
+      <App />
+    </ErrorBoundary>
   </StrictMode>,
 );
 
