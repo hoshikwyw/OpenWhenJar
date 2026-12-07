@@ -7,6 +7,27 @@ html {
   scrollbar-gutter: stable;
 }
 
+/* Large monitors: scale the whole layout up a step. Sizes are in rem, so
+   raising the root size grows type, jar, cards and spacing together; on a
+   1440p screen the page otherwise sat at laptop size in a sea of space.
+   Gated on height as well as width, so the open page still fits without
+   scrolling. Percentages keep the reader's own browser font setting. */
+@media (min-width: 1600px) and (min-height: 1100px) {
+  html {
+    font-size: 112.5%;
+  }
+}
+@media (min-width: 2200px) and (min-height: 1300px) {
+  html {
+    font-size: 125%;
+  }
+}
+@media (min-width: 3200px) and (min-height: 1800px) {
+  html {
+    font-size: 150%;
+  }
+}
+
 /* The page's light follows the time of day (set as `data-time` on <html>
    by lib/timeOfDay): peach morning, golden afternoon, rosy sunset, and a
    lilac dusk late at night. Only the soft pools of colour change; text sits
