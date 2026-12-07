@@ -20,6 +20,7 @@ export const COUNTDOWN_LABEL = "until our next adventure ✨";
 
 // Discord webhook URL for the "I Was Here" heart ping
 // Set up: Discord Server → Channel Settings → Integrations → Webhooks
+// The heart button only appears once this is set.
 export const WEBHOOK_URL = "";
 
 // Each category:

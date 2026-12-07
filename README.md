@@ -10,7 +10,7 @@ A digital "Open When" letter jar for your long-distance partner. Tap the jar, pi
 - **Photo & voice note support** - Attach photos and audio recordings to any message
 - **Ambient sounds** - 7 built-in sounds: Rain, Ocean Waves, Lofi Chords, Lullaby (music box), Fireplace, Bird Song, and Wind Chimes
 - **Interactive sound effects** - Every tap responds: the jar opens with a sparkle arpeggio, mood cards pop, pages riffle when you shuffle. All synthesised in-browser, with a mute switch that remembers your choice
-- **"I Was Here" heart ping** - Send a notification to your partner via Discord webhook
+- **"I Was Here" heart ping** - Send a notification to your partner via Discord webhook (the button appears once a webhook is set, and says so if a send fails)
 - **Countdown timer** - Live countdown to your next date or anniversary
 - **Time-based greetings** - Morning, afternoon, evening, and late-night messages, with the page's light shifting to match
 - **Dark mode** - Follows the phone's setting: a warm night version of each sky, with the letters still on light paper
@@ -94,6 +94,8 @@ To get a Discord notification when she opens the jar:
 ```js
 export const WEBHOOK_URL = "https://discord.com/api/webhooks/...";
 ```
+
+The "I was here" button only shows up once this is set. It says "They know you're here!" only after Discord accepts the message; if the send fails (no signal, say), it says so and can be tapped again.
 
 ## Deploy
 

@@ -3,46 +3,77 @@ import { WEBHOOK_URL } from "@/data/messages";
 import { useSound } from "@/hooks/useSound";
 import { useTimers } from "@/hooks/useTimers";
 
+/** The heart beats at least this long, however fast Discord answers. */
 const ANIMATION_MS = 1500;
+/** How long "They know you're here!" stays before the button resets. */
 const RESET_MS = 6000;
+/** Give up on a send that hangs (a weak signal), rather than beat forever. */
+const SEND_TIMEOUT_MS = 10000;
+
+const LABELS = {
+  idle: "I was here",
+  sending: "I was here",
+  sent: "They know you're here!",
+  failed: "Couldn't send · try again",
+};
+
+/** Said aloud by screen readers, which do not re-read a focused button. */
+const ANNOUNCEMENTS = {
+  sent: "Sent. They know you're here.",
+  failed: "Couldn't send. Check your connection and try again.",
+};
+
+/** Posts to the Discord webhook; true only if Discord accepted it. */
+async function notify() {
+  try {
+    const response = await fetch(WEBHOOK_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        content: `💕 She just opened the jar and is thinking of you! (${new Date().toLocaleString()})`,
+      }),
+      signal: AbortSignal.timeout(SEND_TIMEOUT_MS),
+    });
+    return response.ok;
+  } catch {
+    return false;
+  }
+}
 
 /**
- * "I was here" button — optionally pings a Discord webhook, and always plays
- * the animation so it feels the same whether or not a webhook is configured.
+ * "I was here" button — tells you, through a Discord webhook, that the jar
+ * was opened. Only shown when a webhook is set (see App), and only says
+ * "They know you're here!" once Discord has accepted the message: before,
+ * it said so even when nothing had been sent.
  */
 export default function HeartPing() {
-  const [sent, setSent] = useState(false);
-  const [isSending, setIsSending] = useState(false);
+  /** "idle" | "sending" | "sent" | "failed" */
+  const [status, setStatus] = useState("idle");
   const { setTimer } = useTimers();
   const { play } = useSound();
 
+  const isSending = status === "sending";
+  const sent = status === "sent";
+
   const sendPing = async () => {
-    // Ignored mid-animation rather than `disabled`: disabling the focused
-    // button threw keyboard and screen reader focus back to the page.
+    // Ignored mid-send rather than `disabled`: disabling the focused button
+    // threw keyboard and screen reader focus back to the page.
     if (isSending) return;
-    setIsSending(true);
+    setStatus("sending");
     play("heart");
 
-    if (WEBHOOK_URL) {
-      try {
-        await fetch(WEBHOOK_URL, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            content: `💕 She just opened the jar and is thinking of you! (${new Date().toLocaleString()})`,
-          }),
-        });
-      } catch {
-        // Silent fail — the gesture matters more than the delivery receipt.
-      }
-    }
+    const startedAt = Date.now();
+    const delivered = await notify();
 
-    setTimer(() => {
-      setSent(true);
-      setIsSending(false);
-    }, ANIMATION_MS);
-    // Reset so it can be sent again later.
-    setTimer(() => setSent(false), RESET_MS);
+    // Finish the heartbeat before showing the outcome.
+    setTimer(
+      () => {
+        setStatus(delivered ? "sent" : "failed");
+        // Reset so it can be sent again later. A failure stays until retried.
+        if (delivered) setTimer(() => setStatus("idle"), RESET_MS);
+      },
+      Math.max(0, ANIMATION_MS - (Date.now() - startedAt)),
+    );
   };
 
   return (
@@ -75,15 +106,13 @@ export default function HeartPing() {
         >
           {sent ? "💗" : "🤍"}
         </span>
-        <span className="text-xs sm:text-sm">{sent ? "They know you're here!" : "I was here"}</span>
+        <span className="text-xs sm:text-sm">{LABELS[status]}</span>
 
         {isSending && <span className="absolute inset-0 rounded-full border-2 border-blush animate-ping" aria-hidden="true" />}
       </button>
 
-      {/* The label changes on the button, but most screen readers do not
-          re-read a button that is already focused. */}
       <p role="status" className="sr-only">
-        {sent ? "Sent. They know you're here." : ""}
+        {ANNOUNCEMENTS[status] ?? ""}
       </p>
     </>
   );

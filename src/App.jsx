@@ -12,6 +12,7 @@ import Countdown from "@/components/sections/Countdown";
 import Greeting from "@/components/sections/Greeting";
 import HeartPing from "@/components/sections/HeartPing";
 import SoundControls from "@/components/sound/SoundControls";
+import { WEBHOOK_URL } from "@/data/messages";
 
 export default function App() {
   const [selectedCategory, setSelectedCategory] = useState(null);
@@ -70,8 +71,10 @@ export default function App() {
           <Countdown />
 
           {/* "I was here" tells them the jar was opened, so it arrives with the
-              moods. Before that the closed jar has a single call to action. */}
-          {showMoods && (
+              moods. Before that the closed jar has a single call to action.
+              Only with a webhook set: without one it would say "They know
+              you're here!" having told no one. */}
+          {showMoods && WEBHOOK_URL && (
             <div className="pb-4 sm:pb-6 animate-fade-up [animation-delay:350ms]">
               <HeartPing />
             </div>
