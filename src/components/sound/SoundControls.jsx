@@ -9,8 +9,11 @@ import SoundToggle from "./SoundToggle";
  * so this fixed element does not jump sideways when the scrollbar goes.
  */
 export default function SoundControls() {
+  // A landmark of its own, so screen reader users can jump to it like the
+  // header and main content.
   return (
-    <div
+    <aside
+      aria-label="Sound"
       className="
         fixed z-40 flex items-center gap-0.5 p-1
         rounded-full bg-white/70 backdrop-blur-md
@@ -23,6 +26,6 @@ export default function SoundControls() {
       <SoundToggle />
       <span className="w-px h-5 bg-blush/25" aria-hidden="true" />
       <AmbientMenu />
-    </div>
+    </aside>
   );
 }
