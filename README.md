@@ -124,6 +124,8 @@ The `dist/` folder is ready to deploy to any static host:
 
 The build uses relative paths, so it works at a domain's root or in a folder: a GitHub Pages project site at `username.github.io/repo-name/` keeps its icons, offline mode and Add to Home Screen. Keep writing photo and voice note paths as `/photos/...` and `/audio/...`; they are read relative to wherever the site lives.
 
+**Link preview:** when the link is shared in Messenger, Viber, Telegram and similar apps, they show a card with the title and a short line from `index.html` (generic on purpose, since a forwarded link shows it too). For a picture on the card, add an `og:image` tag with the full address of an icon once you know where the site lives; the comment in `index.html` shows the line.
+
 ## Tech Stack
 
 - [React 19](https://react.dev/) - UI framework
