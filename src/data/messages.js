@@ -28,6 +28,8 @@ export const WEBHOOK_URL = "";
 //   color, textColor, borderColor   Tailwind classes for the card
 //   glowColor   CSS colour for the glow around the selected card
 //   messages    { text, note?, photo?, audio? }[]
+//               text and note keep their line breaks: write \n, or use a
+//               `backtick string` across several lines, for paragraphs.
 export const categories = [
   {
     id: "hug",

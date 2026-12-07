@@ -162,23 +162,25 @@ export default function MessageModal({ category, onClose }) {
               .join(" ")}
         </p>
 
-        {/* Footer */}
-        <div className="shrink-0 px-4 sm:px-5 py-3 border-t border-blush/20 flex items-center justify-between gap-3 bg-soft-pink/30">
-          {/* On touch screens the tap area grows to 44px into the footer's own
-              padding (the negative margins), so the footer stays the same height */}
-          <button
-            type="button"
-            onClick={handleShuffle}
-            disabled={!canShuffle}
-            className="flex items-center gap-2 pointer-coarse:min-h-11 pointer-coarse:-my-3 pointer-coarse:-mx-2 pointer-coarse:px-2 font-body text-sm text-ink-soft transition-colors hover:text-plum disabled:opacity-40 disabled:hover:text-ink-soft focus-ring rounded"
-          >
-            <ShuffleIcon />
-            Another message
-          </button>
-          <span className="text-xs text-ink-soft font-body whitespace-nowrap">
-            {messageIndex + 1} of {messages.length}
-          </span>
-        </div>
+        {/* Footer: only when there is another message to show. With a single
+            message it held a button that could never work, and "1 of 1". */}
+        {canShuffle && (
+          <div className="shrink-0 px-4 sm:px-5 py-3 border-t border-blush/20 flex items-center justify-between gap-3 bg-soft-pink/30">
+            {/* On touch screens the tap area grows to 44px into the footer's own
+                padding (the negative margins), so the footer stays the same height */}
+            <button
+              type="button"
+              onClick={handleShuffle}
+              className="flex items-center gap-2 pointer-coarse:min-h-11 pointer-coarse:-my-3 pointer-coarse:-mx-2 pointer-coarse:px-2 font-body text-sm text-ink-soft transition-colors hover:text-plum focus-ring rounded"
+            >
+              <ShuffleIcon />
+              Another message
+            </button>
+            <span className="text-xs text-ink-soft font-body whitespace-nowrap">
+              {messageIndex + 1} of {messages.length}
+            </span>
+          </div>
+        )}
       </div>
     </div>
   );

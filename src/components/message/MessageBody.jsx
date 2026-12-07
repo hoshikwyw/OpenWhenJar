@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { warnMissing } from "@/lib/warnMissing";
 import VoiceNote from "./VoiceNote";
 
 /** Height of one ruled line on the letter; the text's line-height matches it. */
@@ -21,12 +22,18 @@ const RULED_TEXT = {
  * photo, taped in at a slight tilt the opposite way to the sticky note.
  *
  * If the image will not load (a mistyped path in messages.js, say), the print
- * is left out rather than showing the browser's broken-image icon. The message
- * body is keyed per message, so each photo gets a fresh try.
+ * is left out rather than showing the browser's broken-image icon, and the
+ * dev server says which path failed. The message body is keyed per message,
+ * so each photo gets a fresh try.
  */
 function Photo({ src }) {
   const [failed, setFailed] = useState(false);
   if (failed) return null;
+
+  const handleError = () => {
+    warnMissing("Photo", src);
+    setFailed(true);
+  };
 
   return (
     <figure className="relative mx-3 mt-2 rounded-md bg-white p-2 pb-5 sm:p-2.5 sm:pb-6 shadow-lift" style={{ transform: "rotate(1deg)" }}>
@@ -40,7 +47,7 @@ function Photo({ src }) {
         src={src}
         alt="A memory of us"
         loading="lazy"
-        onError={() => setFailed(true)}
+        onError={handleError}
         /* Height follows the screen's height too, so on a landscape phone
            the print leaves room for the letter below it */
         className="block w-full h-[clamp(7rem,28svh,10rem)] sm:h-[clamp(7rem,28svh,13rem)] rounded-xs object-cover bg-peach/40"
@@ -49,10 +56,15 @@ function Photo({ src }) {
   );
 }
 
+/* Letters keep the line breaks they were written with (
+ in messages.js),
+   and a long link or word wraps instead of running off the paper. */
+const WRITTEN_TEXT = "whitespace-pre-line wrap-anywhere";
+
 function Letter({ text }) {
   return (
     <div className="relative rounded-2xl border border-gold/25 bg-cream/70 p-4 sm:p-5 shadow-soft">
-      <p className="font-note text-fluid-body text-plum" style={RULED_TEXT}>
+      <p className={`font-note text-fluid-body text-plum ${WRITTEN_TEXT}`} style={RULED_TEXT}>
         {text}
       </p>
     </div>
@@ -69,7 +81,7 @@ function StickyNote({ text }) {
         className="absolute -top-2 left-6 w-9 h-3.5 rounded-xs bg-gold/25 border-x border-gold/20"
         style={{ transform: "rotate(-3deg)" }}
       />
-      <p className="font-note text-sm sm:text-base italic text-plum/80">— {text}</p>
+      <p className={`font-note text-sm sm:text-base italic text-plum/80 ${WRITTEN_TEXT}`}>— {text}</p>
     </div>
   );
 }

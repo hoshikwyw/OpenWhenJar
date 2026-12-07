@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useSound } from "@/hooks/useSound";
 import { randomBetween } from "@/lib/random";
+import { warnMissing } from "@/lib/warnMissing";
 import { PlayPauseIcon } from "@/components/ui/icons";
 
 /**
@@ -29,6 +30,9 @@ export default function VoiceNote({ src }) {
   const [isPlaying, setIsPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(NaN);
+  // A file that will not load hides the player, as a missing photo does,
+  // rather than leaving a play button that does nothing.
+  const [failed, setFailed] = useState(false);
   const audioRef = useRef(null);
   const { play } = useSound();
 
@@ -59,6 +63,13 @@ export default function VoiceNote({ src }) {
     setIsPlaying(false);
     setCurrentTime(0);
   };
+
+  const handleError = () => {
+    warnMissing("Voice note", src);
+    setFailed(true);
+  };
+
+  if (failed) return null;
 
   const progress = duration > 0 ? currentTime / duration : 0;
   const playedBars = Math.round(progress * WAVEFORM_BARS.length);
@@ -114,6 +125,7 @@ export default function VoiceNote({ src }) {
         onLoadedMetadata={(event) => setDuration(event.currentTarget.duration)}
         onTimeUpdate={(event) => setCurrentTime(event.currentTarget.currentTime)}
         onEnded={handleEnded}
+        onError={handleError}
       />
     </div>
   );
