@@ -44,7 +44,7 @@ function MoodGrid({ onSelect, selectedId }) {
               className={`
                 mood-grid-item animate-pop-in group relative overflow-hidden isolate
                 ${category.color} ${category.textColor}
-                min-h-24 sm:min-h-[6.5rem]
+                min-h-24 sm:min-h-[6.5rem] sm:compact:min-h-22
                 flex flex-col items-center justify-center
                 rounded-2xl p-2.5 sm:p-4
                 cramped:min-h-0 cramped:flex-row cramped:justify-start cramped:gap-3 cramped:px-4 cramped:py-3 cramped:text-left

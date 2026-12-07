@@ -105,7 +105,9 @@ const ITEM_COMPONENTS = {
  * its job, and on phones its full size pushed the moods below the fold.
  */
 const CLOSED_WIDTH = "w-[clamp(8rem,min(46vw,26svh),22rem)]";
-const OPEN_WIDTH = "w-[clamp(5.5rem,22vmin,11rem)]";
+// Open, the moods below are the point: on a short laptop screen the jar
+// steps back (14svh) so they, the countdown and "I was here" all fit.
+const OPEN_WIDTH = "w-[clamp(4.5rem,min(22vw,14svh),11rem)]";
 
 export default function JarArtwork({ isOpen }) {
   return (

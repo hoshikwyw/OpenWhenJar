@@ -69,17 +69,25 @@ export default function App() {
             <TapHint />
           )}
 
-          <Countdown />
+          {/* Side by side on wide screens, so a laptop shows everything
+              without scrolling; stacked on narrow ones. Hidden when empty
+              (no countdown, no heart) so it adds no gap. */}
+          <div className="empty:hidden flex flex-col lg:flex-row items-center lg:items-start justify-center gap-4 sm:gap-6 compact:gap-3 lg:gap-10 pb-4 sm:pb-6 lg:pb-2">
+            <Countdown />
 
-          {/* "I was here" tells them the jar was opened, so it arrives with the
-              moods. Before that the closed jar has a single call to action.
-              Only with a webhook set: without one it would say "They know
-              you're here!" having told no one. */}
-          {showMoods && WEBHOOK_URL && (
-            <div className="pb-4 sm:pb-6 animate-fade-up [animation-delay:350ms]">
-              <HeartPing />
-            </div>
-          )}
+            {/* "I was here" tells them the jar was opened, so it arrives with the
+                moods. Before that the closed jar has a single call to action.
+                Only with a webhook set: without one it would say "They know
+                you're here!" having told no one. */}
+            {showMoods && WEBHOOK_URL && (
+              // Side by side, level with the countdown panel rather than with
+              // the panel and its caption: the countdown's own top padding,
+              // plus half the difference in height (56px panel, 46px button).
+              <div className="animate-fade-up [animation-delay:350ms] lg:pt-[calc(0.75rem+5px)] lg:compact:pt-[calc(0.25rem+5px)]">
+                <HeartPing />
+              </div>
+            )}
+          </div>
         </div>
 
         <div aria-hidden="true" className="flex-[3]" />
