@@ -30,7 +30,9 @@ async function notify() {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        content: `💕 သူ ပုလင်းလေးကို ဖွင့်လိုက်ပြီ၊ မင်းကို သတိရနေတယ်! (${new Date().toLocaleString()})`,
+        // <t:…:f> is Discord's timestamp: it shows in the reader's own time
+        // zone and language, not in her phone's.
+        content: `💕 သူ ပုလင်းလေးကို ဖွင့်လိုက်ပြီ၊ မင်းကို သတိရနေတယ်! (<t:${Math.floor(Date.now() / 1000)}:f>)`,
       }),
       signal: AbortSignal.timeout(SEND_TIMEOUT_MS),
     });
