@@ -44,12 +44,13 @@ function MoodGrid({ onSelect, selectedId }) {
               className={`
                 mood-grid-item group relative overflow-hidden isolate
                 ${category.color} ${category.textColor}
-                min-h-[5.5rem] sm:min-h-[6.5rem]
+                min-h-24 sm:min-h-[6.5rem]
                 flex flex-col items-center justify-center
                 rounded-2xl p-2.5 sm:p-4
                 border ${category.borderColor}
                 font-body
-                shadow-soft transition-[transform,box-shadow] duration-300 ease-out
+                shadow-soft inset-shadow-[0_1px_0_rgb(255_255_255/0.6)]
+                transition-[transform,box-shadow] duration-300 ease-out
                 hover:-translate-y-1 hover:scale-[1.03] hover:shadow-lift
                 active:scale-[0.96] active:translate-y-0
                 focus-ring focus-ring-offset
@@ -64,12 +65,12 @@ function MoodGrid({ onSelect, selectedId }) {
               />
 
               <span
-                className="block mb-1 text-xl sm:text-2xl drop-shadow-sm transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6"
+                className="block mb-1.5 text-[1.75rem] sm:text-2xl md:text-3xl leading-none drop-shadow-sm transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6"
                 aria-hidden="true"
               >
                 {category.emoji}
               </span>
-              <span className="block text-xs sm:text-sm leading-snug text-balance">
+              <span className="block text-sm sm:text-xs md:text-sm leading-snug text-balance">
                 {category.label}
               </span>
 
