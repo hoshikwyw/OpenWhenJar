@@ -35,7 +35,11 @@ Open [http://localhost:5173](http://localhost:5173) in your browser.
 
 All personalization lives in a single file: **`src/data/messages.js`**
 
+The app is in Burmese, so write your letters in Burmese too. Type them in **Unicode, not Zawgyi**: Zawgyi text shows as jumbled letters. While you run `npm run dev`, the browser console warns about any text that looks like Zawgyi.
+
 ### Set her name
+
+It ends the greeting at the top, as in "မင်္ဂလာနံနက်ခင်းပါ Babe". A Burmese name works as well as an English one.
 
 ```js
 export const PARTNER_NAME = "Babe";
@@ -43,9 +47,11 @@ export const PARTNER_NAME = "Babe";
 
 ### Set your countdown date
 
+The label shows under the countdown. On the day itself the countdown says "ဒီနေ့ပဲ ရောက်ပြီ ✨"; once the date has passed, or with `""`, there is no countdown.
+
 ```js
-export const COUNTDOWN_DATE = "2025-08-14";
-export const COUNTDOWN_LABEL = "until our next adventure";
+export const COUNTDOWN_DATE = "2027-02-14";
+export const COUNTDOWN_LABEL = "ကိုယ်တို့ရဲ့ နောက်ထပ် ခရီးစဉ်အထိ ✨"; // "until our next adventure"
 ```
 
 ### Add your own messages
@@ -54,27 +60,27 @@ Each category has a `messages` array. Add as many as you want:
 
 ```js
 {
-  text: "Your heartfelt message here...",
+  text: "မင်းကို အရမ်း သတိရတယ်။",       // the letter ("I miss you so much.")
   photo: "/photos/your-photo.jpg",   // optional
   audio: "/audio/your-voice.mp3",    // optional
-  note: "A little post-it note",     // optional
+  note: "မင်းအတွက် အမြဲ ရှိနေမယ်။",       // optional post-it ("I'll always be here for you.")
 }
 ```
 
 ### Add a new mood
 
-Add an entry to `categories`. The `label` finishes the sentence "Open when...":
+Add an entry to `categories`. The card shows the `label`; the letter's header puts "ဖွင့်ဖတ်ရန်…" ("open when…") above it, so end it the way the others do, with "…တဲ့အခါ" ("when…"):
 
 ```js
 {
   id: "proud",
-  label: "you did something amazing",
+  label: "အောင်မြင်မှု ရလာတဲ့အခါ",   // "when you did something amazing"
   emoji: "🏆",
   color: "bg-peach",           // Tailwind classes for the card
   textColor: "text-plum-deep",
   borderColor: "border-peach",
   glowColor: "rgba(255, 224, 204, 0.6)",
-  messages: [{ text: "I knew you could do it!" }],
+  messages: [{ text: "မင်း လုပ်နိုင်မယ်ဆိုတာ ကိုယ် သိသားပဲ!" }], // "I knew you could do it!"
 }
 ```
 
@@ -97,7 +103,7 @@ To get a Discord notification when she opens the jar:
 export const WEBHOOK_URL = "https://discord.com/api/webhooks/...";
 ```
 
-The "I was here" button only shows up once this is set. It says "They know you're here!" only after Discord accepts the message; if the send fails (no signal, say), it says so and can be tapped again.
+The "I was here" button ("ဒီကို ရောက်ခဲ့တယ်") only shows up once this is set. It says "ရောက်နေတာ သိသွားပြီ!" ("They know you're here!") only after Discord accepts the message; if the send fails (no signal, say), it says "မပို့နိုင်ဘူး · ထပ်စမ်းပါ" and can be tapped again. The Discord message itself is in Burmese, with the time shown in your own time zone.
 
 ## Privacy
 
