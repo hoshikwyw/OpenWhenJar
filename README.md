@@ -104,6 +104,7 @@ This is a static site: everything in `messages.js` is sent to every visitor's br
 
 - **Anyone with the link can read every letter**, not only the ones they open. Share the link only with the person it's for.
 - **The webhook URL is readable too.** Someone with the link could post into your Discord channel with it. If that ever happens, delete the webhook in Discord (Channel Settings > Integrations > Webhooks) and paste a new one into `messages.js`.
+- **Her browser remembers which letters she has read**, so unread ones come first; a letter you add later is the next one she gets in that mood. This stays on her device (`localStorage`), like the sound setting.
 - **Search engines are asked not to list it** (a `robots` meta tag in `index.html`), so the page stays out of search results even if the link turns up somewhere public.
 
 ## Deploy
@@ -183,6 +184,7 @@ src/
     offline.js              # Registers the offline worker (production builds only)
     assetUrl.js             # Makes "/photos/..." paths work when the site lives in a folder
     moods.js                # messages.js tidied: half-written moods are hidden, not fatal
+    readLetters.js          # Remembers read letters; unread (and newly added) ones come first
     warnMissing.js          # Dev-time console warning for a missing photo or voice note
   styles/
     index.css               # Entry: imports Tailwind and the files below

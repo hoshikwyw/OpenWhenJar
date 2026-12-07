@@ -4,24 +4,17 @@ import { useModalA11y } from "@/hooks/useModalA11y";
 import { useSound } from "@/hooks/useSound";
 import { useTimers } from "@/hooks/useTimers";
 import { ShuffleIcon } from "@/components/ui/icons";
+import { markRead, pickLetter } from "@/lib/readLetters";
 import MessageBody from "./MessageBody";
 
 const CLOSE_ANIMATION_MS = 300;
-
-const randomIndex = (length) => Math.floor(Math.random() * length);
-
-/** A random index other than `current`. Needs `length >= 2`. */
-function randomOtherIndex(current, length) {
-  // Pick from the other length - 1 slots, then step over `current`.
-  const next = randomIndex(length - 1);
-  return next >= current ? next + 1 : next;
-}
 
 export default function MessageModal({ category, onClose }) {
   const { messages } = category;
   const canShuffle = messages.length > 1;
 
-  const [messageIndex, setMessageIndex] = useState(() => randomIndex(messages.length));
+  // Letters she has not read yet come first (see lib/readLetters).
+  const [messageIndex, setMessageIndex] = useState(() => pickLetter(category));
   const [isVisible, setIsVisible] = useState(false);
   // Only after a shuffle: when the letter first opens, the screen reader
   // reads it from the dialog itself.
@@ -33,6 +26,8 @@ export default function MessageModal({ category, onClose }) {
   const { play } = useSound();
 
   const titleId = `mood-${category.id}-title`;
+
+  useEffect(() => markRead(category, messageIndex), [category, messageIndex]);
 
   useEffect(() => {
     const frame = requestAnimationFrame(() => setIsVisible(true));
@@ -58,7 +53,7 @@ export default function MessageModal({ category, onClose }) {
   const handleShuffle = () => {
     if (!canShuffle) return;
     play("shuffle");
-    setMessageIndex((current) => randomOtherIndex(current, messages.length));
+    setMessageIndex((current) => pickLetter(category, current));
     setHasShuffled(true);
   };
 
