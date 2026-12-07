@@ -4,9 +4,11 @@
  * `currentColor`, so they take the text colour of their parent.
  */
 
-const SIZE = 16;
+/* In rem, not px, so icons grow with the reader's chosen text size, like the
+   text beside them. (1rem is 16px at the default size.) */
+const SIZE = "1rem";
 
-export function SpeakerIcon({ muted, size = 18 }) {
+export function SpeakerIcon({ muted, size = "1.125rem" }) {
   return (
     <svg
       width={size}

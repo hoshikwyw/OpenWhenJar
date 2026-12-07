@@ -40,6 +40,11 @@
     --cols: 5;
     --gap: 1rem;
   }
+
+  /* With very large text, two columns leave one word per line. */
+  @variant cramped {
+    --cols: 1;
+  }
 }
 
 @utility mood-grid-item {

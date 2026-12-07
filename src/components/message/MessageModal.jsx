@@ -99,20 +99,26 @@ export default function MessageModal({ category, onClose }) {
         `}
       >
         {/* Header */}
-        <div className={`${category.color} relative shrink-0 px-5 py-3 sm:py-4 flex items-center justify-between gap-3`}>
+        <div className={`${category.color} relative shrink-0 px-5 py-3 sm:py-4 cramped:px-4 flex items-center justify-between gap-3`}>
           {/* Light from above, matching the mood cards */}
           <span aria-hidden="true" className="absolute inset-0 bg-linear-to-b from-white/30 to-transparent" />
 
           <div className="relative flex items-center gap-2.5 min-w-0">
-            <span className="text-2xl sm:text-3xl shrink-0 drop-shadow-sm" aria-hidden="true">
+            {/* With very large text the emoji moves up beside "Open when…" and
+                the close button to the corner (below), giving the title the
+                whole width instead of a narrow column */}
+            <span className="text-2xl sm:text-3xl shrink-0 drop-shadow-sm cramped:hidden" aria-hidden="true">
               {category.emoji}
             </span>
             {/* "Open when…" lead-in, so the title reads as the full sentence */}
             <h3 id={titleId} className={`flex flex-col min-w-0 leading-tight ${category.textColor}`}>
-              <span className="font-body text-[0.6875rem] sm:text-xs uppercase tracking-[0.14em] opacity-75">
+              <span className="font-body text-[0.6875rem] sm:text-xs uppercase tracking-[0.14em] opacity-75 cramped:pr-[44px]">
+                <span className="hidden cramped:inline tracking-normal" aria-hidden="true">
+                  {category.emoji}{" "}
+                </span>
                 Open when…
               </span>
-              <span className="font-heading text-xl sm:text-2xl">{category.label}</span>
+              <span className="font-heading text-xl sm:text-2xl text-balance">{category.label}</span>
             </h3>
           </div>
           {/* Ring follows the text colour: the header background changes per mood */}
@@ -120,7 +126,7 @@ export default function MessageModal({ category, onClose }) {
             type="button"
             onClick={handleClose}
             aria-label="Close message"
-            className={`${category.textColor} relative shrink-0 w-10 h-10 flex items-center justify-center rounded-full text-xl font-bold leading-none transition-[transform,background-color] hover:bg-white/30 active:scale-90 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-current`}
+            className={`${category.textColor} relative cramped:absolute cramped:top-1 cramped:right-1 shrink-0 w-10 h-10 cramped:size-[44px] cramped:text-base flex items-center justify-center rounded-full text-xl font-bold leading-none transition-[transform,background-color] hover:bg-white/30 active:scale-90 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-current`}
           >
             ×
           </button>

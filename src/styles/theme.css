@@ -71,3 +71,9 @@
 /* Short viewports — landscape phones and 768/800px-tall laptops, where
    vertical space, not width, is what runs out. */
 @custom-variant compact (@media (max-height: 800px));
+
+/* Screens only a few words wide in the reader's own text size: a phone
+   with the browser's font size set to "Very large". Media queries measure
+   rem against that setting (not the page's), so at the default size this
+   is 224px and no real screen ever matches. */
+@custom-variant cramped (@media (max-width: 14rem));

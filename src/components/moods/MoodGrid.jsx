@@ -47,6 +47,7 @@ function MoodGrid({ onSelect, selectedId }) {
                 min-h-24 sm:min-h-[6.5rem]
                 flex flex-col items-center justify-center
                 rounded-2xl p-2.5 sm:p-4
+                cramped:min-h-0 cramped:flex-row cramped:justify-start cramped:gap-3 cramped:px-4 cramped:py-3 cramped:text-left
                 border ${category.borderColor}
                 font-body
                 shadow-soft inset-shadow-[0_1px_0_rgb(255_255_255/0.6)]
@@ -65,7 +66,7 @@ function MoodGrid({ onSelect, selectedId }) {
               />
 
               <span
-                className="block mb-1.5 text-[1.75rem] sm:text-2xl md:text-3xl leading-none drop-shadow-sm transition-transform duration-300 motion-safe:group-hover:scale-110 motion-safe:group-hover:-rotate-6"
+                className="block mb-1.5 cramped:mb-0 shrink-0 text-[1.75rem] sm:text-2xl md:text-3xl leading-none drop-shadow-sm transition-transform duration-300 motion-safe:group-hover:scale-110 motion-safe:group-hover:-rotate-6"
                 aria-hidden="true"
               >
                 {category.emoji}

@@ -81,7 +81,7 @@ export default function VoiceNote({ src }) {
           hover:bg-plum-deep active:scale-95 focus-ring focus-ring-offset
         "
       >
-        <PlayPauseIcon playing={isPlaying} size={18} />
+        <PlayPauseIcon playing={isPlaying} size="1.125rem" />
       </button>
 
       <div className="flex-1 min-w-0">
