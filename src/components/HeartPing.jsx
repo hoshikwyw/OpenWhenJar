@@ -1,6 +1,7 @@
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { WEBHOOK_URL } from "../data/messages";
 import { useSound } from "../hooks/useSound";
+import { useTimers } from "../hooks/useTimers";
 
 const ANIMATION_MS = 1500;
 const RESET_MS = 6000;
@@ -12,11 +13,8 @@ const RESET_MS = 6000;
 export default function HeartPing() {
   const [sent, setSent] = useState(false);
   const [isSending, setIsSending] = useState(false);
-  const timersRef = useRef([]);
+  const { setTimer } = useTimers();
   const { play } = useSound();
-
-  // Clear any pending timers so state is never set after unmount.
-  useEffect(() => () => timersRef.current.forEach(clearTimeout), []);
 
   const sendPing = async () => {
     setIsSending(true);
@@ -36,14 +34,12 @@ export default function HeartPing() {
       }
     }
 
-    timersRef.current = [
-      setTimeout(() => {
-        setSent(true);
-        setIsSending(false);
-      }, ANIMATION_MS),
-      // Reset so it can be sent again later.
-      setTimeout(() => setSent(false), RESET_MS),
-    ];
+    setTimer(() => {
+      setSent(true);
+      setIsSending(false);
+    }, ANIMATION_MS);
+    // Reset so it can be sent again later.
+    setTimer(() => setSent(false), RESET_MS);
   };
 
   return (

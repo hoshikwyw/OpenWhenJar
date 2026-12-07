@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useModalA11y } from "../hooks/useModalA11y";
 import { useSound } from "../hooks/useSound";
+import { useTimers } from "../hooks/useTimers";
 import { ShuffleIcon } from "./icons";
 import MessageBody from "./MessageBody";
 
@@ -23,27 +24,27 @@ export default function MessageModal({ category, onClose }) {
   const [isVisible, setIsVisible] = useState(false);
 
   const dialogRef = useRef(null);
-  const closeTimerRef = useRef(null);
+  const isClosingRef = useRef(false);
+  const { setTimer } = useTimers();
   const { play } = useSound();
 
   const titleId = `mood-${category.id}-title`;
 
   useEffect(() => {
     const frame = requestAnimationFrame(() => setIsVisible(true));
-    return () => {
-      cancelAnimationFrame(frame);
-      clearTimeout(closeTimerRef.current);
-    };
+    return () => cancelAnimationFrame(frame);
   }, []);
 
   const handleClose = useCallback(() => {
     // Guard against double-dismissal (Escape while the backdrop click lands).
-    if (closeTimerRef.current) return;
+    if (isClosingRef.current) return;
+    isClosingRef.current = true;
 
     play("close");
     setIsVisible(false);
-    closeTimerRef.current = setTimeout(onClose, CLOSE_ANIMATION_MS);
-  }, [onClose, play]);
+    // Let the exit transition finish before unmounting.
+    setTimer(onClose, CLOSE_ANIMATION_MS);
+  }, [onClose, play, setTimer]);
 
   useModalA11y(dialogRef, handleClose);
 

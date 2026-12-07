@@ -1,6 +1,7 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useState } from 'react'
 import { useAudioUnlock, useSound } from './hooks/useSound'
 import { usePrefersReducedMotion } from './hooks/usePrefersReducedMotion'
+import { useTimers } from './hooks/useTimers'
 import Greeting from './components/Greeting'
 import JarSvg from './components/JarSvg'
 import MoodTags from './components/MoodTags'
@@ -21,13 +22,11 @@ function App() {
   const [showMoods, setShowMoods] = useState(false)
   const [confettiKey, setConfettiKey] = useState(0)
 
-  const revealTimerRef = useRef(null)
+  const { setTimer } = useTimers()
   const { play } = useSound()
   const reducedMotion = usePrefersReducedMotion()
 
   useAudioUnlock()
-
-  useEffect(() => () => clearTimeout(revealTimerRef.current), [])
 
   // Stable so the modal's focus-trap effect does not re-run on every render.
   const handleCloseModal = useCallback(() => setSelectedCategory(null), [])
@@ -43,8 +42,8 @@ function App() {
     play('jarOpen')
     setJarOpen(true)
     setConfettiKey((key) => key + 1)
-    revealTimerRef.current = setTimeout(() => setShowMoods(true), MOODS_REVEAL_DELAY_MS)
-  }, [jarOpen, play])
+    setTimer(() => setShowMoods(true), MOODS_REVEAL_DELAY_MS)
+  }, [jarOpen, play, setTimer])
 
   return (
     <div
