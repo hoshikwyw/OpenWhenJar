@@ -23,16 +23,29 @@ const BASE_SIZE = 12;
 const JAR_BODY_PATH =
   "M25,28 C20,35 18,45 18,55 L18,105 C18,115 25,120 50,120 C75,120 82,115 82,105 L82,55 C82,45 80,35 75,28 Z";
 
+/**
+ * Drift loop for one item. `fill-box` makes the item turn about its own
+ * centre — the default SVG origin is the whole drawing's corner, which swung
+ * items in wide arcs. A negative delay starts each item part-way through its
+ * loop, so nothing waits motionless on load.
+ */
+function driftStyle(keyframes, duration, delay) {
+  return {
+    animation: `${keyframes} ${(duration * 0.6).toFixed(2)}s var(--ease-gentle) -${delay}s infinite alternate`,
+    transformBox: "fill-box",
+    transformOrigin: "center",
+  };
+}
+
 function FloatingHeart({ x, y, size, delay, duration }) {
   const s = size / BASE_SIZE;
 
   return (
-    <g style={{ animation: `float ${duration}s ease-in-out ${delay}s infinite`, transformOrigin: `${x}% ${y}%` }}>
+    <g style={driftStyle("drift", duration, delay)}>
       <path
         d={`M${x},${y + 2 * s} C${x - 3 * s},${y - 2 * s} ${x - 6 * s},${y + 2 * s} ${x},${y + 6 * s} C${x + 6 * s},${y + 2 * s} ${x + 3 * s},${y - 2 * s} ${x},${y + 2 * s}Z`}
         fill="#F4B6C2"
         opacity="0.7"
-        style={{ filter: "blur(0.3px)" }}
       />
     </g>
   );
@@ -42,7 +55,7 @@ function FloatingStar({ x, y, size, delay, duration }) {
   const s = size / 3;
 
   return (
-    <g style={{ animation: `float-delayed ${duration}s ease-in-out ${delay}s infinite`, transformOrigin: `${x}% ${y}%` }}>
+    <g style={driftStyle("drift-alt", duration, delay)}>
       <polygon
         points={`${x},${y - s} ${x + s * 0.4},${y - s * 0.3} ${x + s},${y - s * 0.3} ${x + s * 0.5},${y + s * 0.2} ${x + s * 0.7},${y + s} ${x},${y + s * 0.5} ${x - s * 0.7},${y + s} ${x - s * 0.5},${y + s * 0.2} ${x - s},${y - s * 0.3} ${x - s * 0.4},${y - s * 0.3}`}
         fill="#D4A574"
@@ -57,7 +70,7 @@ function FloatingPaper({ x, y, size, delay, duration }) {
   const rotation = `rotate(${delay * 15}, ${x}, ${y})`;
 
   return (
-    <g style={{ animation: `float ${duration}s ease-in-out ${delay}s infinite`, transformOrigin: `${x}% ${y}%` }}>
+    <g style={driftStyle("drift", duration, delay)}>
       <rect
         x={x - 3 * s}
         y={y - 2 * s}
@@ -107,7 +120,7 @@ export default function JarArtwork({ isOpen }) {
       </defs>
 
       {/* Lid — lifts and tilts away when the jar opens */}
-      <g style={{ animation: isOpen ? "lid-open 0.6s ease-out forwards" : "none", transformOrigin: "30% 15%" }}>
+      <g style={{ animation: isOpen ? "lid-open 0.7s var(--ease-spring) forwards" : "none", transformOrigin: "30% 15%" }}>
         <rect x="28" y="5" width="44" height="8" rx="3" fill="#C9A87C" stroke="#B8956A" strokeWidth="0.8" />
         <rect x="25" y="13" width="50" height="6" rx="1" fill="#D4A574" stroke="#C9A87C" strokeWidth="0.5" />
         {[30, 40, 50, 60, 70].map((x) => (

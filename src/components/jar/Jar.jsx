@@ -14,7 +14,9 @@ const SPARKLES = Array.from({ length: 6 }, (_, i) => ({
     top: `${randomBetween(i * 7 + 1, 15, 85)}%`,
     left: `${randomBetween(i * 7 + 2, 10, 90)}%`,
     fontSize: `${randomBetween(i * 7 + 3, 8, 16)}px`,
-    animation: `sparkle ${randomBetween(i * 7 + 4, 1.5, 2.5)}s ease-in-out ${i * 0.3}s infinite`,
+    // `backwards` keeps each sparkle hidden until its turn; without it they all
+    // flashed on at once, fully drawn, before their delays ran out.
+    animation: `sparkle ${randomBetween(i * 7 + 4, 1.8, 2.8)}s var(--ease-gentle) ${0.4 + i * 0.3}s infinite backwards`,
   },
 }));
 
@@ -34,7 +36,7 @@ function Jar({ isOpen, onClick }) {
          SVG tree on every pointer enter and leave. */
       className="
         group relative select-none rounded-3xl cursor-pointer
-        hover:animate-wiggle
+        origin-bottom hover:animate-wiggle
         focus-ring focus-visible:ring-offset-4 focus-visible:ring-offset-cream
       "
       style={{
@@ -43,16 +45,18 @@ function Jar({ isOpen, onClick }) {
     >
       {/* Warm pool of light behind the jar once it is open. A blurred element
           whose opacity and scale animate, rather than an animated drop-shadow
-          on the jar itself — that could not be composited. */}
+          on the jar itself — that could not be composited. The wrapper fades
+          it in, since the breathing loop alone would start it abruptly. */}
       {isOpen && (
-        <span
-          aria-hidden="true"
-          className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[85%] h-[70%] rounded-[50%] bg-blush/40 blur-2xl -z-10"
-          style={{
-            willChange: "transform, opacity",
-            animation: "glow-breathe 3s ease-in-out infinite",
-          }}
-        />
+        <span aria-hidden="true" className="absolute inset-0 -z-10 animate-fade-in">
+          <span
+            className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[85%] h-[70%] rounded-[50%] bg-blush/40 blur-2xl"
+            style={{
+              willChange: "transform, opacity",
+              animation: "glow-breathe 3.2s var(--ease-gentle) infinite alternate",
+            }}
+          />
+        </span>
       )}
 
       {/* Contact shadow — without it the jar floats with nothing beneath it */}
