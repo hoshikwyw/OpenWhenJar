@@ -12,7 +12,7 @@ A digital "Open When" letter jar for your long-distance partner. Tap the jar, pi
 - **Interactive sound effects** - Every tap responds: the jar opens with a sparkle arpeggio, mood cards pop, pages riffle when you shuffle. All synthesised in-browser, with a mute switch that remembers your choice
 - **"I Was Here" heart ping** - Send a notification to your partner via Discord webhook
 - **Countdown timer** - Live countdown to your next date or anniversary
-- **Time-based greetings** - Morning, afternoon, evening, and late-night messages
+- **Time-based greetings** - Morning, afternoon, evening, and late-night messages, with the page's light shifting to match
 - **Floating particles** - Hearts, butterflies, sparkles, and bubbles drift across the background
 - **Cute animations** - Shimmer text, bouncy cards, breathing glow, staggered entrances
 - **Mobile-first** - Fluid type and layout from small phones to desktop, including landscape and notched screens
@@ -160,10 +160,11 @@ src/
     ambient.js              # The 7 looping ambient soundscapes
   lib/
     random.js               # Seeded randomness for decorative elements
+    timeOfDay.js            # Parts of the day, shared by the greeting and the background
   styles/
     index.css               # Entry: imports Tailwind and the files below
     theme.css               # Design tokens: fonts, colours, type, shadows
-    base.css                # Page background and scrollbar
+    base.css                # Time-of-day page background and scrollbar
     utilities.css           # focus-ring and other project utilities
     animations.css          # Keyframes and reduced-motion rules
 public/

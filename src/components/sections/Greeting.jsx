@@ -1,40 +1,28 @@
 import { PARTNER_NAME } from "@/data/messages";
+import { getPeriod } from "@/lib/timeOfDay";
 
-/**
- * Time-of-day greetings. Each entry covers hours >= `from` until the next
- * entry starts; the final one wraps around through the small hours.
- */
-const GREETINGS = [
-  {
-    from: 5,
+/** What to say in each part of the day (see lib/timeOfDay). */
+const GREETINGS = {
+  morning: {
     title: (name) => `Good morning, ${name}`,
     subtitle: "Start your day with a little love 🌸",
   },
-  {
-    from: 12,
+  afternoon: {
     title: (name) => `Good afternoon, ${name}`,
     subtitle: "Taking a break? I've got something for you 💝",
   },
-  {
-    from: 17,
+  evening: {
     title: (name) => `Good evening, ${name}`,
     subtitle: "Wind down with something sweet 🌅",
   },
-  {
-    from: 21,
+  night: {
     title: (name) => `Late night thoughts, ${name}?`,
     subtitle: "Can't sleep? I'm here for you 🌙",
   },
-];
-
-function getGreeting(hour) {
-  // Before 5am belongs to the late-night entry that started the evening before.
-  const match = [...GREETINGS].reverse().find((entry) => hour >= entry.from);
-  return match ?? GREETINGS[GREETINGS.length - 1];
-}
+};
 
 export default function Greeting() {
-  const { title, subtitle } = getGreeting(new Date().getHours());
+  const { title, subtitle } = GREETINGS[getPeriod().id];
 
   return (
     <div className="text-center py-2 sm:py-4 compact:py-1 px-4 animate-fade-in">

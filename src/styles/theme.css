@@ -15,8 +15,9 @@
   --color-taupe: #B8A9A0;
   --color-plum: #6B4C5A;
   /* Text-only shades. Taupe and plum are too light for small text on the
-     cream page and mid-tone mood cards; these clear WCAG AA (4.5:1) there. */
-  --color-ink-soft: #7D6A61;
+     cream page and mid-tone mood cards; these clear WCAG AA (4.5:1) there —
+     ink-soft including over the darkest part of every time-of-day sky. */
+  --color-ink-soft: #6F5D55;
   --color-plum-deep: #4F3441;
   --color-night: #2D2438;
   --color-sage: #B5C5A3;

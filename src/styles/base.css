@@ -7,6 +7,35 @@ html {
   scrollbar-gutter: stable;
 }
 
+/* The page's light follows the time of day (set as `data-time` on <html>
+   by lib/timeOfDay): peach morning, golden afternoon, rosy sunset, and a
+   lilac dusk late at night. Only the soft pools of colour change; text sits
+   on near-white everywhere, so its contrast holds in every period. */
+:root {
+  --sky-base: var(--color-cream);
+  --sky-1: rgba(255, 224, 204, 0.75);
+  --sky-2: rgba(244, 182, 194, 0.4);
+  --sky-3: rgba(232, 213, 224, 0.55);
+}
+:root[data-time="afternoon"] {
+  --sky-base: #FFF3E0;
+  --sky-1: rgba(255, 212, 160, 0.7);
+  --sky-2: rgba(255, 224, 204, 0.6);
+  --sky-3: rgba(244, 182, 194, 0.35);
+}
+:root[data-time="evening"] {
+  --sky-base: #FDEFE6;
+  --sky-1: rgba(244, 182, 194, 0.5);
+  --sky-2: rgba(255, 196, 160, 0.55);
+  --sky-3: rgba(214, 170, 200, 0.45);
+}
+:root[data-time="night"] {
+  --sky-base: #F7EEF3;
+  --sky-1: rgba(200, 184, 226, 0.45);
+  --sky-2: rgba(170, 160, 214, 0.2);
+  --sky-3: rgba(107, 76, 90, 0.16);
+}
+
 body {
   margin: 0;
   padding: 0;
@@ -14,14 +43,14 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 
-  /* Three soft pools of colour instead of flat cream — warm light from the
-     top-left, a blush hint top-right, lavender settling at the bottom. Keeps
+  /* Three soft pools of colour instead of a flat fill — light from the
+     top-left, a second hint top-right, a third settling at the bottom. Keeps
      the page from looking like an empty sheet behind the content. */
-  background-color: var(--color-cream);
+  background-color: var(--sky-base);
   background-image:
-    radial-gradient(ellipse 90% 55% at 15% 0%, rgba(255, 224, 204, 0.75), transparent 62%),
-    radial-gradient(ellipse 70% 45% at 88% 8%, rgba(244, 182, 194, 0.4), transparent 60%),
-    radial-gradient(ellipse 100% 55% at 50% 100%, rgba(232, 213, 224, 0.55), transparent 68%);
+    radial-gradient(ellipse 90% 55% at 15% 0%, var(--sky-1), transparent 62%),
+    radial-gradient(ellipse 70% 45% at 88% 8%, var(--sky-2), transparent 60%),
+    radial-gradient(ellipse 100% 55% at 50% 100%, var(--sky-3), transparent 68%);
   background-repeat: no-repeat;
   /* Stop iOS from inflating text in landscape. */
   -webkit-text-size-adjust: 100%;

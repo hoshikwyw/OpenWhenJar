@@ -193,7 +193,7 @@ export default function JarArtwork({ isOpen }) {
         Open When...
       </text>
       {/* The invitation only makes sense until the jar has been opened */}
-      <text x="50" y="89.5" textAnchor="middle" fontSize="4.3" fontFamily="'Kalam', cursive" fill="#7D6A61">
+      <text x="50" y="89.5" textAnchor="middle" fontSize="4.3" fontFamily="'Kalam', cursive" fill="#6F5D55">
         {isOpen ? "made with love ♡" : "tap to explore"}
       </text>
 
