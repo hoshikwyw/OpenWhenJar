@@ -94,7 +94,7 @@ export default function MessageModal({ category, onClose }) {
           shadow-2xl border border-blush/30
           overflow-hidden focus:outline-none
           transition-[opacity,transform] duration-300 ease-smooth
-          ${isVisible ? "opacity-100 scale-100 translate-y-0" : "opacity-0 scale-95 translate-y-4"}
+          ${isVisible ? "opacity-100" : "opacity-0 motion-safe:scale-95 motion-safe:translate-y-4"}
         `}
       >
         {/* Header */}

@@ -51,7 +51,7 @@ function MoodGrid({ onSelect, selectedId }) {
                 font-body
                 shadow-soft inset-shadow-[0_1px_0_rgb(255_255_255/0.6)]
                 transition-[transform,box-shadow] duration-300 ease-smooth
-                hover:-translate-y-1 hover:scale-[1.03] hover:shadow-lift
+                motion-safe:hover:-translate-y-1 motion-safe:hover:scale-[1.03] hover:shadow-lift
                 active:scale-[0.96] active:translate-y-0
                 focus-ring focus-ring-offset
                 ${isSelected ? "ring-2 ring-plum ring-offset-2 ring-offset-cream" : ""}
@@ -65,7 +65,7 @@ function MoodGrid({ onSelect, selectedId }) {
               />
 
               <span
-                className="block mb-1.5 text-[1.75rem] sm:text-2xl md:text-3xl leading-none drop-shadow-sm transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6"
+                className="block mb-1.5 text-[1.75rem] sm:text-2xl md:text-3xl leading-none drop-shadow-sm transition-transform duration-300 motion-safe:group-hover:scale-110 motion-safe:group-hover:-rotate-6"
                 aria-hidden="true"
               >
                 {category.emoji}
@@ -77,7 +77,7 @@ function MoodGrid({ onSelect, selectedId }) {
               {/* Shimmer sweep on hover */}
               <span
                 aria-hidden="true"
-                className="absolute inset-0 bg-linear-to-r from-transparent via-white/25 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-smooth"
+                className="absolute inset-0 bg-linear-to-r from-transparent via-white/25 to-transparent -translate-x-full motion-safe:group-hover:translate-x-full transition-transform duration-700 ease-smooth"
               />
             </button>
           );

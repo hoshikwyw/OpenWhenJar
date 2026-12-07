@@ -1,5 +1,5 @@
-/* Keyframes referenced by name from components, plus the reduced-motion
-   override that settles all of them. */
+/* Keyframes referenced by name from components, plus gentler versions of
+   them for people who ask their system for reduced motion. */
 
 /* Contents drifting inside the jar. Two keyframes run `alternate` with a
    sine-like curve: the motion eases out and back with no mid-loop stops, which
@@ -147,26 +147,57 @@
 /* ============================================================
    Reduced motion
    ------------------------------------------------------------
-   This page is built almost entirely out of movement, which can
-   trigger nausea or migraines for people with vestibular
-   disorders. When the OS asks for less motion, everything
-   settles into its final state instead.
+   Movement — things sliding, scaling, swaying, spinning — is
+   what triggers nausea and migraines for people with vestibular
+   disorders. Changes in opacity are not. So when the OS asks for
+   less motion, the app keeps its soft fades and drops the
+   movement, rather than snapping everything into place.
 
-   Particles and confetti are removed in JS rather than stilled
-   here — frozen confetti mid-air would just be debris.
+   Same-name keyframes declared here replace the ones above.
+   Transitions that move things use Tailwind's motion-safe: and
+   motion-reduce: variants in the components. Particles and
+   confetti are removed in JS — they are nothing but movement.
    ============================================================ */
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+  html {
+    scroll-behavior: auto;
   }
 
-  /* The shimmering gradient headline needs its paint restored, since the
-     animation is what moved the gradient into view. */
+  /* Entrances: fade in place. */
+  @keyframes fade-up { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes pop-in { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes menu-in { from { opacity: 0; } to { opacity: 1; } }
+
+  /* The lid is simply open. */
+  @keyframes lid-open {
+    from, to { transform: translateY(-10px) rotate(-8deg); }
+  }
+
+  /* Light effects keep their glow and twinkle, without scaling or spinning. */
+  @keyframes glow-breathe { from { opacity: 0.4; } to { opacity: 0.85; } }
+  @keyframes sparkle {
+    0%, 100% { opacity: 0; }
+    50% { opacity: 1; }
+  }
+  @keyframes ping {
+    75%, 100% { opacity: 0; }
+  }
+
+  /* Movement loops: still. The rest pose is spelled out because the minifier
+     drops empty keyframes, which would let the moving originals through. */
+  @keyframes drift { from, to { transform: none; } }
+  @keyframes drift-alt { from, to { transform: none; } }
+  @keyframes bob { from, to { transform: none; } }
+  @keyframes wiggle { from, to { transform: none; } }
+  @keyframes heart-beat { from, to { transform: none; } }
+  @keyframes note-dance { from, to { transform: none; } }
+  @keyframes sway { from, to { transform: none; } }
+  @keyframes heart-rise { from, to { transform: none; } }
+  @keyframes bounce { from, to { transform: none; } }
+  @keyframes shimmer { from, to { background-position: 0 0; } }
+
+  /* The shimmering gradient headline is painted by its animation; with the
+     animation stilled, fall back to solid plum so it stays readable. */
   .reduce-motion-safe-text {
     background-image: none !important;
     color: var(--color-plum) !important;
