@@ -82,14 +82,14 @@ const ITEM_COMPONENTS = {
 };
 
 /*
- * Sized in vmin so the jar responds to whichever axis is scarcer — it shrinks
- * on short landscape phones, not just narrow ones. Height comes from the
- * viewBox aspect ratio.
+ * Closed, the jar is the hero: it takes the smaller of ~half the width and
+ * ~a quarter of the height, so it fills a tall phone, yet shrinks on short
+ * laptops and landscape phones. Height comes from the viewBox aspect ratio.
  *
  * Once open, the jar steps back to make room for the mood cards: it has done
  * its job, and on phones its full size pushed the moods below the fold.
  */
-const CLOSED_WIDTH = "w-[clamp(8rem,38vmin,16rem)]";
+const CLOSED_WIDTH = "w-[clamp(8rem,min(46vw,26svh),16rem)]";
 const OPEN_WIDTH = "w-[clamp(5.5rem,22vmin,11rem)]";
 
 export default function JarArtwork({ isOpen }) {
@@ -144,8 +144,9 @@ export default function JarArtwork({ isOpen }) {
       <text x="50" y="81" textAnchor="middle" fontSize="5" fontFamily="'Dancing Script', cursive" fill="#6B4C5A" fontWeight="600">
         Open When...
       </text>
-      <text x="50" y="89" textAnchor="middle" fontSize="3.5" fontFamily="'Kalam', cursive" fill="#B8A9A0">
-        tap to explore
+      {/* The invitation only makes sense until the jar has been opened */}
+      <text x="50" y="89" textAnchor="middle" fontSize="3.5" fontFamily="'Kalam', cursive" fill="#9C8A80">
+        {isOpen ? "made with love ♡" : "tap to explore"}
       </text>
 
       {/* Ribbon bow */}

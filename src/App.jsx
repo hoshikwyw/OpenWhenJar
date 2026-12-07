@@ -37,8 +37,9 @@ export default function App() {
       <SoundControls />
       <ConfettiBurst trigger={reducedMotion ? 0 : confettiTrigger} />
 
-      {/* Top padding clears the fixed sound controls on narrow screens */}
-      <header className="relative z-10 w-full pt-12 sm:pt-2 animate-[bounce-in_0.8s_ease-out]">
+      {/* Top padding drops the headline below the fixed sound controls until
+          the screen is wide enough for the two to sit side by side */}
+      <header className="relative z-10 w-full pt-14 md:pt-2 animate-[bounce-in_0.8s_ease-out]">
         <Greeting />
       </header>
 
