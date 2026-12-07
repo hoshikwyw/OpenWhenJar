@@ -53,41 +53,59 @@ export default function AmbientMenu() {
       {isOpen && (
         <div
           role="menu"
-          className="absolute right-0 top-full mt-3 min-w-[158px] p-1.5 flex flex-col gap-0.5 rounded-2xl bg-warm-white/95 backdrop-blur-md shadow-float border border-white/80 animate-[slide-up_0.2s_ease-out]"
+          aria-label="Ambient sounds"
+          className="
+            absolute right-0 top-full mt-3 w-60 p-2
+            rounded-2xl bg-warm-white border border-blush/20 shadow-float
+            animate-[slide-up_0.2s_ease-out]
+          "
         >
-          {AMBIENT_SOUNDS.map((sound, i) => {
-            const isActive = activeId === sound.id;
-            return (
+          <div className="flex items-center justify-between gap-2 px-1.5 pb-2 mb-1.5 border-b border-blush/15">
+            <span aria-hidden="true" className="font-body text-[0.6875rem] uppercase tracking-[0.14em] text-ink-soft">
+              Ambient sounds
+            </span>
+            {activeId && (
               <button
-                key={sound.id}
                 type="button"
-                role="menuitemradio"
-                aria-checked={isActive}
-                onClick={() => selectSound(sound.id)}
-                style={{ animation: `slide-up 0.15s ease-out ${i * 0.04}s both` }}
-                className={`
-                  flex items-center gap-2 px-3 py-2 pointer-coarse:py-3 rounded-xl text-sm font-body text-left
-                  transition-colors duration-200
-                  ${isActive ? "bg-blush/20 text-plum" : "text-ink-soft hover:bg-cream"}
-                  focus-ring
-                `}
+                role="menuitem"
+                onClick={stopAll}
+                className="px-2 py-0.5 rounded-full text-xs font-body text-plum hover:bg-blush/15 transition-colors focus-ring"
               >
-                <span className={isActive ? "animate-bounce" : ""}>{sound.icon}</span>
-                <span>{sound.label}</span>
-                {isActive && <span className="ml-auto text-xs text-blush animate-pulse">●</span>}
+                Stop
               </button>
-            );
-          })}
+            )}
+          </div>
 
-          {activeId && (
-            <button
-              type="button"
-              onClick={stopAll}
-              className="mt-1 px-3 py-1.5 border-t border-blush/10 text-xs font-body text-ink-soft hover:text-plum transition-colors"
-            >
-              Stop all
-            </button>
-          )}
+          {/* Two columns keep all seven sounds in a short panel on phones */}
+          <div role="group" className="grid grid-cols-2 gap-1">
+            {AMBIENT_SOUNDS.map((sound, i) => {
+              const isActive = activeId === sound.id;
+              return (
+                <button
+                  key={sound.id}
+                  type="button"
+                  role="menuitemradio"
+                  aria-checked={isActive}
+                  onClick={() => selectSound(sound.id)}
+                  style={{ animation: `slide-up 0.15s ease-out ${i * 0.03}s both` }}
+                  className={`
+                    flex items-center gap-2 px-2.5 py-2 pointer-coarse:py-2.5 rounded-xl text-sm font-body text-left
+                    transition-colors duration-200
+                    ${isActive ? "bg-blush/25 text-plum-deep" : "text-ink-soft hover:bg-cream hover:text-plum-deep"}
+                    focus-ring
+                  `}
+                >
+                  <span aria-hidden="true" className={isActive ? "animate-bounce" : ""}>
+                    {sound.icon}
+                  </span>
+                  <span className="truncate">{sound.label}</span>
+                  {isActive && (
+                    <span aria-hidden="true" className="ml-auto w-1.5 h-1.5 shrink-0 rounded-full bg-dusty-rose animate-pulse" />
+                  )}
+                </button>
+              );
+            })}
+          </div>
         </div>
       )}
     </div>
