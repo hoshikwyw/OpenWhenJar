@@ -174,7 +174,7 @@ export default function MessageModal({ category, onClose }) {
               className="flex items-center gap-2 pointer-coarse:min-h-11 pointer-coarse:-my-3 pointer-coarse:-mx-2 pointer-coarse:px-2 font-body text-sm text-ink-soft transition-colors hover:text-plum focus-ring rounded"
             >
               <ShuffleIcon />
-              နောက်ထပ် စာတစ်စောင်
+              နောက်တစ်စောင်
             </button>
             <LetterHearts mood={category} current={messageIndex} />
           </div>

@@ -46,7 +46,7 @@ function MoodGrid({ onSelect, selectedId }) {
                 ${category.color} ${category.textColor}
                 min-h-24 sm:min-h-[6.5rem] sm:compact:min-h-22
                 flex flex-col items-center justify-center
-                rounded-2xl p-2.5 sm:p-4
+                rounded-2xl p-2.5 sm:p-4 sm:compact:py-3
                 cramped:min-h-0 cramped:flex-row cramped:justify-start cramped:gap-3 cramped:px-4 cramped:py-3 cramped:text-left
                 border ${category.borderColor}
                 font-body
@@ -71,7 +71,8 @@ function MoodGrid({ onSelect, selectedId }) {
               >
                 {category.emoji}
               </span>
-              <span className="block text-sm sm:text-xs md:text-sm leading-snug text-balance">
+              {/* 1.5, not tighter: Burmese marks above and below reach into the next line */}
+              <span className="block text-sm sm:text-xs md:text-sm leading-normal text-balance">
                 {category.label}
               </span>
 
