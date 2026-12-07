@@ -22,6 +22,9 @@ export default function MessageModal({ category, onClose }) {
 
   const [messageIndex, setMessageIndex] = useState(() => randomIndex(messages.length));
   const [isVisible, setIsVisible] = useState(false);
+  // Only after a shuffle: when the letter first opens, the screen reader
+  // reads it from the dialog itself.
+  const [hasShuffled, setHasShuffled] = useState(false);
 
   const dialogRef = useRef(null);
   const isClosingRef = useRef(false);
@@ -52,7 +55,10 @@ export default function MessageModal({ category, onClose }) {
     if (!canShuffle) return;
     play("shuffle");
     setMessageIndex((current) => randomOtherIndex(current, messages.length));
+    setHasShuffled(true);
   };
+
+  const message = messages[messageIndex];
 
   return (
     <div
@@ -137,8 +143,24 @@ export default function MessageModal({ category, onClose }) {
             the footer off the bottom of short screens */}
         <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain p-4 sm:p-6 space-y-4">
           {/* Keyed so each message starts fresh — a playing voice note stops on shuffle */}
-          <MessageBody key={messageIndex} message={messages[messageIndex]} />
+          <MessageBody key={messageIndex} message={message} />
         </div>
+
+        {/* A new note appears without anything else changing, so a screen
+            reader would say nothing; this reads it out. Not a live region on
+            the note itself — the voice note's ticking timer would chatter. */}
+        <p role="status" className="sr-only">
+          {hasShuffled &&
+            [
+              `Message ${messageIndex + 1} of ${messages.length}.`,
+              message.photo && "With a photo.",
+              message.audio && "With a voice note.",
+              message.text,
+              message.note,
+            ]
+              .filter(Boolean)
+              .join(" ")}
+        </p>
 
         {/* Footer */}
         <div className="shrink-0 px-4 sm:px-5 py-3 border-t border-blush/20 flex items-center justify-between gap-3 bg-soft-pink/30">

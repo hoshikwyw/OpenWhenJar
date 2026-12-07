@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 
 const FOCUSABLE_SELECTOR = [
   "a[href]",
@@ -18,10 +18,14 @@ const FOCUSABLE_SELECTOR = [
  * @param {() => void} onDismiss Must be referentially stable (useCallback).
  */
 export function useModalA11y(containerRef, onDismiss) {
+  // Noted while the modal first renders, before the page behind it goes
+  // inert: by the time effects run, that has already taken focus away from
+  // the button that opened it.
+  const [opener] = useState(() => document.activeElement);
+
   useEffect(() => {
     const container = containerRef.current;
     const { body, documentElement } = document;
-    const previouslyFocused = document.activeElement;
     const previousOverflow = body.style.overflow;
     const previousPaddingRight = body.style.paddingRight;
 
@@ -76,7 +80,7 @@ export function useModalA11y(containerRef, onDismiss) {
       body.style.overflow = previousOverflow;
       body.style.paddingRight = previousPaddingRight;
       documentElement.style.removeProperty("--scrollbar-shift");
-      previouslyFocused?.focus?.({ preventScroll: true });
+      opener?.focus?.({ preventScroll: true });
     };
-  }, [containerRef, onDismiss]);
+  }, [containerRef, onDismiss, opener]);
 }

@@ -18,6 +18,8 @@ export default function App() {
   const { isOpen, showMoods, confettiTrigger, burstOrigin, handleJarClick } = useJarReveal();
   const reducedMotion = usePrefersReducedMotion();
 
+  const isLetterOpen = Boolean(selectedCategory);
+
   useAudioUnlock();
 
   // Stable so the modal's focus-trap effect does not re-run on every render.
@@ -33,17 +35,23 @@ export default function App() {
         pb-[max(1.5rem,env(safe-area-inset-bottom))]
       "
     >
-      <FloatingParticles active={!reducedMotion} paused={Boolean(selectedCategory)} />
-      <SoundControls />
+      <FloatingParticles active={!reducedMotion} paused={isLetterOpen} />
+      {/* While a letter is open the page behind it is inert: out of reach of
+          the keyboard, and of a screen reader's swipe, which aria-modal alone
+          does not stop everywhere. */}
+      <div inert={isLetterOpen}>
+        <SoundControls />
+      </div>
       <ConfettiBurst trigger={reducedMotion ? 0 : confettiTrigger} origin={burstOrigin} />
 
       {/* Top padding drops the headline below the fixed sound controls until
           the screen is wide enough for the two to sit side by side */}
-      <header className="relative z-10 w-full pt-14 md:pt-2 animate-fade-up">
+      <header inert={isLetterOpen} className="relative z-10 w-full pt-14 md:pt-2 animate-fade-up">
         <Greeting />
       </header>
 
       <main
+        inert={isLetterOpen}
         className="
           relative z-10 flex-1 w-full
           flex flex-col items-center
