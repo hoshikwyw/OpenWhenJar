@@ -118,43 +118,68 @@ The `dist/` folder is ready to deploy to any static host:
 
 ```
 src/
-  audio/
-    engine.js             # Shared AudioContext + master gain (also the mute bus)
-    sfx.js                # Synthesised one-shot UI sound effects
-    ambient.js            # The 7 looping ambient soundscapes
-  components/
-    JarSvg.jsx            # Animated SVG jar with floating items inside
-    TapHint.jsx           # "Tap the jar" prompt shown before it opens
-    Greeting.jsx          # Time-based greeting with shimmer text
-    MoodTags.jsx          # Mood category grid with bounce-in cards
-    MessageModal.jsx      # Message dialog: open/close, shuffle, header/footer
-    MessageBody.jsx       # Photo, letter and sticky note for one message
-    VoiceNote.jsx         # Voice-note player with waveform
-    SoundControls.jsx     # Top-right pill holding the two sound buttons
-    SoundToggle.jsx       # Global mute switch
-    AmbientToggle.jsx     # Ambient sound picker
-    HeartPing.jsx         # "I was here" button with Discord webhook
-    Countdown.jsx         # Live countdown timer
-    FloatingParticles.jsx # Background hearts and sparkles
-    ConfettiBurst.jsx     # Confetti explosion on jar open
-    icons.jsx             # Small inline SVG icons
-  hooks/
-    useSound.js           # Sound effects + mute state
-    useAmbientSound.js    # Which ambient bed is playing
-    useModalA11y.js       # Focus trap, Escape to close, scroll lock
-    useDismiss.js         # Close a popover on outside click or Escape
-    useTimers.js          # setTimeout that is cleared on unmount
-    usePrefersReducedMotion.js
-  lib/
-    random.js             # Seeded randomness for decorative elements
+  main.jsx                  # Entry point
+  App.jsx                   # Page layout and the selected-mood state
   data/
-    messages.js           # All your messages and configuration
-  index.css               # Theme tokens, focus-ring utility, animations, reduced-motion rules
-  App.jsx                 # Main app layout
+    messages.js             # ✏️ All your messages and configuration
+  components/
+    jar/
+      Jar.jsx               # The tappable jar button: glow, shadow, sparkles
+      JarArtwork.jsx        # The SVG drawing: lid, glass, drifting contents
+      TapHint.jsx           # "Tap the jar" prompt shown before it opens
+    moods/
+      MoodGrid.jsx          # Mood category cards
+    message/
+      MessageModal.jsx      # Message dialog: open/close, shuffle, header/footer
+      MessageBody.jsx       # Photo, letter and sticky note for one message
+      VoiceNote.jsx         # Voice-note player with waveform
+    sound/
+      SoundControls.jsx     # Top-right pill holding the two sound buttons
+      SoundToggle.jsx       # Global mute switch
+      AmbientMenu.jsx       # Ambient sound picker
+    sections/
+      Greeting.jsx          # Time-based greeting with shimmer text
+      Countdown.jsx         # Live countdown timer
+      HeartPing.jsx         # "I was here" button with Discord webhook
+    effects/
+      FloatingParticles.jsx # Background hearts and sparkles
+      ConfettiBurst.jsx     # Confetti explosion on jar open
+    ui/
+      icons.jsx             # Small inline SVG icons
+  hooks/
+    useJarReveal.js         # Jar opening sequence (lid, confetti, mood reveal)
+    useSound.js             # Sound effects + mute state
+    useAmbientSound.js      # Which ambient bed is playing
+    useModalA11y.js         # Focus trap, Escape to close, scroll lock
+    useDismiss.js           # Close a popover on outside click or Escape
+    useTimers.js            # setTimeout that is cleared on unmount
+    usePrefersReducedMotion.js
+  audio/                    # Plain Web Audio, no React
+    engine.js               # Shared AudioContext + master gain (also the mute bus)
+    sfx.js                  # Synthesised one-shot UI sound effects
+    ambient.js              # The 7 looping ambient soundscapes
+  lib/
+    random.js               # Seeded randomness for decorative elements
+  styles/
+    index.css               # Entry: imports Tailwind and the files below
+    theme.css               # Design tokens: fonts, colours, type, shadows
+    base.css                # Page background and scrollbar
+    utilities.css           # focus-ring and other project utilities
+    animations.css          # Keyframes and reduced-motion rules
 public/
-  photos/                 # Your photos go here (create it)
-  audio/                  # Your voice notes go here (create it)
+  photos/                   # Your photos go here (create it)
+  audio/                    # Your voice notes go here (create it)
 ```
+
+### Conventions
+
+- Components live in a folder named after the feature they belong to.
+- Import across folders with the `@/` alias (`@/hooks/useSound`); use `./` only
+  within the same folder.
+- React hooks go in `hooks/`; plain code with no React (audio, maths) goes in
+  `audio/` or `lib/`.
+- New animations are added as keyframes in `styles/animations.css` and
+  referenced by name from components.
 
 ## Sound
 

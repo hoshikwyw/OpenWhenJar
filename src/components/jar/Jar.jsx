@@ -47,7 +47,7 @@ function Jar({ isOpen, onClick }) {
       {isOpen && (
         <span
           aria-hidden="true"
-          className="absolute left-1/2 top-1/2 w-[85%] h-[70%] rounded-[50%] bg-blush/40 blur-2xl -z-10"
+          className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[85%] h-[70%] rounded-[50%] bg-blush/40 blur-2xl -z-10"
           style={{
             willChange: "transform, opacity",
             animation: "glow-breathe 3s ease-in-out infinite",

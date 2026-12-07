@@ -87,10 +87,12 @@
 /* Breathing glow behind the opened jar.
    Animates opacity and scale on a blurred element rather than an animated
    `filter: drop-shadow()`, which cannot be composited and forced a full
-   repaint of the jar on every frame, forever. */
+   repaint of the jar on every frame, forever.
+   Centring lives in the element's `translate` property, not in these frames,
+   so the glow stays centred when reduced motion cancels the animation. */
 @keyframes glow-breathe {
-  0%, 100% { opacity: 0.45; transform: translate(-50%, -50%) scale(0.92); }
-  50% { opacity: 0.85; transform: translate(-50%, -50%) scale(1.08); }
+  0%, 100% { opacity: 0.45; transform: scale(0.92); }
+  50% { opacity: 0.85; transform: scale(1.08); }
 }
 
 /* Gentle text shimmer */
