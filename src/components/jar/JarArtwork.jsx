@@ -117,14 +117,39 @@ export default function JarArtwork({ isOpen }) {
         <clipPath id="jarClip">
           <path d={JAR_BODY_PATH} />
         </clipPath>
+        {/* Glass shading across the jar: bright where the light hits the left
+            side, a warm shadow down the right, clear in between. On its own
+            the flat fill all but vanished against the cream page. */}
+        <linearGradient id="jarGlass" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stopColor="#FFFFFF" stopOpacity="0.75" />
+          <stop offset="0.35" stopColor="#FFF8F2" stopOpacity="0.35" />
+          <stop offset="0.75" stopColor="#FBE9E4" stopOpacity="0.45" />
+          <stop offset="1" stopColor="#E9CFC6" stopOpacity="0.7" />
+        </linearGradient>
+        {/* Warm light pooled in the bottom of the jar, behind the contents */}
+        <radialGradient id="jarInner" cx="0.5" cy="0.85" r="0.6">
+          <stop offset="0" stopColor="#F4B6C2" stopOpacity="0.35" />
+          <stop offset="1" stopColor="#F4B6C2" stopOpacity="0" />
+        </radialGradient>
+        {/* Cork-coloured lid, lit from above */}
+        <linearGradient id="jarLid" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#E3C196" />
+          <stop offset="1" stopColor="#C39769" />
+        </linearGradient>
+        <linearGradient id="jarBand" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#D9AE7E" />
+          <stop offset="1" stopColor="#B8895C" />
+        </linearGradient>
       </defs>
 
       {/* Lid — lifts and tilts away when the jar opens */}
       <g style={{ animation: isOpen ? "lid-open 0.7s var(--ease-spring) forwards" : "none", transformOrigin: "30% 15%" }}>
-        <rect x="28" y="5" width="44" height="8" rx="3" fill="#C9A87C" stroke="#B8956A" strokeWidth="0.8" />
-        <rect x="25" y="13" width="50" height="6" rx="1" fill="#D4A574" stroke="#C9A87C" strokeWidth="0.5" />
-        {[30, 40, 50, 60, 70].map((x) => (
-          <line key={x} x1={x} y1="14" x2={x} y2="18" stroke="#C9A87C" strokeWidth="0.5" opacity="0.6" />
+        <rect x="28" y="5" width="44" height="8" rx="3" fill="url(#jarLid)" stroke="#B08560" strokeWidth="0.6" />
+        {/* Sheen along the top edge */}
+        <path d="M31,7 L69,7" stroke="#FFF1DC" strokeWidth="1" strokeLinecap="round" opacity="0.7" />
+        <rect x="25" y="13" width="50" height="6" rx="1.5" fill="url(#jarBand)" stroke="#A87D53" strokeWidth="0.5" />
+        {[30, 36, 42, 48, 54, 60, 66, 72].map((x) => (
+          <line key={x} x1={x - 1} y1="14.5" x2={x - 1} y2="17.5" stroke="#9E7450" strokeWidth="0.45" opacity="0.45" />
         ))}
       </g>
 
@@ -132,7 +157,10 @@ export default function JarArtwork({ isOpen }) {
       <path d="M27,19 L25,28 L75,28 L73,19" fill="rgba(255,255,255,0.3)" stroke="rgba(200,180,160,0.4)" strokeWidth="0.8" />
 
       {/* Glass body */}
-      <path d={JAR_BODY_PATH} fill="rgba(255,250,245,0.4)" stroke="rgba(200,185,170,0.5)" strokeWidth="1" />
+      <path d={JAR_BODY_PATH} fill="url(#jarGlass)" stroke="rgba(190,165,150,0.6)" strokeWidth="1" />
+      <path d={JAR_BODY_PATH} fill="url(#jarInner)" />
+      {/* Rim where the neck meets the shoulders */}
+      <path d="M26,28 Q50,31 74,28" fill="none" stroke="rgba(255,255,255,0.8)" strokeWidth="1" strokeLinecap="round" />
 
       {/* Highlights */}
       <path
@@ -143,6 +171,8 @@ export default function JarArtwork({ isOpen }) {
         strokeLinecap="round"
       />
       <ellipse cx="30" cy="38" rx="2" ry="4" fill="rgba(255,255,255,0.5)" transform="rotate(-15, 30, 38)" />
+      {/* Faint reflection down the shaded side */}
+      <path d="M77,50 C78,65 78,90 76,104" fill="none" stroke="rgba(255,255,255,0.45)" strokeWidth="1" strokeLinecap="round" />
 
       {/* Contents, clipped to the inside of the glass */}
       <g clipPath="url(#jarClip)">
@@ -153,12 +183,17 @@ export default function JarArtwork({ isOpen }) {
       </g>
 
       {/* Label */}
-      <rect x="30" y="70" width="40" height="25" rx="3" fill="#FFF5E4" stroke="#D4A574" strokeWidth="0.8" opacity="0.9" />
-      <text x="50" y="81" textAnchor="middle" fontSize="5" fontFamily="'Dancing Script', cursive" fill="#6B4C5A" fontWeight="600">
+      {/* Paper label with a soft shadow so it sits on the glass, not in it.
+          Text is sized to stay legible on a phone: at the old 3.5 units the
+          second line rendered about 6px tall. */}
+      <rect x="29" y="71" width="42" height="25" rx="3" fill="#B08560" opacity="0.15" />
+      <rect x="29" y="70" width="42" height="25" rx="3" fill="#FFF8EC" stroke="#D4A574" strokeWidth="0.8" />
+      <rect x="31" y="72" width="38" height="21" rx="2" fill="none" stroke="#E8C9A4" strokeWidth="0.4" strokeDasharray="1.2 1" />
+      <text x="50" y="82" textAnchor="middle" fontSize="6" fontFamily="'Dancing Script', cursive" fill="#6B4C5A" fontWeight="700">
         Open When...
       </text>
       {/* The invitation only makes sense until the jar has been opened */}
-      <text x="50" y="89" textAnchor="middle" fontSize="3.5" fontFamily="'Kalam', cursive" fill="#9C8A80">
+      <text x="50" y="89.5" textAnchor="middle" fontSize="4.3" fontFamily="'Kalam', cursive" fill="#7D6A61">
         {isOpen ? "made with love ♡" : "tap to explore"}
       </text>
 
