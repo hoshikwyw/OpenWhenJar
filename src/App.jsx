@@ -46,30 +46,39 @@ export default function App() {
       <main
         className="
           relative z-10 flex-1 w-full
-          flex flex-col items-center justify-center
+          flex flex-col items-center
           max-w-lg sm:max-w-3xl lg:max-w-4xl
-          gap-4 sm:gap-6 compact:gap-3
         "
       >
-        <Jar isOpen={isOpen} onClick={handleJarClick} />
+        {/* Spare height is shared 2:3 above and below, so the content sits a
+            little above the middle — exactly centred, it looks as if it is
+            sinking. When the content fills the screen the spacers collapse to
+            nothing, so they never add scrolling. */}
+        <div aria-hidden="true" className="flex-[2]" />
 
-        {showMoods ? (
-          <div className="animate-fade-up w-full">
-            <MoodGrid onSelect={setSelectedCategory} selectedId={selectedCategory?.id} />
-          </div>
-        ) : (
-          <TapHint />
-        )}
+        <div className="w-full flex flex-col items-center gap-4 sm:gap-6 compact:gap-3">
+          <Jar isOpen={isOpen} onClick={handleJarClick} />
 
-        <Countdown />
+          {showMoods ? (
+            <div className="animate-fade-up w-full">
+              <MoodGrid onSelect={setSelectedCategory} selectedId={selectedCategory?.id} />
+            </div>
+          ) : (
+            <TapHint />
+          )}
 
-        {/* "I was here" tells them the jar was opened, so it arrives with the
-            moods. Before that the closed jar has a single call to action. */}
-        {showMoods && (
-          <div className="pb-4 sm:pb-6 animate-fade-up [animation-delay:350ms]">
-            <HeartPing />
-          </div>
-        )}
+          <Countdown />
+
+          {/* "I was here" tells them the jar was opened, so it arrives with the
+              moods. Before that the closed jar has a single call to action. */}
+          {showMoods && (
+            <div className="pb-4 sm:pb-6 animate-fade-up [animation-delay:350ms]">
+              <HeartPing />
+            </div>
+          )}
+        </div>
+
+        <div aria-hidden="true" className="flex-[3]" />
       </main>
 
       {selectedCategory && (
