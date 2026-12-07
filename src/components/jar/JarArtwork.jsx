@@ -85,12 +85,18 @@ const ITEM_COMPONENTS = {
  * Sized in vmin so the jar responds to whichever axis is scarcer — it shrinks
  * on short landscape phones, not just narrow ones. Height comes from the
  * viewBox aspect ratio.
+ *
+ * Once open, the jar steps back to make room for the mood cards: it has done
+ * its job, and on phones its full size pushed the moods below the fold.
  */
+const CLOSED_WIDTH = "w-[clamp(8rem,38vmin,16rem)]";
+const OPEN_WIDTH = "w-[clamp(5.5rem,22vmin,11rem)]";
+
 export default function JarArtwork({ isOpen }) {
   return (
     <svg
       viewBox="0 0 100 130"
-      className="w-[clamp(8rem,38vmin,16rem)] h-auto"
+      className={`${isOpen ? OPEN_WIDTH : CLOSED_WIDTH} h-auto transition-[width] duration-700 ease-out`}
       xmlns="http://www.w3.org/2000/svg"
       aria-hidden="true"
     >
