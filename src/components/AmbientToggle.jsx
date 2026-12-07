@@ -1,60 +1,27 @@
-import { useEffect, useRef, useState } from "react";
-import { AMBIENT_SOUNDS, startAmbient } from "../audio/ambient";
+import { useCallback, useRef, useState } from "react";
+import { AMBIENT_SOUNDS } from "../audio/ambient";
+import { useAmbientSound } from "../hooks/useAmbientSound";
+import { useDismiss } from "../hooks/useDismiss";
 import { useSound } from "../hooks/useSound";
 
+/** Ambient-sound button and its dropdown picker. */
 export default function AmbientToggle() {
-  const [activeId, setActiveId] = useState(null);
   const [isOpen, setIsOpen] = useState(false);
-  const ambientRef = useRef(null);
   const containerRef = useRef(null);
+  const { activeId, toggle, stop } = useAmbientSound();
   const { play } = useSound();
 
-  const stopAmbient = () => {
-    ambientRef.current?.stop();
-    ambientRef.current = null;
-  };
+  const closePanel = useCallback(() => setIsOpen(false), []);
+  useDismiss(containerRef, isOpen, closePanel);
 
   const selectSound = (soundId) => {
-    stopAmbient();
-
-    if (activeId === soundId) {
-      setActiveId(null);
-      play("toggleOff");
-      return;
-    }
-
-    ambientRef.current = startAmbient(soundId);
-    setActiveId(soundId);
-    play("toggleOn");
+    play(toggle(soundId) ? "toggleOn" : "toggleOff");
   };
 
   const stopAll = () => {
-    stopAmbient();
-    setActiveId(null);
+    stop();
     play("toggleOff");
   };
-
-  // Tear the audio graph down if the component ever unmounts.
-  useEffect(() => stopAmbient, []);
-
-  // Close the panel on outside click or Escape.
-  useEffect(() => {
-    if (!isOpen) return;
-
-    const handlePointerDown = (event) => {
-      if (!containerRef.current?.contains(event.target)) setIsOpen(false);
-    };
-    const handleKeyDown = (event) => {
-      if (event.key === "Escape") setIsOpen(false);
-    };
-
-    document.addEventListener("pointerdown", handlePointerDown);
-    document.addEventListener("keydown", handleKeyDown);
-    return () => {
-      document.removeEventListener("pointerdown", handlePointerDown);
-      document.removeEventListener("keydown", handleKeyDown);
-    };
-  }, [isOpen]);
 
   const togglePanel = () => {
     play(isOpen ? "toggleOff" : "toggleOn");
