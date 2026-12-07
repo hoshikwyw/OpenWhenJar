@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useCloseOnBack } from "@/hooks/useCloseOnBack";
 import { useModalA11y } from "@/hooks/useModalA11y";
 import { useSound } from "@/hooks/useSound";
 import { useTimers } from "@/hooks/useTimers";
@@ -49,7 +50,10 @@ export default function MessageModal({ category, onClose }) {
     setTimer(onClose, CLOSE_ANIMATION_MS);
   }, [onClose, play, setTimer]);
 
-  useModalA11y(dialogRef, handleClose);
+  // Back closes the letter instead of leaving the site; every other way of
+  // closing goes through `dismiss`, which tidies that history entry away.
+  const dismiss = useCloseOnBack(handleClose);
+  useModalA11y(dialogRef, dismiss);
 
   const handleShuffle = () => {
     if (!canShuffle) return;
@@ -67,7 +71,7 @@ export default function MessageModal({ category, onClose }) {
         pt-[max(1rem,env(safe-area-inset-top))]
         pb-[max(1rem,env(safe-area-inset-bottom))]
       "
-      onClick={handleClose}
+      onClick={dismiss}
     >
       {/*
         Backdrop is its own layer so only its opacity animates. Transitioning
@@ -130,7 +134,7 @@ export default function MessageModal({ category, onClose }) {
           {/* Ring follows the text colour: the header background changes per mood */}
           <button
             type="button"
-            onClick={handleClose}
+            onClick={dismiss}
             aria-label="Close message"
             className={`${category.textColor} relative cramped:absolute cramped:top-1 cramped:right-1 shrink-0 w-10 h-10 pointer-coarse:size-11 cramped:size-[44px] cramped:text-base flex items-center justify-center rounded-full text-xl font-bold leading-none transition-[transform,background-color] hover:bg-white/30 active:scale-90 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-current`}
           >
