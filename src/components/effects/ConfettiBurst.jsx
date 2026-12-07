@@ -5,29 +5,43 @@ const CONFETTI = ["💖", "🩷", "💕", "✨", "🌸", "💫", "🎀", "🦋",
 const PIECE_COUNT = 24;
 const BURST_LIFETIME_MS = 3000;
 
+/** Where the burst starts when no origin is given: upper middle of the screen. */
+function defaultOrigin() {
+  const spread = Math.min(window.innerWidth, window.innerHeight) * 0.35;
+  return { x: window.innerWidth / 2, y: window.innerHeight * 0.4, spread };
+}
+
 /**
- * Lays out one radial burst. Pure — the same trigger always produces the
- * same burst, so re-renders never reshuffle mid-flight.
+ * Lays out one burst around `origin`. Deterministic per trigger, so
+ * re-renders never reshuffle pieces mid-flight.
+ *
+ * @param {number} trigger
+ * @param {{ x: number, y: number, spread: number }} origin Viewport px;
+ *   `spread` is the farthest a piece travels in the burst.
  */
-function createBurst(trigger) {
+function createBurst(trigger, origin) {
   return Array.from({ length: PIECE_COUNT }, (_, i) => {
     const seed = trigger * 100 + i;
-    const angleRad = ((i / PIECE_COUNT) * 360 * Math.PI) / 180;
-    const distance = randomBetween(seed, 60, 200);
+    // Evenly spaced around the circle, then jittered so it is not a ring.
+    const angle = ((i + randomBetween(seed + 3, -0.4, 0.4)) / PIECE_COUNT) * Math.PI * 2;
+    const distance = randomBetween(seed, 0.35, 1) * origin.spread;
 
     return {
       id: i,
       emoji: CONFETTI[i % CONFETTI.length],
       style: {
         position: "absolute",
-        left: "50%",
-        top: "40%",
-        // Margins place the piece; the keyframes own `transform`.
-        marginLeft: `${Math.cos(angleRad) * distance}px`,
-        marginTop: `${Math.sin(angleRad) * distance - 80}px`,
-        fontSize: `${randomBetween(seed + 1, 14, 28)}px`,
-        opacity: 0,
-        animation: `confetti-fall ${randomBetween(seed + 2, 1, 2.5)}s ease-out ${i * 0.03}s forwards`,
+        left: `${origin.x}px`,
+        top: `${origin.y}px`,
+        // Centre on the origin with `translate`; the keyframes own `transform`.
+        translate: "-50% -50%",
+        fontSize: `${randomBetween(seed + 1, 14, 26)}px`,
+        "--dx": `${Math.cos(angle) * distance}px`,
+        // Biased upward, so the burst reads as thrown out of the jar.
+        "--dy": `${Math.sin(angle) * distance * 0.8 - origin.spread * 0.25}px`,
+        "--fall": `${randomBetween(seed + 4, 90, 180)}px`,
+        "--spin": `${randomBetween(seed + 5, -540, 540)}deg`,
+        animation: `confetti-burst ${randomBetween(seed + 2, 1.6, 2.4)}s ${randomBetween(seed + 6, 0, 0.12)}s both`,
       },
     };
   });
@@ -35,8 +49,10 @@ function createBurst(trigger) {
 
 /**
  * Fires a confetti burst each time `trigger` changes to a new truthy value.
+ *
+ * @param {{ trigger: number, origin?: { x: number, y: number, spread: number } | null }} props
  */
-export default function ConfettiBurst({ trigger }) {
+export default function ConfettiBurst({ trigger, origin }) {
   const [spentTrigger, setSpentTrigger] = useState(0);
 
   useEffect(() => {
@@ -46,8 +62,8 @@ export default function ConfettiBurst({ trigger }) {
   }, [trigger]);
 
   const pieces = useMemo(
-    () => (trigger && trigger !== spentTrigger ? createBurst(trigger) : []),
-    [trigger, spentTrigger],
+    () => (trigger && trigger !== spentTrigger ? createBurst(trigger, origin ?? defaultOrigin()) : []),
+    [trigger, spentTrigger, origin],
   );
 
   if (pieces.length === 0) return null;

@@ -15,7 +15,7 @@ import SoundControls from "@/components/sound/SoundControls";
 
 export default function App() {
   const [selectedCategory, setSelectedCategory] = useState(null);
-  const { isOpen, showMoods, confettiTrigger, handleJarClick } = useJarReveal();
+  const { isOpen, showMoods, confettiTrigger, burstOrigin, handleJarClick } = useJarReveal();
   const reducedMotion = usePrefersReducedMotion();
 
   useAudioUnlock();
@@ -35,7 +35,7 @@ export default function App() {
     >
       <FloatingParticles active={!reducedMotion} paused={Boolean(selectedCategory)} />
       <SoundControls />
-      <ConfettiBurst trigger={reducedMotion ? 0 : confettiTrigger} />
+      <ConfettiBurst trigger={reducedMotion ? 0 : confettiTrigger} origin={burstOrigin} />
 
       {/* Top padding drops the headline below the fixed sound controls until
           the screen is wide enough for the two to sit side by side */}
