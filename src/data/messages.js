@@ -34,7 +34,7 @@ export const categories = [
     label: "you need a hug",
     emoji: "🤗",
     color: "bg-blush",
-    textColor: "text-plum",
+    textColor: "text-plum-deep",
     borderColor: "border-blush",
     glowColor: "rgba(244, 182, 194, 0.6)",
     messages: [
@@ -59,7 +59,7 @@ export const categories = [
     label: "you're feeling sad",
     emoji: "🌧️",
     color: "bg-lavender",
-    textColor: "text-plum",
+    textColor: "text-plum-deep",
     borderColor: "border-lavender",
     glowColor: "rgba(232, 213, 224, 0.6)",
     messages: [
@@ -82,7 +82,7 @@ export const categories = [
     label: "you need a laugh",
     emoji: "😂",
     color: "bg-peach",
-    textColor: "text-plum",
+    textColor: "text-plum-deep",
     borderColor: "border-peach",
     glowColor: "rgba(255, 224, 204, 0.6)",
     messages: [
@@ -105,7 +105,7 @@ export const categories = [
     label: "you miss me",
     emoji: "💭",
     color: "bg-[#FFD4A8]",
-    textColor: "text-plum",
+    textColor: "text-plum-deep",
     borderColor: "border-gold",
     glowColor: "rgba(212, 165, 116, 0.6)",
     messages: [
@@ -128,7 +128,7 @@ export const categories = [
     label: "you're stressed",
     emoji: "😮‍💨",
     color: "bg-sage",
-    textColor: "text-plum",
+    textColor: "text-plum-deep",
     borderColor: "border-sage",
     glowColor: "rgba(181, 197, 163, 0.6)",
     messages: [
@@ -151,7 +151,7 @@ export const categories = [
     label: "you're feeling lovey-dovey",
     emoji: "💗",
     color: "bg-dusty-rose",
-    textColor: "text-warm-white",
+    textColor: "text-night",
     borderColor: "border-dusty-rose",
     glowColor: "rgba(212, 129, 138, 0.6)",
     messages: [
@@ -174,7 +174,7 @@ export const categories = [
     label: "we just had a fight",
     emoji: "🫂",
     color: "bg-taupe",
-    textColor: "text-warm-white",
+    textColor: "text-plum-deep",
     borderColor: "border-taupe",
     glowColor: "rgba(184, 169, 160, 0.6)",
     messages: [
@@ -197,7 +197,7 @@ export const categories = [
     label: "you're bored",
     emoji: "🎲",
     color: "bg-[#C5B4E3]",
-    textColor: "text-plum",
+    textColor: "text-plum-deep",
     borderColor: "border-[#C5B4E3]",
     glowColor: "rgba(197, 180, 227, 0.6)",
     messages: [
@@ -220,7 +220,7 @@ export const categories = [
     label: "you need confidence",
     emoji: "👑",
     color: "bg-gold",
-    textColor: "text-plum",
+    textColor: "text-plum-deep",
     borderColor: "border-gold",
     glowColor: "rgba(212, 165, 116, 0.6)",
     messages: [

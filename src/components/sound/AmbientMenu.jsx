@@ -38,7 +38,7 @@ export default function AmbientMenu() {
         title="Ambient sounds"
         className={`
           w-9 h-9 rounded-full
-          ${activeId ? "bg-blush text-white shadow-soft" : "text-taupe hover:bg-blush/15"}
+          ${activeId ? "bg-blush text-white shadow-soft" : "text-ink-soft hover:bg-blush/15"}
           flex items-center justify-center text-lg leading-none
           transition-[transform,background-color,color] duration-200
           active:scale-90
@@ -68,7 +68,7 @@ export default function AmbientMenu() {
                 className={`
                   flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-body text-left
                   transition-colors duration-200
-                  ${isActive ? "bg-blush/20 text-plum" : "text-taupe hover:bg-cream"}
+                  ${isActive ? "bg-blush/20 text-plum" : "text-ink-soft hover:bg-cream"}
                   focus-ring
                 `}
               >
@@ -83,7 +83,7 @@ export default function AmbientMenu() {
             <button
               type="button"
               onClick={stopAll}
-              className="mt-1 px-3 py-1.5 border-t border-blush/10 text-xs font-body text-taupe hover:text-plum transition-colors"
+              className="mt-1 px-3 py-1.5 border-t border-blush/10 text-xs font-body text-ink-soft hover:text-plum transition-colors"
             >
               Stop all
             </button>

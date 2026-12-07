@@ -6,7 +6,7 @@ export default function TapHint() {
         className="
           inline-flex items-center gap-2 rounded-full
           border border-white/70 bg-white/70 px-4 py-1.5
-          font-body text-sm text-taupe shadow-soft
+          font-body text-sm text-ink-soft shadow-soft
           animate-[float_3s_ease-in-out_infinite]
         "
       >

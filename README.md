@@ -67,7 +67,7 @@ Add an entry to `categories`. The `label` finishes the sentence "Open when...":
   label: "you did something amazing",
   emoji: "🏆",
   color: "bg-peach",           // Tailwind classes for the card
-  textColor: "text-plum",
+  textColor: "text-plum-deep",
   borderColor: "border-peach",
   glowColor: "rgba(255, 224, 204, 0.6)",
   messages: [{ text: "I knew you could do it!" }],

@@ -57,7 +57,7 @@ export default function VoiceNote({ src }) {
       </button>
 
       <div className="flex-1 min-w-0">
-        <p className="font-body text-xs text-taupe">🎤 Voice note from me</p>
+        <p className="font-body text-xs text-ink-soft">🎤 Voice note from me</p>
         <div className="flex gap-0.5 mt-1" aria-hidden="true">
           {WAVEFORM_BARS.map((height, i) => (
             <div

@@ -49,14 +49,14 @@ export default function Countdown() {
               <span className="font-heading text-xl sm:text-2xl leading-none text-plum tabular-nums">
                 {String(value).padStart(2, "0")}
               </span>
-              <span className="font-body text-[9px] uppercase tracking-[0.14em] text-taupe/80">
+              <span className="font-body text-[9px] uppercase tracking-[0.14em] text-ink-soft">
                 {unit}
               </span>
             </div>
           </div>
         ))}
       </div>
-      <p className="font-body text-xs text-taupe/90 mt-2">{COUNTDOWN_LABEL}</p>
+      <p className="font-body text-xs text-ink-soft mt-2">{COUNTDOWN_LABEL}</p>
     </div>
   );
 }

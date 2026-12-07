@@ -48,7 +48,7 @@ export default function Greeting() {
       >
         {title(PARTNER_NAME)}
       </h1>
-      <p className="font-body text-fluid-lead text-taupe animate-[fade-in_1.5s_ease-out] text-balance">
+      <p className="font-body text-fluid-lead text-ink-soft animate-[fade-in_1.5s_ease-out] text-balance">
         {subtitle}
       </p>
     </div>

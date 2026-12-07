@@ -135,12 +135,12 @@ export default function MessageModal({ category, onClose }) {
             type="button"
             onClick={handleShuffle}
             disabled={!canShuffle}
-            className="flex items-center gap-2 font-body text-sm text-taupe transition-colors hover:text-plum disabled:opacity-40 disabled:hover:text-taupe focus-ring rounded"
+            className="flex items-center gap-2 font-body text-sm text-ink-soft transition-colors hover:text-plum disabled:opacity-40 disabled:hover:text-ink-soft focus-ring rounded"
           >
             <ShuffleIcon />
             Another message
           </button>
-          <span className="text-xs text-taupe/60 font-body whitespace-nowrap">
+          <span className="text-xs text-ink-soft font-body whitespace-nowrap">
             {messageIndex + 1} of {messages.length}
           </span>
         </div>
