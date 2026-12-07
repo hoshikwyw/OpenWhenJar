@@ -13,6 +13,7 @@ A digital "Open When" letter jar for your long-distance partner. Tap the jar, pi
 - **"I Was Here" heart ping** - Send a notification to your partner via Discord webhook
 - **Countdown timer** - Live countdown to your next date or anniversary
 - **Time-based greetings** - Morning, afternoon, evening, and late-night messages, with the page's light shifting to match
+- **Dark mode** - Follows the phone's setting: a warm night version of each sky, with the letters still on light paper
 - **Floating particles** - Hearts, butterflies and sparkles drift across the background; stars and moons at night
 - **Cute animations** - Shimmer text, bouncy cards, breathing glow, staggered entrances
 - **Mobile-first** - Fluid type and layout from small phones to large monitors, including landscape and notched screens

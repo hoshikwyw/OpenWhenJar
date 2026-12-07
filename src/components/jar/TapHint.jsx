@@ -6,7 +6,7 @@
 export default function TapHint() {
   return (
     <p className="animate-fade-up [animation-delay:400ms] text-center">
-      <span className="inline-flex items-center gap-2 font-body text-fluid-lead text-ink-soft animate-bob">
+      <span className="inline-flex items-center gap-2 font-body text-fluid-lead text-ink-soft dark:text-moon-soft animate-bob">
         <span aria-hidden="true" className="text-blush">✦</span>
         Tap the jar to open it
         <span aria-hidden="true" className="text-blush">✦</span>

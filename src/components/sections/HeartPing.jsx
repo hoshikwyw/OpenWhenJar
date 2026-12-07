@@ -54,8 +54,10 @@ export default function HeartPing() {
         px-4 py-2 rounded-full
         font-body text-sm
         ${sent
-          ? "bg-blush/35 text-plum-deep border-blush/60"
-          : "bg-white/75 text-ink-soft border-white/70 hover:bg-white/95 hover:text-plum motion-safe:hover:-translate-y-0.5"}
+          ? "bg-blush/35 text-plum-deep border-blush/60 dark:bg-blush/20 dark:text-moon dark:border-blush/40"
+          : `bg-white/75 text-ink-soft border-white/70 hover:bg-white/95 hover:text-plum
+             dark:bg-white/8 dark:text-moon-soft dark:border-white/12 dark:hover:bg-white/14 dark:hover:text-moon
+             motion-safe:hover:-translate-y-0.5`}
         border shadow-soft
         transition-[transform,box-shadow,background-color,color] duration-300 ease-smooth
         hover:shadow-lift active:scale-95 active:translate-y-0

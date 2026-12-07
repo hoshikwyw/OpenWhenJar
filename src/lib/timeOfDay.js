@@ -6,10 +6,10 @@
  * (see `data-time` in styles/base.css), so the two always agree.
  */
 export const PERIODS = [
-  { id: "morning", from: 5, themeColor: "#FFF5E4" },
-  { id: "afternoon", from: 12, themeColor: "#FFF3E0" },
-  { id: "evening", from: 17, themeColor: "#FDEFE6" },
-  { id: "night", from: 21, themeColor: "#F7EEF3" },
+  { id: "morning", from: 5, themeColor: "#FFF5E4", themeColorDark: "#221B1F" },
+  { id: "afternoon", from: 12, themeColor: "#FFF3E0", themeColorDark: "#221D19" },
+  { id: "evening", from: 17, themeColor: "#FDEFE6", themeColorDark: "#231B1F" },
+  { id: "night", from: 21, themeColor: "#F7EEF3", themeColorDark: "#1B1924" },
 ];
 
 /** The period an hour (0–23) falls in. */
@@ -18,12 +18,20 @@ export function getPeriod(hour = new Date().getHours()) {
   return PERIODS.findLast((period) => hour >= period.from) ?? PERIODS[PERIODS.length - 1];
 }
 
+const darkScheme = window.matchMedia("(prefers-color-scheme: dark)");
+
 /**
  * Sets the page's light for the current time: the `data-time` attribute the
- * background reads, and the browser's theme colour to match. Call before the
+ * background reads, and the browser's theme colour to match (dark if the
+ * device is in dark mode, following it if that changes). Call before the
  * first render so the page never paints in the wrong light.
  */
 export function applyTimeOfDay(period = getPeriod()) {
   document.documentElement.dataset.time = period.id;
-  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", period.themeColor);
+  const setThemeColor = () =>
+    document
+      .querySelector('meta[name="theme-color"]')
+      ?.setAttribute("content", darkScheme.matches ? period.themeColorDark : period.themeColor);
+  setThemeColor();
+  darkScheme.addEventListener("change", setThemeColor);
 }

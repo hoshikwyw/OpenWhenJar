@@ -59,6 +59,16 @@ function Jar({ isOpen, onClick }) {
         </span>
       )}
 
+      {/* In dark mode the frosted glass reads as grey against the night, so
+          the closed jar gets a still, faint glow — as if lit from within.
+          (Once open, the breathing glow above takes over.) */}
+      {!isOpen && (
+        <span
+          aria-hidden="true"
+          className="hidden dark:block absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 -z-10 w-[80%] h-[70%] rounded-[50%] bg-blush/25 blur-2xl"
+        />
+      )}
+
       {/* Contact shadow — without it the jar floats with nothing beneath it */}
       <span
         aria-hidden="true"

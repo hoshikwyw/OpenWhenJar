@@ -89,6 +89,7 @@ export default function MessageModal({ category, onClose }) {
         */
         className={`
           relative flex flex-col w-full max-w-sm sm:max-w-md lg:max-w-lg
+          [--focus-color:var(--color-plum)]
           max-h-[90dvh]
           bg-warm-white rounded-3xl
           shadow-2xl border border-blush/30

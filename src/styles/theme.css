@@ -21,6 +21,11 @@
   --color-plum-deep: #4F3441;
   --color-night: #2D2438;
   --color-sage: #B5C5A3;
+  /* Dark mode, for what sits on the page background (the mood cards and the
+     letter keep their light palette). Both texts clear 4.5:1 on every dark sky. */
+  --color-moon: #F3E6EC;
+  --color-moon-soft: #CDBAC2;
+  --color-night-surface: #2C2430;
   --color-soft-pink: #FCEEF1;
   --color-warm-white: #FFFAF5;
 

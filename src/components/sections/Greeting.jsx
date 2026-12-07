@@ -29,14 +29,14 @@ export default function Greeting() {
       <h1
         className="reduce-motion-safe-text font-logo text-fluid-hero mb-2 compact:mb-1 leading-tight bg-clip-text text-transparent text-balance"
         style={{
-          backgroundImage: "linear-gradient(90deg, #6B4C5A, #D4818A, #D4A574, #6B4C5A)",
+          backgroundImage: "var(--title-gradient)", // light and dark versions in base.css
           backgroundSize: "200% auto",
           animation: "shimmer 4s linear infinite",
         }}
       >
         {title(PARTNER_NAME)}
       </h1>
-      <p className="font-body text-fluid-lead text-ink-soft animate-fade-up [animation-delay:150ms] text-balance">
+      <p className="font-body text-fluid-lead text-ink-soft dark:text-moon-soft animate-fade-up [animation-delay:150ms] text-balance">
         {subtitle}
       </p>
     </div>

@@ -33,6 +33,14 @@ html {
    lilac dusk late at night. Only the soft pools of colour change; text sits
    on near-white everywhere, so its contrast holds in every period. */
 :root {
+  color-scheme: light dark;
+  /* Headline gradient, and the solid colour used when motion is reduced */
+  --title-gradient: linear-gradient(90deg, #6B4C5A, #D4818A, #D4A574, #6B4C5A);
+  --title-solid: var(--color-plum);
+  /* Keyboard focus ring. Set back to plum on light surfaces (the letter)
+     inside dark mode, where the page default is blush. */
+  --focus-color: var(--color-plum);
+
   --sky-base: var(--color-cream);
   --sky-1: rgba(255, 224, 204, 0.75);
   --sky-2: rgba(244, 182, 194, 0.4);
@@ -55,6 +63,39 @@ html {
   --sky-1: rgba(200, 184, 226, 0.45);
   --sky-2: rgba(170, 160, 214, 0.2);
   --sky-3: rgba(107, 76, 90, 0.16);
+}
+
+/* Dark mode follows the phone's setting. A warm, dark version of the same
+   four skies — still peach, gold, rose and lilac, just after dark. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --title-gradient: linear-gradient(90deg, #F6D5DE, #F4B6C2, #EBCB9F, #F6D5DE);
+    --title-solid: #F6D5DE;
+    --focus-color: var(--color-blush);
+
+    --sky-base: #221B1F;
+    --sky-1: rgba(255, 180, 150, 0.13);
+    --sky-2: rgba(244, 160, 180, 0.1);
+    --sky-3: rgba(190, 160, 210, 0.1);
+  }
+  :root[data-time="afternoon"] {
+    --sky-base: #221D19;
+    --sky-1: rgba(255, 200, 130, 0.12);
+    --sky-2: rgba(255, 180, 150, 0.09);
+    --sky-3: rgba(244, 160, 180, 0.08);
+  }
+  :root[data-time="evening"] {
+    --sky-base: #231B1F;
+    --sky-1: rgba(244, 140, 165, 0.15);
+    --sky-2: rgba(255, 160, 120, 0.1);
+    --sky-3: rgba(180, 130, 180, 0.12);
+  }
+  :root[data-time="night"] {
+    --sky-base: #1B1924;
+    --sky-1: rgba(165, 145, 230, 0.16);
+    --sky-2: rgba(120, 120, 220, 0.1);
+    --sky-3: rgba(80, 60, 110, 0.3);
+  }
 }
 
 body {

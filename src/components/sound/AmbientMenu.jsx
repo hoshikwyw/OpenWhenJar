@@ -38,7 +38,7 @@ export default function AmbientMenu() {
         title="Ambient sounds"
         className={`
           w-9 h-9 pointer-coarse:w-11 pointer-coarse:h-11 rounded-full
-          ${activeId ? "bg-blush text-white shadow-soft" : "text-ink-soft hover:bg-blush/15"}
+          ${activeId ? "bg-blush text-white shadow-soft" : "text-ink-soft dark:text-moon-soft hover:bg-blush/15"}
           flex items-center justify-center text-lg leading-none
           transition-[transform,background-color,color] duration-200
           active:scale-90
@@ -57,11 +57,12 @@ export default function AmbientMenu() {
           className="
             absolute right-0 top-full mt-3 w-60 p-2
             rounded-2xl bg-warm-white border border-blush/20 shadow-float
+            dark:bg-night-surface dark:border-white/10
             origin-top-right animate-menu-in
           "
         >
           <div className="flex items-center justify-between gap-2 px-1.5 pb-2 mb-1.5 border-b border-blush/15">
-            <span aria-hidden="true" className="font-body text-[0.6875rem] uppercase tracking-[0.14em] text-ink-soft">
+            <span aria-hidden="true" className="font-body text-[0.6875rem] uppercase tracking-[0.14em] text-ink-soft dark:text-moon-soft">
               Ambient sounds
             </span>
             {activeId && (
@@ -69,7 +70,7 @@ export default function AmbientMenu() {
                 type="button"
                 role="menuitem"
                 onClick={stopAll}
-                className="px-2 py-0.5 rounded-full text-xs font-body text-plum hover:bg-blush/15 transition-colors focus-ring"
+                className="px-2 py-0.5 rounded-full text-xs font-body text-plum dark:text-moon hover:bg-blush/15 transition-colors focus-ring"
               >
                 Stop
               </button>
@@ -91,7 +92,9 @@ export default function AmbientMenu() {
                   className={`
                     flex items-center gap-2 px-2.5 py-2 pointer-coarse:py-2.5 rounded-xl text-sm font-body text-left
                     transition-colors duration-200
-                    ${isActive ? "bg-blush/25 text-plum-deep" : "text-ink-soft hover:bg-cream hover:text-plum-deep"}
+                    ${isActive
+                      ? "bg-blush/25 text-plum-deep dark:bg-blush/20 dark:text-moon"
+                      : "text-ink-soft hover:bg-cream hover:text-plum-deep dark:text-moon-soft dark:hover:bg-white/8 dark:hover:text-moon"}
                     focus-ring
                   `}
                 >

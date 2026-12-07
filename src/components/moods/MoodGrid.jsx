@@ -19,7 +19,7 @@ function MoodGrid({ onSelect, selectedId }) {
       {/* Hairlines either side of the heading, fading out at the edges */}
       <div className="flex items-center gap-3 mb-3 sm:mb-4 compact:mb-2">
         <span aria-hidden="true" className="flex-1 h-px bg-linear-to-r from-transparent to-blush/50" />
-        <h2 className="font-heading text-fluid-heading text-plum text-center">
+        <h2 className="font-heading text-fluid-heading text-plum dark:text-moon text-center">
           Choose how you feel...
         </h2>
         <span aria-hidden="true" className="flex-1 h-px bg-linear-to-l from-transparent to-blush/50" />
@@ -54,7 +54,7 @@ function MoodGrid({ onSelect, selectedId }) {
                 motion-safe:hover:-translate-y-1 motion-safe:hover:scale-[1.03] hover:shadow-lift
                 active:scale-[0.96] active:translate-y-0
                 focus-ring focus-ring-offset
-                ${isSelected ? "ring-2 ring-plum ring-offset-2 ring-offset-(--sky-base)" : ""}
+                ${isSelected ? "ring-2 ring-(--focus-color) ring-offset-2 ring-offset-(--sky-base)" : ""}
               `}
             >
               {/* Light falling from above, and a touch of shade at the base —

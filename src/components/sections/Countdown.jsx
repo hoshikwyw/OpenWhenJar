@@ -40,23 +40,23 @@ export default function Countdown() {
     <div className="text-center py-2 sm:py-3 compact:py-1 px-4">
       {/* Opaque enough to read without a backdrop-filter — one less surface to
           re-blur every frame as particles drift past behind it */}
-      <div className="inline-flex items-center gap-1 rounded-2xl border border-white/70 bg-white/75 px-2 py-1.5 shadow-soft">
+      <div className="inline-flex items-center gap-1 rounded-2xl border border-white/70 bg-white/75 dark:border-white/12 dark:bg-white/8 px-2 py-1.5 shadow-soft">
         {Object.entries(timeLeft).map(([unit, value], i) => (
           <div key={unit} className="flex items-center gap-1">
             {/* Separator between tiles, not before the first */}
             {i > 0 && <span aria-hidden="true" className="w-px h-6 bg-blush/25" />}
             <div className="flex flex-col items-center rounded-xl px-2 py-0.5 min-w-11">
-              <span className="font-heading text-xl sm:text-2xl leading-none text-plum tabular-nums">
+              <span className="font-heading text-xl sm:text-2xl leading-none text-plum dark:text-moon tabular-nums">
                 {String(value).padStart(2, "0")}
               </span>
-              <span className="font-body text-[9px] uppercase tracking-[0.14em] text-ink-soft">
+              <span className="font-body text-[9px] uppercase tracking-[0.14em] text-ink-soft dark:text-moon-soft">
                 {unit}
               </span>
             </div>
           </div>
         ))}
       </div>
-      <p className="font-body text-xs text-ink-soft mt-2">{COUNTDOWN_LABEL}</p>
+      <p className="font-body text-xs text-ink-soft dark:text-moon-soft mt-2">{COUNTDOWN_LABEL}</p>
     </div>
   );
 }

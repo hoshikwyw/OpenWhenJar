@@ -17,7 +17,7 @@ export default function SoundToggle() {
       title={muted ? "Unmute sounds" : "Mute sounds"}
       className={`
         w-9 h-9 pointer-coarse:w-11 pointer-coarse:h-11 rounded-full
-        ${muted ? "text-ink-soft" : "text-plum"}
+        ${muted ? "text-ink-soft dark:text-moon-soft" : "text-plum dark:text-moon"}
         flex items-center justify-center
         transition-[transform,background-color,color] duration-200
         hover:bg-blush/15 active:scale-90

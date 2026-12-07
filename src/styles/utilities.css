@@ -4,7 +4,7 @@
    `focus-ring-offset` to leave a gap between the ring and the control, so
    the ring stands clear of the element's own colour. */
 @utility focus-ring {
-  @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plum;
+  @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--focus-color);
 }
 
 /* The gap is painted in the colour behind the control: the page's

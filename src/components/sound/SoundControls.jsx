@@ -15,6 +15,7 @@ export default function SoundControls() {
         fixed z-40 flex items-center gap-0.5 p-1
         rounded-full bg-white/70 backdrop-blur-md
         border border-white/70 shadow-soft
+        dark:bg-white/8 dark:border-white/12
         top-[max(1rem,env(safe-area-inset-top))]
         right-[calc(max(1rem,env(safe-area-inset-right))_+_var(--scrollbar-shift,0px))]
       "

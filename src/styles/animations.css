@@ -200,7 +200,7 @@
      animation stilled, fall back to solid plum so it stays readable. */
   .reduce-motion-safe-text {
     background-image: none !important;
-    color: var(--color-plum) !important;
-    -webkit-text-fill-color: var(--color-plum) !important;
+    color: var(--title-solid) !important;
+    -webkit-text-fill-color: var(--title-solid) !important;
   }
 }
