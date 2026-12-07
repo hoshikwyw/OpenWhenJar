@@ -100,7 +100,7 @@ export default function MessageModal({ category, onClose }) {
         {/* Header */}
         <div className={`${category.color} relative shrink-0 px-5 py-3 sm:py-4 flex items-center justify-between gap-3`}>
           {/* Light from above, matching the mood cards */}
-          <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-b from-white/30 to-transparent" />
+          <span aria-hidden="true" className="absolute inset-0 bg-linear-to-b from-white/30 to-transparent" />
 
           <div className="relative flex items-center gap-2.5 min-w-0">
             <span className="text-2xl shrink-0 drop-shadow-sm" aria-hidden="true">

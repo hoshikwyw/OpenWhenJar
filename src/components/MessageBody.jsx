@@ -32,7 +32,7 @@ function StickyNote({ text }) {
       {/* Strip of tape holding the note on */}
       <span
         aria-hidden="true"
-        className="absolute -top-2 left-6 w-9 h-3.5 rounded-[2px] bg-gold/25 border-x border-gold/20"
+        className="absolute -top-2 left-6 w-9 h-3.5 rounded-xs bg-gold/25 border-x border-gold/20"
         style={{ transform: "rotate(-3deg)" }}
       />
       <p className="font-note text-sm italic text-plum/80">— {text}</p>

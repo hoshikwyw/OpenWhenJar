@@ -18,11 +18,11 @@ function MoodTags({ onSelect, selectedId }) {
     <section className="w-full px-1 sm:px-4" aria-label="Mood categories">
       {/* Hairlines either side of the heading, fading out at the edges */}
       <div className="flex items-center gap-3 mb-3 sm:mb-4">
-        <span aria-hidden="true" className="flex-1 h-px bg-gradient-to-r from-transparent to-blush/50" />
+        <span aria-hidden="true" className="flex-1 h-px bg-linear-to-r from-transparent to-blush/50" />
         <h2 className="font-heading text-fluid-heading text-plum text-center">
           Choose how you feel...
         </h2>
-        <span aria-hidden="true" className="flex-1 h-px bg-gradient-to-l from-transparent to-blush/50" />
+        <span aria-hidden="true" className="flex-1 h-px bg-linear-to-l from-transparent to-blush/50" />
       </div>
 
       {/* 10 categories: 2 up on phones, 3 on tablets, 5 on desktop (two clean rows) */}
@@ -60,7 +60,7 @@ function MoodTags({ onSelect, selectedId }) {
                   turns the flat colour block into a lit surface */}
               <span
                 aria-hidden="true"
-                className="absolute inset-0 -z-10 bg-gradient-to-b from-white/35 via-white/5 to-plum/10"
+                className="absolute inset-0 -z-10 bg-linear-to-b from-white/35 via-white/5 to-plum/10"
               />
 
               <span
@@ -76,7 +76,7 @@ function MoodTags({ onSelect, selectedId }) {
               {/* Shimmer sweep on hover */}
               <span
                 aria-hidden="true"
-                className="absolute inset-0 bg-gradient-to-r from-transparent via-white/25 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-out"
+                className="absolute inset-0 bg-linear-to-r from-transparent via-white/25 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-out"
               />
             </button>
           );

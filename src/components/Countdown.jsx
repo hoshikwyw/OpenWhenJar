@@ -45,7 +45,7 @@ export default function Countdown() {
           <div key={unit} className="flex items-center gap-1">
             {/* Separator between tiles, not before the first */}
             {i > 0 && <span aria-hidden="true" className="w-px h-6 bg-blush/25" />}
-            <div className="flex flex-col items-center rounded-xl px-2 py-0.5 min-w-[2.75rem]">
+            <div className="flex flex-col items-center rounded-xl px-2 py-0.5 min-w-11">
               <span className="font-heading text-xl sm:text-2xl leading-none text-plum tabular-nums">
                 {String(value).padStart(2, "0")}
               </span>
