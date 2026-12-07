@@ -28,7 +28,7 @@ export default function Greeting() {
   return (
     <div className="text-center py-2 sm:py-4 compact:py-1 px-4 animate-fade-in">
       <h1
-        className="reduce-motion-safe-text font-logo text-fluid-hero -mt-1 mb-3 compact:mb-2 leading-[1.55] compact:leading-[1.45] bg-clip-text text-transparent text-balance"
+        className="reduce-motion-safe-text font-logo text-fluid-hero cramped:text-[min(var(--text-fluid-hero),14vw)] -mt-1 mb-3 compact:mb-2 leading-[1.55] compact:leading-[1.45] bg-clip-text text-transparent text-balance wrap-anywhere"
         style={{
           backgroundImage: "var(--title-gradient)", // light and dark versions in base.css
           backgroundSize: "200% auto",
@@ -40,10 +40,12 @@ export default function Greeting() {
             sits low in the line, so the heading is nudged up and the space
             given back below it. Each phrase is kept whole: on a narrow
             phone the name moves to a line of its own instead of the greeting
-            breaking mid-way. */}
+            breaking mid-way. With very large text on a narrow phone, a word
+            wider than the screen still breaks rather than being cut off, and
+            the heading is capped at 14vw so that is rare. */}
         <span className="inline-block max-w-full">{title}</span> <span className="inline-block max-w-full">{PARTNER_NAME}</span>
       </h1>
-      <p className="font-body text-fluid-lead text-ink-soft dark:text-moon-soft animate-fade-up [animation-delay:150ms] text-balance">
+      <p className="font-body text-fluid-lead text-ink-soft dark:text-moon-soft animate-fade-up [animation-delay:150ms] text-balance wrap-anywhere">
         {subtitle}
       </p>
     </div>

@@ -25,12 +25,14 @@ export default function App() {
   // Stable so the modal's focus-trap effect does not re-run on every render.
   const handleCloseModal = useCallback(() => setSelectedCategory(null), []);
 
+  // With very large text on a narrow phone (cramped) the side margins stay
+  // 16px instead of growing with the text, leaving the width for words.
   return (
     <div
       className="
         relative flex flex-col items-center justify-start
         min-h-dvh overflow-x-hidden
-        px-4 py-6 compact:py-3
+        px-4 cramped:px-[16px] py-6 compact:py-3
         pt-[max(1.5rem,env(safe-area-inset-top))]
         pb-[max(1.5rem,env(safe-area-inset-bottom))]
       "

@@ -47,7 +47,7 @@ function MoodGrid({ onSelect, selectedId }) {
                 min-h-24 sm:min-h-[6.5rem] sm:compact:min-h-22
                 flex flex-col items-center justify-center
                 rounded-2xl p-2.5 sm:p-4 sm:compact:py-3
-                cramped:min-h-0 cramped:flex-row cramped:justify-start cramped:gap-3 cramped:px-4 cramped:py-3 cramped:text-left
+                cramped:min-h-0 cramped:flex-row cramped:justify-start cramped:gap-[12px] cramped:px-[16px] cramped:py-3 cramped:text-left
                 border ${category.borderColor}
                 font-body
                 shadow-soft inset-shadow-[0_1px_0_rgb(255_255_255/0.6)]
@@ -71,8 +71,11 @@ function MoodGrid({ onSelect, selectedId }) {
               >
                 {category.emoji}
               </span>
-              {/* 1.5, not tighter: Burmese marks above and below reach into the next line */}
-              <span className="block text-sm sm:text-xs md:text-sm leading-normal text-balance">
+              {/* 1.5, not tighter: Burmese marks above and below reach into the next line.
+                  Allowed to shrink beside the emoji (min-w-0), and a word too
+                  long for the card breaks rather than being cut off. Very large
+                  text (cramped) keeps the card padding in px for the same reason. */}
+              <span className="block min-w-0 wrap-anywhere text-sm sm:text-xs md:text-sm leading-normal text-balance">
                 {category.label}
               </span>
 
