@@ -146,8 +146,6 @@ const EFFECTS = {
   },
 };
 
-export const SFX_NAMES = Object.keys(EFFECTS);
-
 /**
  * Plays a named effect. Silently does nothing when muted or when the browser
  * has no Web Audio support, so callers never need to guard.
