@@ -59,8 +59,9 @@ function Photo({ src }) {
 
 /* Letters keep the line breaks they were written with (
  in messages.js),
-   and a long link or word wraps instead of running off the paper. */
-const WRITTEN_TEXT = "whitespace-pre-line wrap-anywhere";
+   and a long link or word wraps instead of running off the paper. "Pretty"
+   wrapping keeps a last word such as ပဲ။ from sitting alone on its line. */
+const WRITTEN_TEXT = "whitespace-pre-line wrap-anywhere text-pretty";
 
 function Letter({ text }) {
   return (
@@ -82,7 +83,10 @@ function StickyNote({ text }) {
         className="absolute -top-2 left-6 w-9 h-3.5 rounded-xs bg-gold/25 border-x border-gold/20"
         style={{ transform: "rotate(-3deg)" }}
       />
-      <p className={`font-note text-sm sm:text-base italic text-plum ${WRITTEN_TEXT}`}>— {text}</p>
+      {/* Upright with room between lines: Burmese has no italics (the
+          browser would only fake a slant), and its stacked marks need the
+          height */}
+      <p className={`font-note text-sm sm:text-base leading-relaxed text-plum ${WRITTEN_TEXT}`}>— {text}</p>
     </div>
   );
 }
