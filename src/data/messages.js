@@ -16,7 +16,7 @@ export const PARTNER_NAME = "Babe"; // Her name for greetings
 // Anniversary or next meetup date (YYYY-MM-DD format). On the day itself it
 // says "Today's the day"; afterwards, or left as "", there is no countdown.
 export const COUNTDOWN_DATE = "2025-08-14";
-export const COUNTDOWN_LABEL = "until our next adventure ✨";
+export const COUNTDOWN_LABEL = "ကိုယ်တို့ရဲ့ နောက်ထပ် ခရီးစဉ်အထိ ✨";
 
 // Discord webhook URL for the "I Was Here" heart ping
 // Set up: Discord Server → Channel Settings → Integrations → Webhooks
@@ -25,7 +25,7 @@ export const WEBHOOK_URL = "";
 
 // Each category:
 //   id          Unique key
-//   label       Finishes the sentence "Open when..." — e.g. "you need a hug"
+//   label       When to open it, e.g. "ဝမ်းနည်းနေတဲ့အခါ" ("when you're sad")
 //   emoji       Shown on the card and in the message header
 //   color, textColor, borderColor   Tailwind classes for the card
 //   glowColor   CSS colour for the glow around the selected card
@@ -35,7 +35,7 @@ export const WEBHOOK_URL = "";
 export const categories = [
   {
     id: "hug",
-    label: "you need a hug",
+    label: "အဖက်ခံချင်တဲ့အခါ",
     emoji: "🤗",
     color: "bg-blush",
     textColor: "text-plum-deep",
@@ -43,24 +43,24 @@ export const categories = [
     glowColor: "rgba(244, 182, 194, 0.6)",
     messages: [
       {
-        text: "I wish I could wrap my arms around you right now. Close your eyes and imagine me holding you tight. I'm always just a heartbeat away. 💕",
+        text: "အခုချက်ချင်း မင်းကို တင်းတင်းလေး ဖက်ထားပေးချင်လိုက်တာ။ မျက်လုံးလေး မှိတ်ပြီး ကိုယ် မင်းကို ဖက်ထားတယ်လို့ စိတ်ကူးကြည့်လိုက်။ ကိုယ်က နှလုံးခုန်သံ တစ်ချက်စာလောက်ပဲ ဝေးတာပါ။ 💕",
         // photo: "/photos/hug-memory.jpg",
         // audio: "/audio/hug-note.mp3",
-        note: "You are my favorite place to be.",
+        note: "မင်းနားမှာ ရှိနေရတာ ကိုယ် အကြိုက်ဆုံး နေရာပဲ။",
       },
       {
-        text: "If I could, I'd teleport to you in a second. Until then, wrap yourself in the coziest blanket and pretend it's me. I'm sending all my warmth your way.",
-        note: "Distance means nothing when someone means everything.",
+        text: "ဖြစ်နိုင်ရင် တစ်စက္ကန့်အတွင်း မင်းဆီ ပြေးလာချင်တယ်။ အဲဒီအထိ အနွေးဆုံး စောင်လေးကို ခြုံပြီး ကိုယ်လို့ပဲ သဘောထားလိုက်နော်။ ကိုယ့်ရဲ့ အနွေးဓာတ်တွေ အကုန် မင်းဆီ ပို့ပေးလိုက်တယ်။",
+        note: "တစ်ယောက်ယောက်က အရာအားလုံး ဖြစ်နေရင် အကွာအဝေးဆိုတာ ဘာမှ မဟုတ်ဘူး။",
       },
       {
-        text: "Here's a virtual hug that lasts forever. No matter what happened today, you are loved beyond measure. I promise.",
-        note: "You're my person, always.",
+        text: "ဒါက ထာဝရ မပြီးနိုင်တဲ့ အဖက်လေးပါ။ ဒီနေ့ ဘာပဲဖြစ်ခဲ့ဖြစ်ခဲ့ မင်းကို တိုင်းတာလို့ မရအောင် ချစ်တယ်။ ကတိပေးတယ်။",
+        note: "မင်းက ကိုယ့်ရဲ့ လူပါ၊ အမြဲတမ်း။",
       },
     ],
   },
   {
     id: "sad",
-    label: "you're feeling sad",
+    label: "ဝမ်းနည်းနေတဲ့အခါ",
     emoji: "🌧️",
     color: "bg-lavender",
     textColor: "text-plum-deep",
@@ -68,22 +68,22 @@ export const categories = [
     glowColor: "rgba(232, 213, 224, 0.6)",
     messages: [
       {
-        text: "Hey, it's okay to feel sad. You don't have to be strong all the time. Let it out, and know that tomorrow will be brighter. I believe in you more than anyone.",
-        note: "Even rainy days end with rainbows.",
+        text: "ဝမ်းနည်းတာ ဘာမှ မဖြစ်ပါဘူး။ အမြဲတမ်း သန်မာနေစရာ မလိုဘူး။ ငိုချင်ရင် ငိုလိုက်၊ မနက်ဖြန်ကျ ပိုလင်းလာမှာပါ။ ဘယ်သူ့ထက်မဆို ကိုယ် မင်းကို ယုံကြည်တယ်။",
+        note: "မိုးရွာတဲ့နေ့တွေတောင် သက်တံ့လေးနဲ့ အဆုံးသတ်တတ်တယ်။",
       },
       {
-        text: "Whatever is weighing on your heart right now, I want you to know — you're not alone in this. I'm here, even when I'm not physically there.",
-        note: "This too shall pass, my love.",
+        text: "အခု မင်းနှလုံးသားကို ဘာက လေးလံနေစေတာပဲ ဖြစ်ဖြစ် — မင်း တစ်ယောက်တည်း မဟုတ်ဘူးဆိုတာ သိစေချင်တယ်။ အနားမှာ တကယ် မရှိနိုင်ပေမယ့် ကိုယ် ဒီမှာ ရှိတယ်။",
+        note: "ဒါလည်း ကုန်ဆုံးသွားမှာပါ ချစ်လေး။",
       },
       {
-        text: "Remember that time we laughed so hard we cried? Hold onto those moments. There are so many more to come. Your sadness is temporary, but my love for you is not.",
-        note: "You deserve all the happiness in the world.",
+        text: "ကိုယ်တို့ မျက်ရည်ထွက်တဲ့အထိ ရယ်ခဲ့ကြတဲ့ အချိန်လေးကို မှတ်မိလား? အဲဒီအခိုက်အတန့်လေးတွေကို ဆုပ်ကိုင်ထားပါ။ နောက်ထပ် အများကြီး လာဦးမှာ။ မင်းရဲ့ ဝမ်းနည်းမှုက ခဏပဲ၊ မင်းအပေါ် ကိုယ့်အချစ်ကတော့ မဟုတ်ဘူး။",
+        note: "ကမ္ဘာပေါ်က ပျော်ရွှင်မှုအားလုံးနဲ့ မင်း ထိုက်တန်တယ်။",
       },
     ],
   },
   {
     id: "laugh",
-    label: "you need a laugh",
+    label: "ရယ်ချင်တဲ့အခါ",
     emoji: "😂",
     color: "bg-peach",
     textColor: "text-plum-deep",
@@ -91,22 +91,22 @@ export const categories = [
     glowColor: "rgba(255, 224, 204, 0.6)",
     messages: [
       {
-        text: "Why don't scientists trust atoms? Because they make up everything! 😄 ...Just like how I make up excuses to talk about you to my friends.",
-        note: "You're the reason I smile like an idiot at my phone.",
+        text: "ဆရာဝန်က ကိုယ့်ကို 'အချိုတွေ လျှော့စားပါ' တဲ့။ ဒါဆို မင်းကိုလည်း လျှော့ချစ်ရမှာလား? 😄 …ဆရာဝန် ပြောတာ ကိုယ် နားမထောင်တော့ဘူး။",
+        note: "ဖုန်းကြည့်ပြီး အရူးလို ပြုံးနေရတာ မင်းကြောင့်ပဲ။",
       },
       {
-        text: "I asked Google 'how to make my girlfriend laugh' and it said 'just be yourself.' So clearly, Google doesn't know me very well. 🤪",
-        note: "But honestly, your laugh is my favorite sound.",
+        text: "Google ကို 'ရည်းစားကို ဘယ်လို ရယ်အောင် လုပ်ရမလဲ' လို့ မေးကြည့်တော့ 'ကိုယ့်ဟန်အတိုင်းပဲ နေပါ' တဲ့။ ဒီတော့ Google က ကိုယ့်ကို သိပ်မသိဘူးဆိုတာ သေချာသွားပြီ။ 🤪",
+        note: "ဒါပေမဲ့ တကယ်ပြောတာ၊ မင်းရဲ့ ရယ်သံက ကိုယ် အကြိုက်ဆုံး အသံပဲ။",
       },
       {
-        text: "Fun fact: You've been scientifically proven to be the cutest human alive. Source? Me. The study? Every time I look at you. Peer reviewed? By my heart. 🔬💕",
-        note: "I'm not funny, you just love me enough to laugh.",
+        text: "သိကောင်းစရာ: မင်းဟာ ကမ္ဘာပေါ်မှာ အချစ်စရာအကောင်းဆုံး လူသားဖြစ်ကြောင်း သိပ္ပံနည်းကျ သက်သေပြပြီးပြီ။ ရင်းမြစ်လား? ကိုယ်ပဲ။ သုတေသနလား? မင်းကို ကြည့်လိုက်တိုင်းပဲ။ စစ်ဆေးအတည်ပြုသူ? ကိုယ့်နှလုံးသား။ 🔬💕",
+        note: "ကိုယ်က ရယ်စရာ မကောင်းပါဘူး၊ မင်းက ရယ်ပေးလောက်အောင် ကိုယ့်ကို ချစ်လို့ပါ။",
       },
     ],
   },
   {
     id: "miss",
-    label: "you miss me",
+    label: "ကိုယ့်ကို လွမ်းနေတဲ့အခါ",
     emoji: "💭",
     color: "bg-[#FFD4A8]",
     textColor: "text-plum-deep",
@@ -114,22 +114,22 @@ export const categories = [
     glowColor: "rgba(212, 165, 116, 0.6)",
     messages: [
       {
-        text: "I miss you too. Right now, at this very second, I promise you I'm thinking about you. We might be apart, but you're always with me in my thoughts.",
-        note: "You carry my heart. You carry it in your heart.",
+        text: "ကိုယ်လည်း မင်းကို လွမ်းတယ်။ အခု ဒီစက္ကန့်မှာပဲ မင်းအကြောင်း တွေးနေတယ်၊ ကတိပေးတယ်။ ကိုယ်တို့ ဝေးနေပေမယ့် မင်းက ကိုယ့်အတွေးထဲမှာ အမြဲ ရှိနေတယ်။",
+        note: "ကိုယ့်နှလုံးသားကို မင်း ယူသွားတယ်။ မင်းနှလုံးသားထဲမှာ သိမ်းထားတယ်။",
       },
       {
-        text: "The distance between us is just a test to see how far love can travel. And ours? It could circle the whole world and still have room to grow.",
-        note: "Every moment apart makes the next one together sweeter.",
+        text: "ကိုယ်တို့ကြားက အကွာအဝေးဆိုတာ အချစ်က ဘယ်လောက် ဝေးဝေး ခရီးနှင်နိုင်လဲ စမ်းသပ်တာပဲ။ ကိုယ်တို့ အချစ်ကတော့လား? ကမ္ဘာကြီးကို တစ်ပတ်ပတ်ပြီးတောင် ကြီးထွားဖို့ နေရာ ကျန်သေးတယ်။",
+        note: "ဝေးနေရတဲ့ အခိုက်တိုင်းက နောက်တစ်ခါ အတူရှိမယ့် အချိန်ကို ပိုချိုစေတယ်။",
       },
       {
-        text: "Look at the moon tonight. I'll look at it too. Same moon, same sky — not so far apart after all, are we? 🌙",
-        note: "Counting down the moments until I see your face again.",
+        text: "ဒီည လကို မော့ကြည့်လိုက်နော်။ ကိုယ်လည်း ကြည့်မယ်။ လ တစ်စင်းတည်း၊ ကောင်းကင် တစ်ခုတည်း — သိပ်မဝေးပါဘူးနော်? 🌙",
+        note: "မင်းမျက်နှာလေး ပြန်မြင်ရမယ့် အချိန်ကို စက္ကန့်တိုင်း ရေတွက်နေတယ်။",
       },
     ],
   },
   {
     id: "stressed",
-    label: "you're stressed",
+    label: "စိတ်ဖိစီးနေတဲ့အခါ",
     emoji: "😮‍💨",
     color: "bg-sage",
     textColor: "text-plum-deep",
@@ -137,22 +137,22 @@ export const categories = [
     glowColor: "rgba(181, 197, 163, 0.6)",
     messages: [
       {
-        text: "Take a deep breath. In... and out. One more time. You are doing so much better than you think. I'm so proud of how hard you work, but please don't forget to take care of yourself.",
-        note: "You can't pour from an empty cup. Rest, my love.",
+        text: "အသက်ကို ဖြည်းဖြည်း ဝဝ ရှူလိုက်။ ရှူသွင်း… ရှူထုတ်။ နောက်တစ်ခါ။ မင်းထင်တာထက် အများကြီး ပိုကောင်းအောင် လုပ်နိုင်နေတယ်။ မင်း ကြိုးစားတာကို ကိုယ် အရမ်း ဂုဏ်ယူတယ်၊ ဒါပေမဲ့ ကိုယ့်ကိုယ်ကို ဂရုစိုက်ဖို့ မမေ့နဲ့နော်။",
+        note: "ဗလာခွက်ထဲက ဘာမှ ငှဲ့လို့ မရဘူး။ အနားယူပါ ချစ်လေး။",
       },
       {
-        text: "Here's your permission slip to take a break. Signed by me. Put down the work, make some tea, and just breathe for five minutes. The world can wait.",
-        note: "You are more important than any deadline.",
+        text: "ဒါက မင်း အနားယူခွင့် လက်မှတ်ပါ။ ကိုယ် လက်မှတ်ထိုးပေးထားတယ်။ အလုပ်တွေ ချထားလိုက်၊ လက်ဖက်ရည် တစ်ခွက် ဖျော်ပြီး ငါးမိနစ်လောက် အသက်ရှူလိုက်ပါ။ ကမ္ဘာကြီးက စောင့်နိုင်ပါတယ်။",
+        note: "ဘယ်နောက်ဆုံးရက်ထက်မဆို မင်းက ပိုအရေးကြီးတယ်။",
       },
       {
-        text: "Stress is just your brain telling you that you care. But remember — no amount of work is worth your peace. I'm cheering for you, always.",
-        note: "One step at a time. You've got this.",
+        text: "စိတ်ဖိစီးတာဆိုတာ မင်း ဂရုစိုက်လို့ ဦးနှောက်က ပြောနေတာပဲ။ ဒါပေမဲ့ မှတ်ထား — ဘယ်လောက်များတဲ့ အလုပ်ကမှ မင်းရဲ့ စိတ်အေးချမ်းမှုနဲ့ မတန်ဘူး။ ကိုယ် မင်းကို အမြဲ အားပေးနေတယ်။",
+        note: "တစ်လှမ်းချင်းပေါ့။ မင်း လုပ်နိုင်ပါတယ်။",
       },
     ],
   },
   {
     id: "love",
-    label: "you're feeling lovey-dovey",
+    label: "ချစ်စိတ်တွေ ပြည့်လျှံနေတဲ့အခါ",
     emoji: "💗",
     color: "bg-dusty-rose",
     textColor: "text-night",
@@ -160,22 +160,22 @@ export const categories = [
     glowColor: "rgba(212, 129, 138, 0.6)",
     messages: [
       {
-        text: "You know what I love about you? Everything. Your laugh, your kindness, the way your eyes light up when you talk about something you love. You are my whole world.",
-        note: "Falling in love with you is the best thing I ever did.",
+        text: "မင်းရဲ့ ဘာကို ချစ်လဲ သိလား? အကုန်လုံးပဲ။ မင်းရဲ့ ရယ်သံ၊ ကြင်နာတတ်တာ၊ မင်းကြိုက်တဲ့အကြောင်း ပြောတိုင်း မျက်လုံးလေးတွေ တောက်ပလာတာ။ မင်းက ကိုယ့်ကမ္ဘာ တစ်ခုလုံးပဲ။",
+        note: "မင်းကို ချစ်မိသွားတာ ကိုယ့်ဘဝမှာ အကောင်းဆုံး လုပ်ခဲ့တဲ့ အရာပဲ။",
       },
       {
-        text: "If I had to choose between breathing and loving you, I'd use my last breath to say 'I love you.' ...Okay that's dramatic, but you get it. 💕",
-        note: "You are the poem I never knew how to write.",
+        text: "အသက်ရှူဖို့နဲ့ မင်းကို ချစ်ဖို့ ရွေးရမယ်ဆိုရင် နောက်ဆုံး ထွက်သက်နဲ့ 'ချစ်တယ်' လို့ ပြောမှာ။ …ဟုတ်ပါပြီ နည်းနည်း ဇာတ်လမ်းဆန်သွားတယ်၊ ဒါပေမဲ့ နားလည်တယ်မလား။ 💕",
+        note: "မင်းက ကိုယ် ဘယ်လို ရေးရမှန်း မသိခဲ့တဲ့ ကဗျာလေးပဲ။",
       },
       {
-        text: "Every love song makes sense because of you. Every sunset is more beautiful because I imagine watching it with you. You turned my world into poetry.",
-        note: "I loved you yesterday. I love you still. I always have. I always will.",
+        text: "အချစ်သီချင်းတိုင်း အဓိပ္ပာယ် ရှိလာတာ မင်းကြောင့်ပဲ။ နေဝင်ချိန်တိုင်း ပိုလှလာတာ မင်းနဲ့ အတူ ကြည့်နေတယ်လို့ စိတ်ကူးမိလို့ပဲ။ ကိုယ့်ကမ္ဘာကို ကဗျာတစ်ပုဒ် ဖြစ်အောင် မင်း ပြောင်းပေးခဲ့တယ်။",
+        note: "မနေ့က ချစ်ခဲ့တယ်။ အခုလည်း ချစ်နေတုန်း။ အမြဲ ချစ်ခဲ့တယ်။ အမြဲ ချစ်နေမှာ။",
       },
     ],
   },
   {
     id: "angry",
-    label: "we just had a fight",
+    label: "ရန်ဖြစ်ပြီးချိန်မှာ",
     emoji: "🫂",
     color: "bg-taupe",
     textColor: "text-plum-deep",
@@ -183,22 +183,22 @@ export const categories = [
     glowColor: "rgba(184, 169, 160, 0.6)",
     messages: [
       {
-        text: "Hey. I know things feel rough right now, but I want you to know — nothing we argue about will ever change how I feel about you. You are my priority, always.",
-        note: "We're on the same team. Always.",
+        text: "ဟေး။ အခု အရာရာ ခက်ခဲနေတယ်ဆိုတာ သိပါတယ်၊ ဒါပေမဲ့ — ကိုယ်တို့ ဘာအကြောင်း စကားများများ မင်းအပေါ် ကိုယ့်ခံစားချက်ကို ဘယ်တော့မှ မပြောင်းလဲစေနိုင်ဘူး။ မင်းက ကိုယ့်ရဲ့ ဦးစားပေး၊ အမြဲတမ်းပဲ။",
+        note: "ကိုယ်တို့ တစ်သင်းတည်းသားတွေပါ။ အမြဲတမ်း။",
       },
       {
-        text: "I'm sorry if I hurt you. I never want to be the reason for your tears. Let's take a breath, and when we're ready, let's talk it out. I choose you, even on hard days.",
-        note: "Love isn't the absence of storms, it's the strength to weather them together.",
+        text: "မင်းကို နာကျင်စေခဲ့ရင် တောင်းပန်ပါတယ်။ မင်းမျက်ရည်တွေရဲ့ အကြောင်းရင်း ဘယ်တော့မှ မဖြစ်ချင်ဘူး။ ခဏ အသက်ရှူလိုက်ကြရအောင်၊ အဆင်သင့်ဖြစ်တဲ့အခါ စကားပြောကြမယ်။ ခက်ခဲတဲ့နေ့တွေမှာတောင် ကိုယ် မင်းကိုပဲ ရွေးတယ်။",
+        note: "အချစ်ဆိုတာ မုန်တိုင်း မရှိတာ မဟုတ်ဘူး၊ အတူတူ ဖြတ်ကျော်နိုင်တဲ့ ခွန်အားပဲ။",
       },
       {
-        text: "Remember: it's not me vs. you. It's us vs. the problem. I love you too much to let anything come between us. Let's fix this, together. 🤝",
-        note: "Every couple fights. Great couples fight for each other.",
+        text: "မှတ်ထားနော်: ဒါ ကိုယ် နဲ့ မင်း ပြိုင်နေတာ မဟုတ်ဘူး။ ကိုယ်တို့ နှစ်ယောက်နဲ့ ပြဿနာ ပြိုင်နေတာ။ ကိုယ်တို့ကြားကို ဘာမှ ဝင်မလာစေချင်လောက်အောင် မင်းကို ချစ်တယ်။ အတူတူ ပြင်ကြရအောင်။ 🤝",
+        note: "စုံတွဲတိုင်း ရန်ဖြစ်ကြတယ်။ ကောင်းတဲ့ စုံတွဲတွေက တစ်ယောက်အတွက် တစ်ယောက် တိုက်ပွဲဝင်ကြတယ်။",
       },
     ],
   },
   {
     id: "bored",
-    label: "you're bored",
+    label: "ပျင်းနေတဲ့အခါ",
     emoji: "🎲",
     color: "bg-[#C5B4E3]",
     textColor: "text-plum-deep",
@@ -206,22 +206,22 @@ export const categories = [
     glowColor: "rgba(197, 180, 227, 0.6)",
     messages: [
       {
-        text: "Bored? Let's play a game! Think of 5 things you love about me. Then text me your list and I'll send you mine. Ready? Go! 😏",
-        note: "Bet I can write a longer list than you. 😘",
+        text: "ပျင်းနေလား? ဂိမ်းဆော့ရအောင်! ကိုယ့်ဆီက မင်းကြိုက်တဲ့ အချက် ၅ ချက် စဉ်းစားကြည့်။ ပြီးရင် စာရင်းကို ကိုယ့်ဆီ ပို့၊ ကိုယ့်စာရင်းကိုလည်း ပြန်ပို့မယ်။ အဆင်သင့်လား? စ! 😏",
+        note: "ကိုယ့်စာရင်းက ပိုရှည်မယ်၊ လောင်းရဲတယ်။ 😘",
       },
       {
-        text: "Challenge: Go to your gallery and find the most embarrassing photo of us. Send it to me. Winner gets to choose what we watch next movie night! 📸",
-        note: "I already know which one I'd pick... 😂",
+        text: "စိန်ခေါ်မှု: ဓာတ်ပုံတွေထဲ သွားပြီး ကိုယ်တို့ နှစ်ယောက်ရဲ့ အရှက်ရဆုံး ဓာတ်ပုံကို ရှာ။ ကိုယ့်ဆီ ပို့လိုက်။ နိုင်တဲ့သူက နောက် ရုပ်ရှင်ကြည့်တဲ့ညမှာ ဘာကြည့်မလဲ ရွေးခွင့် ရမယ်! 📸",
+        note: "ကိုယ်ကတော့ ဘယ်ပုံ ရွေးမလဲ သိပြီးသား… 😂",
       },
       {
-        text: "Here's a playlist of songs that remind me of you. Put them on, close your eyes, and dance like nobody's watching. You'll thank me later. 🎵",
-        note: "Life is too short to be bored. And too short to not dance.",
+        text: "ဒါက မင်းကို သတိရစေတဲ့ သီချင်းစာရင်းလေးပါ။ ဖွင့်လိုက်၊ မျက်လုံးမှိတ်ပြီး ဘယ်သူမှ မကြည့်နေသလို ကလိုက်။ နောက်မှ ကိုယ့်ကို ကျေးဇူးတင်ရလိမ့်မယ်။ 🎵",
+        note: "ပျင်းနေဖို့ ဘဝက တိုလွန်းတယ်။ မကဘဲ နေဖို့လည်း တိုလွန်းတယ်။",
       },
     ],
   },
   {
     id: "confident",
-    label: "you need confidence",
+    label: "ယုံကြည်မှု လိုအပ်တဲ့အခါ",
     emoji: "👑",
     color: "bg-gold",
     textColor: "text-plum-deep",
@@ -229,22 +229,22 @@ export const categories = [
     glowColor: "rgba(212, 165, 116, 0.6)",
     messages: [
       {
-        text: "Listen to me: You are incredible. You are smart, talented, beautiful, and capable of anything you set your mind to. Don't let anyone — including yourself — tell you otherwise.",
-        note: "You were born to stand out, not fit in. 👑",
+        text: "နားထောင်: မင်းက အံ့သြစရာ ကောင်းတယ်။ ထက်မြက်တယ်၊ အရည်အချင်း ရှိတယ်၊ လှတယ်၊ စိတ်ပိုင်းဖြတ်ရင် ဘာမဆို လုပ်နိုင်တယ်။ ဘယ်သူ့ကိုမှ — မင်းကိုယ်တိုင်ကိုတောင် — တခြားလို ပြောခွင့် မပေးနဲ့။",
+        note: "မင်းက ထူးခြားဖို့ မွေးလာတာ၊ လူအုပ်ထဲ ပျောက်နေဖို့ မဟုတ်ဘူး။ 👑",
       },
       {
-        text: "Remember all those times you thought you couldn't do it, but you did? That's proof that you're stronger than you think. Go crush it, my queen.",
-        note: "She believed she could, so she did.",
+        text: "မလုပ်နိုင်ဘူးလို့ ထင်ခဲ့ပေမယ့် လုပ်နိုင်ခဲ့တဲ့ အကြိမ်တွေကို မှတ်မိလား? အဲဒါ မင်း ထင်တာထက် ပိုသန်မာတယ်ဆိုတဲ့ သက်သေပဲ။ သွား၊ အောင်အောင်မြင်မြင် လုပ်လိုက်တော့ ကိုယ့်မိဖုရား။",
+        note: "လုပ်နိုင်မယ်လို့ ယုံခဲ့တယ်၊ ဒါကြောင့် လုပ်နိုင်ခဲ့တယ်။",
       },
       {
-        text: "If you could see yourself through my eyes, you'd never doubt yourself again. You are a force of nature, and the world is lucky to have you.",
-        note: "Confidence looks good on you. But then again, everything does.",
+        text: "ကိုယ့်မျက်လုံးနဲ့ မင်းကိုယ်မင်း မြင်နိုင်ရင် ဘယ်တော့မှ သံသယ မဝင်တော့ဘူး။ မင်းက သဘာဝရဲ့ စွမ်းအားတစ်ခုပဲ၊ ကမ္ဘာကြီးက မင်းကို ရထားတာ ကံကောင်းတယ်။",
+        note: "ယုံကြည်မှုက မင်းနဲ့ လိုက်တယ်။ ပြန်တွေးကြည့်တော့ မင်းနဲ့ အကုန်လိုက်တာပဲ။",
       },
     ],
   },
   {
     id: "sleep",
-    label: "you can't sleep",
+    label: "အိပ်မပျော်တဲ့အခါ",
     emoji: "🌙",
     color: "bg-night",
     textColor: "text-lavender",
@@ -252,16 +252,16 @@ export const categories = [
     glowColor: "rgba(45, 36, 56, 0.6)",
     messages: [
       {
-        text: "Can't sleep? Close your eyes and imagine we're lying under the stars together. I'm right there next to you, whispering that everything is going to be okay. Sweet dreams, my love. 🌟",
-        note: "I'll meet you in dreamland. Save me a spot.",
+        text: "အိပ်မပျော်ဘူးလား? မျက်လုံးလေး မှိတ်ပြီး ကြယ်တွေအောက်မှာ ကိုယ်တို့ အတူ လှဲနေတယ်လို့ စိတ်ကူးကြည့်။ ကိုယ် မင်းဘေးမှာပဲ ရှိပြီး အရာအားလုံး အဆင်ပြေသွားမှာပါလို့ တိုးတိုးလေး ပြောနေတယ်။ အိပ်မက်လှလှ မက်ပါစေ ချစ်လေး။ 🌟",
+        note: "အိပ်မက်ထဲမှာ တွေ့ကြမယ်။ ကိုယ့်အတွက် နေရာလေး ချန်ထားနော်။",
       },
       {
-        text: "Count the reasons you're loved instead of sheep. Here, I'll start: 1. Your smile. 2. Your heart. 3. Your laugh. 4. Everything else about you. ...that should keep you busy. 😴",
-        note: "The moon is jealous of how bright you shine.",
+        text: "သိုးတွေ ရေမယ့်အစား မင်းကို ချစ်ရတဲ့ အကြောင်းတွေ ရေကြည့်။ ကိုယ် စပေးမယ်: ၁။ မင်းအပြုံး။ ၂။ မင်းနှလုံးသား။ ၃။ မင်းရယ်သံ။ ၄။ ကျန်တဲ့ မင်းရဲ့ အရာအားလုံး။ …ဒါဆို အချိန်တော်တော် ကြာမှာ။ 😴",
+        note: "မင်း ဘယ်လောက် တောက်ပလဲဆိုတာကို လကတောင် မနာလို ဖြစ်နေတယ်။",
       },
       {
-        text: "The night is quiet, but my love for you is loud. Rest easy knowing that someone out there thinks you're the most amazing person in the world. Goodnight, beautiful. 💫",
-        note: "Tomorrow is a new adventure. Rest up for it.",
+        text: "ညက တိတ်ဆိတ်နေပေမယ့် မင်းအပေါ် ကိုယ့်အချစ်ကတော့ ကျယ်လောင်နေတယ်။ တစ်နေရာမှာ တစ်ယောက်က မင်းကို ကမ္ဘာပေါ်မှာ အံ့သြစရာ အကောင်းဆုံး လူလို့ ထင်နေတယ်ဆိုတာ သိပြီး စိတ်အေးအေး အနားယူပါ။ ကောင်းသောညပါ ချစ်လေး။ 💫",
+        note: "မနက်ဖြန်က စွန့်စားခန်းအသစ်ပဲ။ အဲဒီအတွက် အားပြည့်အောင် အနားယူထား။",
       },
     ],
   },

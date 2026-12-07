@@ -8,7 +8,7 @@ export default function TapHint() {
     <p className="animate-fade-up [animation-delay:400ms] text-center">
       <span className="inline-flex items-center gap-2 font-body text-fluid-lead text-ink-soft dark:text-moon-soft animate-bob">
         <span aria-hidden="true" className="text-blush">✦</span>
-        Tap the jar to open it
+        ပုလင်းလေးကို နှိပ်ပြီး ဖွင့်ကြည့်ပါ
         <span aria-hidden="true" className="text-blush">✦</span>
       </span>
     </p>

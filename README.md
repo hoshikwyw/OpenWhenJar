@@ -7,6 +7,7 @@ A digital "Open When" letter jar for your long-distance partner. Tap the jar, pi
 - **Interactive jar** - Tap to open with lid animation, confetti burst, and glowing pulse
 - **10 mood categories** - "Open when you need a hug", "...you're feeling sad", "...you need a laugh", and more
 - **Multiple messages per mood** - Shuffle through different messages each time
+- **In Myanmar (Burmese)** - Every word in the app, the sample letters and the screen-reader labels, set in Padauk (bundled, so it looks the same on every phone and works offline). English names and digits keep the handwriting fonts
 - **Photo & voice note support** - Attach photos and audio recordings to any message
 - **Ambient sounds** - 7 built-in sounds: Rain, Ocean Waves, Lofi Chords, Lullaby (music box), Fireplace, Bird Song, and Wind Chimes
 - **Interactive sound effects** - Every tap responds: the jar opens with a sparkle arpeggio, mood cards pop, pages riffle when you shuffle. All synthesised in-browser, with a mute switch that remembers your choice
@@ -190,6 +191,7 @@ src/
   styles/
     index.css               # Entry: imports Tailwind and the files below
     theme.css               # Design tokens: fonts, colours, type, shadows
+    myanmar-font.css        # Padauk for Burmese text, sized to match the handwriting fonts
     base.css                # Time-of-day page background and scrollbar
     utilities.css           # focus-ring and other project utilities
     animations.css          # Keyframes and reduced-motion rules

@@ -17,6 +17,7 @@ import "@fontsource/kalam/700.css";
 import "@fontsource/dancing-script/400.css"; // font-heading
 import "@fontsource/dancing-script/600.css";
 import "@fontsource/indie-flower/400.css"; // font-note: the letter
+import "./styles/myanmar-font.css"; // Padauk, for the Burmese text
 import "./styles/index.css";
 
 // Before the first render, so the page never paints in the wrong light.

@@ -90,7 +90,7 @@ export default function VoiceNote({ src }) {
       <button
         type="button"
         onClick={togglePlayback}
-        aria-label={isPlaying ? "Pause voice note" : "Play voice note"}
+        aria-label={isPlaying ? "အသံစာကို ခဏရပ်ရန်" : "အသံစာကို ဖွင့်ရန်"}
         className="
           w-11 h-11 shrink-0 rounded-full bg-plum text-white shadow-soft
           flex items-center justify-center
@@ -103,7 +103,7 @@ export default function VoiceNote({ src }) {
 
       <div className="flex-1 min-w-0">
         <div className="flex items-baseline justify-between gap-2">
-          <p className="font-body text-xs text-ink-soft truncate">🎤 Voice note from me</p>
+          <p className="font-body text-xs text-ink-soft truncate">🎤 ကိုယ့်ဆီက အသံစာ</p>
           {timeLabel && (
             <span className="shrink-0 whitespace-nowrap font-body text-xs text-ink-soft tabular-nums">{timeLabel}</span>
           )}

@@ -15,10 +15,10 @@ export default function LetterHearts({ mood, current }) {
   const total = mood.messages.length;
   const unread = mood.messages.filter((_, i) => i !== current && !read.has(i)).length;
   // Not "3 of 3": the order is hers, so what matters is what is left.
-  const label = unread ? `${total} letters here, ${unread} not read yet` : `${total} letters here, all read`;
+  const label = unread ? `စာ ${total} စောင် ရှိတယ်၊ ${unread} စောင် မဖတ်ရသေးဘူး` : `စာ ${total} စောင်လုံး ဖတ်ပြီးပြီ`;
 
   if (total > MAX_HEARTS) {
-    return <span className="text-xs text-ink-soft font-body whitespace-nowrap">{unread ? `${unread} not read yet` : "All read"}</span>;
+    return <span className="text-xs text-ink-soft font-body whitespace-nowrap">{unread ? `${unread} စောင် မဖတ်ရသေး` : "အားလုံး ဖတ်ပြီးပြီ"}</span>;
   }
 
   return (

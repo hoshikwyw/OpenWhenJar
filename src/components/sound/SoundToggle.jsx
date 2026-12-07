@@ -13,8 +13,8 @@ export default function SoundToggle() {
       type="button"
       onClick={toggleMuted}
       aria-pressed={muted}
-      aria-label={muted ? "Unmute sounds" : "Mute sounds"}
-      title={muted ? "Unmute sounds" : "Mute sounds"}
+      aria-label={muted ? "အသံဖွင့်ရန်" : "အသံပိတ်ရန်"}
+      title={muted ? "အသံဖွင့်ရန်" : "အသံပိတ်ရန်"}
       className={`
         w-9 h-9 pointer-coarse:w-11 pointer-coarse:h-11 rounded-full
         ${muted ? "text-ink-soft dark:text-moon-soft" : "text-plum dark:text-moon"}

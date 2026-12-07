@@ -118,11 +118,12 @@ export default function MessageModal({ category, onClose }) {
             </span>
             {/* "Open when…" lead-in, so the title reads as the full sentence */}
             <h3 id={titleId} className={`flex flex-col min-w-0 leading-tight ${category.textColor}`}>
-              <span className="font-body text-[0.6875rem] sm:text-xs uppercase tracking-[0.14em] opacity-75 cramped:pr-[44px]">
-                <span className="hidden cramped:inline tracking-normal" aria-hidden="true">
+              {/* No letter-spacing: it pulls Burmese syllables apart */}
+              <span className="font-body text-xs sm:text-sm opacity-80 cramped:pr-[44px]">
+                <span className="hidden cramped:inline" aria-hidden="true">
                   {category.emoji}{" "}
                 </span>
-                Open when…
+                ဖွင့်ဖတ်ရန်…
               </span>
               <span className="font-heading text-xl sm:text-2xl text-balance">{category.label}</span>
             </h3>
@@ -131,7 +132,7 @@ export default function MessageModal({ category, onClose }) {
           <button
             type="button"
             onClick={dismiss}
-            aria-label="Close message"
+            aria-label="စာကို ပိတ်ရန်"
             className={`${category.textColor} relative cramped:absolute cramped:top-1 cramped:right-1 shrink-0 w-10 h-10 pointer-coarse:size-11 cramped:size-[44px] cramped:text-base flex items-center justify-center rounded-full text-xl font-bold leading-none transition-[transform,background-color] hover:bg-white/30 active:scale-90 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-current`}
           >
             ×
@@ -152,8 +153,8 @@ export default function MessageModal({ category, onClose }) {
         <p role="status" className="sr-only">
           {hasShuffled &&
             [
-              message.photo && "With a photo.",
-              message.audio && "With a voice note.",
+              message.photo && "ဓာတ်ပုံ ပါတယ်။",
+              message.audio && "အသံစာ ပါတယ်။",
               message.text,
               message.note,
             ]
@@ -173,7 +174,7 @@ export default function MessageModal({ category, onClose }) {
               className="flex items-center gap-2 pointer-coarse:min-h-11 pointer-coarse:-my-3 pointer-coarse:-mx-2 pointer-coarse:px-2 font-body text-sm text-ink-soft transition-colors hover:text-plum focus-ring rounded"
             >
               <ShuffleIcon />
-              Another message
+              နောက်ထပ် စာတစ်စောင်
             </button>
             <LetterHearts mood={category} current={messageIndex} />
           </div>

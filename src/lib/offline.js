@@ -1,5 +1,5 @@
 /**
- * The Latin-alphabet file of every web font. A font downloads only when
+ * The Latin and Myanmar files of every web font. A font downloads only when
  * something first uses it, so after one visit that never opened a letter,
  * the letter's handwriting would be missing offline. (Other alphabets fall
  * back to the system's fonts, as they do online.)
@@ -15,7 +15,7 @@ function latinFontFiles() {
     })
     .filter((rule) => rule instanceof CSSFontFaceRule)
     .map((rule) => /url\("?([^")]+)"?\)/.exec(rule.style.getPropertyValue("src"))?.[1])
-    .filter((url) => url && /-latin-\d/.test(url));
+    .filter((url) => url && /-(latin|myanmar)-\d/.test(url));
 }
 
 /**

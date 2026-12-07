@@ -1,7 +1,7 @@
 {
-  "name": "Open When…",
-  "short_name": "Open When",
-  "description": "A jar of little love notes to open whenever you need one.",
+  "name": "ဖွင့်ဖတ်ရန်…",
+  "short_name": "ဖွင့်ဖတ်ရန်",
+  "description": "လိုအပ်တဲ့အချိန်တိုင်း ဖွင့်ဖတ်ဖို့ အချစ်စာလေးတွေ ထည့်ထားတဲ့ ပုလင်းလေး။",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

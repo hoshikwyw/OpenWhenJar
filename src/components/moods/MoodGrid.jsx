@@ -15,12 +15,12 @@ function MoodGrid({ onSelect, selectedId }) {
   };
 
   return (
-    <section className="w-full px-1 sm:px-4" aria-label="Mood categories">
+    <section className="w-full px-1 sm:px-4" aria-label="ခံစားချက်များ">
       {/* Hairlines either side of the heading, fading out at the edges */}
       <div className="flex items-center gap-3 mb-3 sm:mb-4 compact:mb-2">
         <span aria-hidden="true" className="flex-1 h-px bg-linear-to-r from-transparent to-blush/50" />
         <h2 className="font-heading text-fluid-heading text-plum dark:text-moon text-center">
-          Choose how you feel...
+          အခု ဘယ်လို ခံစားနေရလဲ…
         </h2>
         <span aria-hidden="true" className="flex-1 h-px bg-linear-to-l from-transparent to-blush/50" />
       </div>

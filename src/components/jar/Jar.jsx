@@ -38,7 +38,7 @@ function Jar({ isOpen, onClick }) {
       onClick={onClick}
       /* Starts with the words on the jar's label, so someone using voice
          control can say "tap Open When" and it works */
-      aria-label={isOpen ? "Open When… made with love. The jar is open: choose a mood below." : "Open When… tap to explore"}
+      aria-label={isOpen ? "ဖွင့်ဖတ်ရန်… အချစ်နဲ့ လုပ်ထားတယ်။ ပုလင်း ပွင့်နေပြီ၊ အောက်က ခံစားချက်တစ်ခုကို ရွေးပါ။" : "ဖွင့်ဖတ်ရန်… နှိပ်ပြီး ဖွင့်ကြည့်ပါ"}
       /* Hover wiggle is pure CSS — as React state it re-rendered this entire
          SVG tree on every pointer enter and leave. */
       className="

@@ -6,12 +6,12 @@ const MS_PER_MINUTE = MS_PER_SECOND * 60;
 const MS_PER_HOUR = MS_PER_MINUTE * 60;
 const MS_PER_DAY = MS_PER_HOUR * 24;
 
-/** Each tile's label, singular and plural: "01 day", not "01 days". */
+/** Each tile's label. (Burmese has no plural, so one word each.) */
 const UNITS = {
-  days: ["day", "days"],
-  hours: ["hour", "hours"],
-  minutes: ["minute", "minutes"],
-  seconds: ["second", "seconds"],
+  days: "ရက်",
+  hours: "နာရီ",
+  minutes: "မိနစ်",
+  seconds: "စက္ကန့်",
 };
 
 /**
@@ -85,7 +85,7 @@ export default function Countdown() {
         {/* Opaque enough to read without a backdrop-filter — one less surface
             to re-blur every frame as particles drift past behind it */}
         <p className={`${PANEL} inline-block px-5 py-2 font-heading text-xl sm:text-2xl text-plum dark:text-moon`}>
-          Today&rsquo;s the day <span aria-hidden="true">✨</span>
+          ဒီနေ့ပဲ ရောက်ပြီ <span aria-hidden="true">✨</span>
         </p>
       </div>
     );
@@ -102,8 +102,9 @@ export default function Countdown() {
               <span className="font-heading text-xl sm:text-2xl leading-none text-plum dark:text-moon tabular-nums">
                 {String(value).padStart(2, "0")}
               </span>
-              <span className="font-body text-[9px] uppercase tracking-[0.14em] text-ink-soft dark:text-moon-soft">
-                {UNITS[unit][value === 1 ? 0 : 1]}
+              {/* Not letter-spaced: that pulls Burmese syllables apart */}
+              <span className="font-body text-[11px] leading-snug text-ink-soft dark:text-moon-soft">
+                {UNITS[unit]}
               </span>
             </div>
           </div>

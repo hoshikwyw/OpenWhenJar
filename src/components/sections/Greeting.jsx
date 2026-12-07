@@ -4,20 +4,20 @@ import { usePeriod } from "@/hooks/usePeriod";
 /** What to say in each part of the day (see lib/timeOfDay). */
 const GREETINGS = {
   morning: {
-    title: (name) => `Good morning, ${name}`,
-    subtitle: "Start your day with a little love 🌸",
+    title: (name) => `မင်္ဂလာနံနက်ခင်းပါ ${name}`,
+    subtitle: "အချစ်လေးနဲ့ နေ့သစ်ကို စလိုက်ပါ 🌸",
   },
   afternoon: {
-    title: (name) => `Good afternoon, ${name}`,
-    subtitle: "Taking a break? I've got something for you 💝",
+    title: (name) => `မင်္ဂလာနေ့လယ်ခင်းပါ ${name}`,
+    subtitle: "ခဏနားနေတာလား? မင်းအတွက် တစ်ခုခု ရှိတယ် 💝",
   },
   evening: {
-    title: (name) => `Good evening, ${name}`,
-    subtitle: "Wind down with something sweet 🌅",
+    title: (name) => `မင်္ဂလာညနေခင်းပါ ${name}`,
+    subtitle: "ချိုမြိန်တဲ့ တစ်ခုခုနဲ့ အနားယူလိုက်ပါ 🌅",
   },
   night: {
-    title: (name) => `Late night thoughts, ${name}?`,
-    subtitle: "Can't sleep? I'm here for you 🌙",
+    title: (name) => `ညနက်နေပြီနော် ${name}`,
+    subtitle: "အိပ်မပျော်ဘူးလား? ကိုယ် ဒီမှာ ရှိတယ် 🌙",
   },
 };
 

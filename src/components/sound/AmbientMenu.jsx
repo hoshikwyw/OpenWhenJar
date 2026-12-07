@@ -10,6 +10,7 @@ export default function AmbientMenu() {
   const containerRef = useRef(null);
   const { activeId, toggle, stop } = useAmbientSound();
   const { play } = useSound();
+  const activeSound = AMBIENT_SOUNDS.find((sound) => sound.id === activeId);
 
   const closePanel = useCallback(() => setIsOpen(false), []);
   useDismiss(containerRef, isOpen, closePanel);
@@ -34,8 +35,8 @@ export default function AmbientMenu() {
         type="button"
         onClick={togglePanel}
         aria-expanded={isOpen}
-        aria-label={activeId ? `Ambient sound: ${activeId}` : "Ambient sounds"}
-        title="Ambient sounds"
+        aria-label={activeSound ? `နောက်ခံအသံ: ${activeSound.label}` : "နောက်ခံအသံများ"}
+        title="နောက်ခံအသံများ"
         className={`
           w-9 h-9 pointer-coarse:w-11 pointer-coarse:h-11 rounded-full
           ${activeId ? "bg-blush text-white shadow-soft" : "text-ink-soft dark:text-moon-soft hover:bg-blush/15"}
@@ -53,7 +54,7 @@ export default function AmbientMenu() {
       {isOpen && (
         <div
           role="menu"
-          aria-label="Ambient sounds"
+          aria-label="နောက်ခံအသံများ"
           className="
             absolute right-0 top-full mt-3 w-60 p-2
             rounded-2xl bg-warm-white border border-blush/20 shadow-float
@@ -62,8 +63,8 @@ export default function AmbientMenu() {
           "
         >
           <div className="flex items-center justify-between gap-2 px-1.5 pb-2 mb-1.5 border-b border-blush/15">
-            <span aria-hidden="true" className="font-body text-[0.6875rem] uppercase tracking-[0.14em] text-ink-soft dark:text-moon-soft">
-              Ambient sounds
+            <span aria-hidden="true" className="font-body text-xs text-ink-soft dark:text-moon-soft">
+              နောက်ခံအသံများ
             </span>
             {activeId && (
               <button
@@ -72,7 +73,7 @@ export default function AmbientMenu() {
                 onClick={stopAll}
                 className="px-2 py-0.5 rounded-full text-xs font-body text-plum dark:text-moon hover:bg-blush/15 transition-colors focus-ring"
               >
-                Stop
+                ရပ်ရန်
               </button>
             )}
           </div>

@@ -11,16 +11,16 @@ const RESET_MS = 6000;
 const SEND_TIMEOUT_MS = 10000;
 
 const LABELS = {
-  idle: "I was here",
-  sending: "I was here",
-  sent: "They know you're here!",
-  failed: "Couldn't send · try again",
+  idle: "ဒီကို ရောက်ခဲ့တယ်",
+  sending: "ဒီကို ရောက်ခဲ့တယ်",
+  sent: "ရောက်နေတာ သိသွားပြီ!",
+  failed: "မပို့နိုင်ဘူး · ထပ်စမ်းပါ",
 };
 
 /** Said aloud by screen readers, which do not re-read a focused button. */
 const ANNOUNCEMENTS = {
-  sent: "Sent. They know you're here.",
-  failed: "Couldn't send. Check your connection and try again.",
+  sent: "ပို့ပြီးပြီ။ မင်း ဒီမှာ ရောက်နေတာ သိသွားပြီ။",
+  failed: "မပို့နိုင်ဘူး။ အင်တာနက်ကို စစ်ပြီး ထပ်စမ်းကြည့်ပါ။",
 };
 
 /** Posts to the Discord webhook; true only if Discord accepted it. */
@@ -30,7 +30,7 @@ async function notify() {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        content: `💕 She just opened the jar and is thinking of you! (${new Date().toLocaleString()})`,
+        content: `💕 သူ ပုလင်းလေးကို ဖွင့်လိုက်ပြီ၊ မင်းကို သတိရနေတယ်! (${new Date().toLocaleString()})`,
       }),
       signal: AbortSignal.timeout(SEND_TIMEOUT_MS),
     });
@@ -82,7 +82,7 @@ export default function HeartPing() {
         type="button"
         onClick={sendPing}
         aria-disabled={isSending}
-        title="Let them know you're here"
+        title="ဒီမှာ ရောက်နေကြောင်း အသိပေးရန်"
         className={`
           group relative
           flex items-center gap-2

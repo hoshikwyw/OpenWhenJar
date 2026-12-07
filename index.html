@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="my">
   <head>
     <meta charset="UTF-8" />
     <!-- The jar, drawn to match the app (an emoji icon looked different on
@@ -15,7 +15,7 @@
     <link rel="manifest" href="/manifest.webmanifest" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-title" content="Open When" />
+    <meta name="apple-mobile-web-app-title" content="ဖွင့်ဖတ်ရန်" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 
     <!-- Fonts are bundled with the app; see src/main.jsx. -->
@@ -26,13 +26,13 @@
          address.) Remove to let it be found. -->
     <meta name="robots" content="noindex, nofollow, noarchive" />
 
-    <title>Open When... 🫙💕</title>
+    <title>ဖွင့်ဖတ်ရန်… 🫙💕</title>
 
     <!-- For the note below, in plain CSS: if the app never starts, neither
          do its styles. -->
     <style>
       body { margin: 0; }
-      .jar-wait { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 24px; box-sizing: border-box; text-align: center; font: 17px/1.5 system-ui, -apple-system, sans-serif; color: #6B4C5A; background: #FFF5E4; }
+      .jar-wait { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 24px; box-sizing: border-box; text-align: center; font: 17px/1.8 system-ui, -apple-system, 'Myanmar Text', 'Noto Sans Myanmar', 'Myanmar Sangam MN', sans-serif; color: #6B4C5A; background: #FFF5E4; }
       .jar-wait p { margin: 0; max-width: 20rem; }
       .jar-wait .jar { font-size: 48px; line-height: 1; }
       .jar-wait .big { font-size: 22px; font-weight: 600; }
@@ -49,15 +49,15 @@
            script that failed to download, or a very slow connection. -->
       <div class="jar-wait later">
         <p class="jar" aria-hidden="true">🫙</p>
-        <p class="big">The jar is taking a while to open…</p>
-        <p>If nothing appears, check your connection and reload, or open this link in an up-to-date Chrome or Safari.</p>
+        <p class="big">ပုလင်းလေး ပွင့်ဖို့ အချိန်နည်းနည်း ကြာနေတယ်…</p>
+        <p>ဘာမှ မပေါ်လာရင် အင်တာနက်ကို စစ်ပြီး ပြန်ဖွင့်ကြည့်ပါ၊ ဒါမှမဟုတ် ဒီလင့်ခ်ကို နောက်ဆုံးဗားရှင်း Chrome ဒါမှမဟုတ် Safari မှာ ဖွင့်ပါ။</p>
       </div>
       <noscript>
         <style>.jar-wait.later { display: none; }</style>
         <div class="jar-wait">
           <p class="jar" aria-hidden="true">🫙</p>
-          <p class="big">This jar needs JavaScript to open</p>
-          <p>Turn it on in your browser settings, then reload the page.</p>
+          <p class="big">ဒီပုလင်းလေးကို ဖွင့်ဖို့ JavaScript လိုပါတယ်</p>
+          <p>ဘရောက်ဇာ ဆက်တင်ထဲမှာ ဖွင့်ပြီး စာမျက်နှာကို ပြန်ဖွင့်ပါ။</p>
         </div>
       </noscript>
     </div>

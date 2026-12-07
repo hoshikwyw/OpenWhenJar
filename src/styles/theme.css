@@ -1,10 +1,11 @@
 /* Design tokens: fonts, palette, fluid type, shadows and custom variants. */
 
 @theme {
-  --font-heading: 'Dancing Script', cursive;
-  --font-body: 'Kalam', cursive;
-  --font-note: 'Indie Flower', cursive;
-  --font-logo: 'Pacifico', cursive;
+  /* Padauk draws the Burmese; the handwriting fonts the English and digits */
+  --font-heading: 'Dancing Script', 'Padauk', cursive;
+  --font-body: 'Kalam', 'Padauk', cursive;
+  --font-note: 'Indie Flower', 'Padauk', cursive;
+  --font-logo: 'Pacifico', 'Padauk', cursive;
 
   --color-cream: #FFF5E4;
   --color-blush: #F4B6C2;

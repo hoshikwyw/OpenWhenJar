@@ -8,9 +8,9 @@ export default function PageError() {
       <span className="text-6xl" aria-hidden="true">
         🫙
       </span>
-      <h1 className="font-heading text-3xl text-plum dark:text-moon text-balance">The jar got stuck</h1>
+      <h1 className="font-heading text-3xl text-plum dark:text-moon text-balance">ပုလင်းလေး ဖွင့်မရ ဖြစ်သွားတယ်</h1>
       <p className="font-body text-ink-soft dark:text-moon-soft max-w-xs text-balance">
-        Something went wrong on this page. Opening it again usually fixes it.
+        ဒီစာမျက်နှာမှာ တစ်ခုခု မှားသွားတယ်။ ပြန်ဖွင့်ကြည့်ရင် များသောအားဖြင့် ပြန်ကောင်းသွားပါတယ်။
       </p>
       <button
         type="button"
@@ -23,7 +23,7 @@ export default function PageError() {
           focus-ring focus-ring-offset
         "
       >
-        Open it again
+        ပြန်ဖွင့်ရန်
       </button>
     </main>
   );

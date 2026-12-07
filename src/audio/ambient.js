@@ -10,13 +10,13 @@
 import { getAmbientBus, getAudioContext } from "./engine";
 
 export const AMBIENT_SOUNDS = [
-  { id: "rain", label: "Rain", icon: "🌧️" },
-  { id: "ocean", label: "Ocean", icon: "🌊" },
-  { id: "lofi", label: "Lofi", icon: "🎵" },
-  { id: "lullaby", label: "Lullaby", icon: "🌙" },
-  { id: "fire", label: "Fire", icon: "🔥" },
-  { id: "birds", label: "Birds", icon: "🐦" },
-  { id: "chimes", label: "Chimes", icon: "🎐" },
+  { id: "rain", label: "မိုးသံ", icon: "🌧️" },
+  { id: "ocean", label: "လှိုင်းသံ", icon: "🌊" },
+  { id: "lofi", label: "Lo-fi", icon: "🎵" },
+  { id: "lullaby", label: "တေးချော့", icon: "🌙" },
+  { id: "fire", label: "မီးပုံ", icon: "🔥" },
+  { id: "birds", label: "ငှက်သံ", icon: "🐦" },
+  { id: "chimes", label: "ခြူသံ", icon: "🎐" },
 ];
 
 /** Per-sound levels, tuned by ear so switching never jumps in volume. */

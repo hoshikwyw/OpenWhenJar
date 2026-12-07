@@ -13,7 +13,7 @@ export default function SoundControls() {
   // header and main content.
   return (
     <aside
-      aria-label="Sound"
+      aria-label="အသံ"
       className="
         fixed z-40 flex items-center gap-0.5 p-1
         rounded-full bg-white/70 backdrop-blur-md
