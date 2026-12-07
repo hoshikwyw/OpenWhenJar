@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { COUNTDOWN_DATE, COUNTDOWN_LABEL } from "../data/messages";
+import { COUNTDOWN_DATE, COUNTDOWN_LABEL } from "@/data/messages";
 
 const MS_PER_SECOND = 1000;
 const MS_PER_MINUTE = MS_PER_SECOND * 60;

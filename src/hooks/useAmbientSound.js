@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { startAmbient } from "../audio/ambient";
+import { startAmbient } from "@/audio/ambient";
 
 /**
  * Owns the one ambient bed that may play at a time.

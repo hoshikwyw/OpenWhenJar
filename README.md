@@ -57,10 +57,27 @@ Each category has a `messages` array. Add as many as you want:
 }
 ```
 
+### Add a new mood
+
+Add an entry to `categories`. The `label` finishes the sentence "Open when...":
+
+```js
+{
+  id: "proud",
+  label: "you did something amazing",
+  emoji: "🏆",
+  color: "bg-peach",           // Tailwind classes for the card
+  textColor: "text-plum",
+  borderColor: "border-peach",
+  glowColor: "rgba(255, 224, 204, 0.6)",
+  messages: [{ text: "I knew you could do it!" }],
+}
+```
+
 ### Add photos and voice notes
 
-1. Place images in `public/photos/`
-2. Place audio files in `public/audio/`
+1. Create `public/photos/` and place images there
+2. Create `public/audio/` and place audio files there
 3. Reference them in your messages as `/photos/filename.jpg` and `/audio/filename.mp3`
 
 ### Set up the heart ping (optional)
@@ -107,28 +124,36 @@ src/
     ambient.js            # The 7 looping ambient soundscapes
   components/
     JarSvg.jsx            # Animated SVG jar with floating items inside
+    TapHint.jsx           # "Tap the jar" prompt shown before it opens
     Greeting.jsx          # Time-based greeting with shimmer text
     MoodTags.jsx          # Mood category grid with bounce-in cards
-    MessageModal.jsx      # Message display with photo/audio support
-    AmbientToggle.jsx     # Ambient sound picker
+    MessageModal.jsx      # Message dialog: open/close, shuffle, header/footer
+    MessageBody.jsx       # Photo, letter and sticky note for one message
+    VoiceNote.jsx         # Voice-note player with waveform
+    SoundControls.jsx     # Top-right pill holding the two sound buttons
     SoundToggle.jsx       # Global mute switch
+    AmbientToggle.jsx     # Ambient sound picker
     HeartPing.jsx         # "I was here" button with Discord webhook
     Countdown.jsx         # Live countdown timer
     FloatingParticles.jsx # Background hearts and sparkles
     ConfettiBurst.jsx     # Confetti explosion on jar open
+    icons.jsx             # Small inline SVG icons
   hooks/
     useSound.js           # Sound effects + mute state
+    useAmbientSound.js    # Which ambient bed is playing
     useModalA11y.js       # Focus trap, Escape to close, scroll lock
+    useDismiss.js         # Close a popover on outside click or Escape
+    useTimers.js          # setTimeout that is cleared on unmount
     usePrefersReducedMotion.js
   lib/
     random.js             # Seeded randomness for decorative elements
   data/
     messages.js           # All your messages and configuration
-  index.css               # Theme tokens, animations, reduced-motion rules
+  index.css               # Theme tokens, focus-ring utility, animations, reduced-motion rules
   App.jsx                 # Main app layout
 public/
-  photos/                 # Your photos go here
-  audio/                  # Your voice notes go here
+  photos/                 # Your photos go here (create it)
+  audio/                  # Your voice notes go here (create it)
 ```
 
 ## Sound

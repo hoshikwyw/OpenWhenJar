@@ -1,8 +1,8 @@
 import { useCallback, useRef, useState } from "react";
-import { AMBIENT_SOUNDS } from "../audio/ambient";
-import { useAmbientSound } from "../hooks/useAmbientSound";
-import { useDismiss } from "../hooks/useDismiss";
-import { useSound } from "../hooks/useSound";
+import { AMBIENT_SOUNDS } from "@/audio/ambient";
+import { useAmbientSound } from "@/hooks/useAmbientSound";
+import { useDismiss } from "@/hooks/useDismiss";
+import { useSound } from "@/hooks/useSound";
 
 /** Ambient-sound button and its dropdown picker. */
 export default function AmbientToggle() {

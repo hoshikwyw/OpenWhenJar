@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { useModalA11y } from "../hooks/useModalA11y";
-import { useSound } from "../hooks/useSound";
-import { useTimers } from "../hooks/useTimers";
+import { useModalA11y } from "@/hooks/useModalA11y";
+import { useSound } from "@/hooks/useSound";
+import { useTimers } from "@/hooks/useTimers";
 import { ShuffleIcon } from "./icons";
 import MessageBody from "./MessageBody";
 

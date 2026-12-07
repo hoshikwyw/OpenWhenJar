@@ -1,6 +1,6 @@
 import { memo } from "react";
-import { categories } from "../data/messages";
-import { useSound } from "../hooks/useSound";
+import { categories } from "@/data/messages";
+import { useSound } from "@/hooks/useSound";
 
 /** Stagger the entrance, but cap it so later cards do not lag noticeably. */
 const STAGGER_STEP_S = 0.06;

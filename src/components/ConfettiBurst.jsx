@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { randomBetween } from "../lib/random";
+import { randomBetween } from "@/lib/random";
 
 const CONFETTI = ["💖", "🩷", "💕", "✨", "🌸", "💫", "🎀", "🦋", "💗", "🌷", "🫧", "💝"];
 const PIECE_COUNT = 24;

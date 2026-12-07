@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { randomBetween, randomPick } from "../lib/random";
+import { randomBetween, randomPick } from "@/lib/random";
 
 const EMOJIS = ["💕", "💗", "🌸", "✨", "💫", "🦋", "🌷", "💖", "🫧", "🩷"];
 const INITIAL_COUNT = 8;

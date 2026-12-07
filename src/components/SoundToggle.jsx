@@ -1,4 +1,4 @@
-import { useSound } from "../hooks/useSound";
+import { useSound } from "@/hooks/useSound";
 import { SpeakerIcon } from "./icons";
 
 /**

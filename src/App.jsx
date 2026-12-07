@@ -1,17 +1,17 @@
 import { useCallback, useState } from "react";
-import { useAudioUnlock, useSound } from "./hooks/useSound";
-import { usePrefersReducedMotion } from "./hooks/usePrefersReducedMotion";
-import { useTimers } from "./hooks/useTimers";
-import ConfettiBurst from "./components/ConfettiBurst";
-import Countdown from "./components/Countdown";
-import FloatingParticles from "./components/FloatingParticles";
-import Greeting from "./components/Greeting";
-import HeartPing from "./components/HeartPing";
-import JarSvg from "./components/JarSvg";
-import MessageModal from "./components/MessageModal";
-import MoodTags from "./components/MoodTags";
-import SoundControls from "./components/SoundControls";
-import TapHint from "./components/TapHint";
+import { useAudioUnlock, useSound } from "@/hooks/useSound";
+import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
+import { useTimers } from "@/hooks/useTimers";
+import ConfettiBurst from "@/components/ConfettiBurst";
+import Countdown from "@/components/Countdown";
+import FloatingParticles from "@/components/FloatingParticles";
+import Greeting from "@/components/Greeting";
+import HeartPing from "@/components/HeartPing";
+import JarSvg from "@/components/JarSvg";
+import MessageModal from "@/components/MessageModal";
+import MoodTags from "@/components/MoodTags";
+import SoundControls from "@/components/SoundControls";
+import TapHint from "@/components/TapHint";
 
 /** Lets the lid finish lifting before the mood grid slides in. */
 const MOODS_REVEAL_DELAY_MS = 600;

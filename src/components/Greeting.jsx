@@ -1,4 +1,4 @@
-import { PARTNER_NAME } from "../data/messages";
+import { PARTNER_NAME } from "@/data/messages";
 
 /**
  * Time-of-day greetings. Each entry covers hours >= `from` until the next

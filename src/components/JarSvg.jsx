@@ -1,5 +1,5 @@
 import { memo } from "react";
-import { randomBetween } from "../lib/random";
+import { randomBetween } from "@/lib/random";
 
 /** Contents drifting inside the jar. Coordinates are in the 100x130 viewBox. */
 const FLOATING_ITEMS = [

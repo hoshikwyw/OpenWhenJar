@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { useSound } from "../hooks/useSound";
-import { randomBetween } from "../lib/random";
+import { useSound } from "@/hooks/useSound";
+import { randomBetween } from "@/lib/random";
 import { PlayPauseIcon } from "./icons";
 
 /**

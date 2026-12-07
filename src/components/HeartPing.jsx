@@ -1,7 +1,7 @@
 import { useState } from "react";
-import { WEBHOOK_URL } from "../data/messages";
-import { useSound } from "../hooks/useSound";
-import { useTimers } from "../hooks/useTimers";
+import { WEBHOOK_URL } from "@/data/messages";
+import { useSound } from "@/hooks/useSound";
+import { useTimers } from "@/hooks/useTimers";
 
 const ANIMATION_MS = 1500;
 const RESET_MS = 6000;

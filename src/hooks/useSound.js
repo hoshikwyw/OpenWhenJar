@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useSyncExternalStore } from "react";
-import { isMuted, onMuteChange, setMuted, unlockAudio } from "../audio/engine";
-import { playSfx } from "../audio/sfx";
+import { isMuted, onMuteChange, setMuted, unlockAudio } from "@/audio/engine";
+import { playSfx } from "@/audio/sfx";
 
 /** Server snapshot — there is no audio during SSR, so treat it as muted. */
 const getServerSnapshot = () => true;
