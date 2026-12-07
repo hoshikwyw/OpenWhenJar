@@ -13,9 +13,10 @@ A digital "Open When" letter jar for your long-distance partner. Tap the jar, pi
 - **"I Was Here" heart ping** - Send a notification to your partner via Discord webhook
 - **Countdown timer** - Live countdown to your next date or anniversary
 - **Time-based greetings** - Morning, afternoon, evening, and late-night messages, with the page's light shifting to match
-- **Floating particles** - Hearts, butterflies, sparkles, and bubbles drift across the background
+- **Floating particles** - Hearts, butterflies and sparkles drift across the background; stars and moons at night
 - **Cute animations** - Shimmer text, bouncy cards, breathing glow, staggered entrances
-- **Mobile-first** - Fluid type and layout from small phones to desktop, including landscape and notched screens
+- **Mobile-first** - Fluid type and layout from small phones to large monitors, including landscape and notched screens
+- **Add to Home Screen** - Installs like an app, opening full-screen with its own jar icon
 - **Accessible** - Full keyboard support, screen-reader labelling, and it respects "reduce motion"
 
 ## Quick Start
@@ -170,6 +171,8 @@ src/
 public/
   favicon.svg               # The jar icon (browser tab)
   apple-touch-icon.png      # iPhone home-screen icon, rendered from favicon.svg
+  manifest.webmanifest      # Makes it installable ("Add to Home Screen")
+  icon-*.png                # App icons for the manifest, rendered from favicon.svg
   photos/                   # Your photos go here (create it)
   audio/                    # Your voice notes go here (create it)
 ```
