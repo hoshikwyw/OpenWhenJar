@@ -85,14 +85,14 @@ export default function VoiceNote({ src }) {
   const timeLabel = !hasDuration ? null : currentTime > 0 ? `${formatTime(currentTime)} / ${formatTime(duration)}` : formatTime(duration);
 
   return (
-    <div className="flex items-center gap-3 rounded-2xl border border-gold/20 bg-cream p-3 shadow-soft [--ring-surface:var(--color-cream)]">
+    <div className="flex items-center gap-3 cramped:gap-[10px] rounded-2xl border border-gold/20 bg-cream p-3 cramped:p-[10px] shadow-soft [--ring-surface:var(--color-cream)]">
       {/* Plum, not blush: a white icon on blush was about 1.6:1 and hard to see */}
       <button
         type="button"
         onClick={togglePlayback}
         aria-label={isPlaying ? "အသံစာကို ခဏရပ်ရန်" : "အသံစာကို ဖွင့်ရန်"}
         className="
-          w-11 h-11 shrink-0 rounded-full bg-plum text-white shadow-soft
+          w-11 h-11 cramped:size-[44px] cramped:[&>svg]:size-[18px] shrink-0 rounded-full bg-plum text-white shadow-soft
           flex items-center justify-center
           transition-[background-color,transform] duration-200 ease-smooth
           hover:bg-plum-deep active:scale-95 focus-ring focus-ring-offset
@@ -102,10 +102,12 @@ export default function VoiceNote({ src }) {
       </button>
 
       <div className="flex-1 min-w-0">
-        <div className="flex items-baseline justify-between gap-2">
-          <p className="font-body text-xs text-ink-soft truncate">🎤 ကိုယ့်ဆီက အသံစာ</p>
+        {/* Wraps rather than truncating (with large text it shrank to "🎤 ."),
+            and the time drops below it when both do not fit */}
+        <div className="flex flex-wrap items-baseline justify-between gap-x-2">
+          <p className="min-w-0 font-body text-xs leading-normal text-ink-soft">🎤 ကိုယ့်ဆီက အသံစာ</p>
           {timeLabel && (
-            <span className="shrink-0 whitespace-nowrap font-body text-xs text-ink-soft tabular-nums">{timeLabel}</span>
+            <span className="ml-auto shrink-0 whitespace-nowrap font-body text-xs text-ink-soft tabular-nums">{timeLabel}</span>
           )}
         </div>
         {/* The waveform spans the row and fills from the left as it plays.

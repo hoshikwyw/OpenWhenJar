@@ -63,13 +63,19 @@ export default function MessageModal({ category, onClose }) {
   return (
     <div
       className="
-        fixed inset-0 z-50 flex items-center justify-center p-4
+        fixed inset-0 z-50 flex items-center justify-center p-4 cramped:p-[8px]
         pt-[max(1rem,env(safe-area-inset-top))]
         pb-[max(1rem,env(safe-area-inset-bottom))]
+        cramped:pt-[max(8px,env(safe-area-inset-top))]
+        cramped:pb-[max(8px,env(safe-area-inset-bottom))]
       "
       onClick={dismiss}
     >
       {/*
+        With very large text on a narrow phone (cramped), the margins and
+        padding of the letter keep px sizes: grown with the text they left
+        the title four lines tall and little room for the letter itself.
+
         Backdrop is its own layer so only its opacity animates. Transitioning
         the blur radius itself re-blurs the whole screen every frame and makes
         the page behind appear to warp.
@@ -105,7 +111,7 @@ export default function MessageModal({ category, onClose }) {
         `}
       >
         {/* Header */}
-        <div className={`${category.color} relative shrink-0 px-5 py-3 sm:py-4 cramped:px-4 flex items-center justify-between gap-3`}>
+        <div className={`${category.color} relative shrink-0 px-5 py-3 sm:py-4 cramped:px-[16px] cramped:py-[12px] flex items-center justify-between gap-3`}>
           {/* Light from above, matching the mood cards */}
           <span aria-hidden="true" className="absolute inset-0 bg-linear-to-b from-white/30 to-transparent" />
 
@@ -145,7 +151,7 @@ export default function MessageModal({ category, onClose }) {
         {/* Content */}
         {/* min-h-0 lets this shrink inside the flex column instead of forcing
             the footer off the bottom of short screens */}
-        <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain p-4 sm:p-6 space-y-4">
+        <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain p-4 sm:p-6 cramped:p-[12px] space-y-4">
           {/* Keyed so each message starts fresh — a playing voice note stops on shuffle */}
           <MessageBody key={messageIndex} message={message} />
         </div>
@@ -170,13 +176,15 @@ export default function MessageModal({ category, onClose }) {
             With very large text the hearts wrap onto a line of their own,
             rather than squeezing the button's words and running off the edge. */}
         {canShuffle && (
-          <div className="shrink-0 px-4 sm:px-5 py-3 border-t border-blush/20 flex flex-wrap items-center justify-between gap-x-3 gap-y-2 bg-soft-pink/30">
+          <div className="shrink-0 px-4 sm:px-5 cramped:px-[16px] py-3 cramped:py-[10px] border-t border-blush/20 flex flex-wrap items-center justify-between gap-x-3 gap-y-2 bg-soft-pink/30">
             {/* On touch screens the tap area grows to 44px into the footer's own
-                padding (the negative margins), so the footer stays the same height */}
+                padding (the negative margins), so the footer stays the same height.
+                Not with very large text: the button is taller than 44px anyway,
+                and reaching above the footer put its top line under the photo */}
             <button
               type="button"
               onClick={handleShuffle}
-              className="flex items-center gap-2 pointer-coarse:min-h-11 pointer-coarse:-my-3 pointer-coarse:-mx-2 pointer-coarse:px-2 font-body text-sm text-ink-soft transition-colors hover:text-plum focus-ring rounded"
+              className="flex items-center gap-2 pointer-coarse:min-h-11 pointer-coarse:-my-3 cramped:pointer-coarse:my-0 pointer-coarse:-mx-2 pointer-coarse:px-2 font-body text-sm text-ink-soft transition-colors hover:text-plum focus-ring rounded"
             >
               <ShuffleIcon />
               နောက်တစ်စောင်

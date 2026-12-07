@@ -76,5 +76,8 @@
 /* Screens only a few words wide in the reader's own text size: a phone
    with the browser's font size set to "Very large". Media queries measure
    rem against that setting (not the page's), so at the default size this
-   is 224px and no real screen ever matches. */
+   is 224px and no real screen ever matches.
+   Spacing under this variant is written in px on purpose (cramped:px-[16px],
+   not cramped:px-4): rem spacing grows with her text and leaves no room for
+   the words. Ignore the editor's suggestion to "simplify" them. */
 @custom-variant cramped (@media (max-width: 14rem));
