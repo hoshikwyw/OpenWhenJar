@@ -98,6 +98,14 @@ export const WEBHOOK_URL = "https://discord.com/api/webhooks/...";
 
 The "I was here" button only shows up once this is set. It says "They know you're here!" only after Discord accepts the message; if the send fails (no signal, say), it says so and can be tapped again.
 
+## Privacy
+
+This is a static site: everything in `messages.js` is sent to every visitor's browser. In practice:
+
+- **Anyone with the link can read every letter**, not only the ones they open. Share the link only with the person it's for.
+- **The webhook URL is readable too.** Someone with the link could post into your Discord channel with it. If that ever happens, delete the webhook in Discord (Channel Settings > Integrations > Webhooks) and paste a new one into `messages.js`.
+- **Search engines are asked not to list it** (a `robots` meta tag in `index.html`), so the page stays out of search results even if the link turns up somewhere public.
+
 ## Deploy
 
 Build for production:
