@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useSyncExternalStore } from "react";
-import { isMuted, onMuteChange, setMuted, unlockAudio } from "@/audio/engine";
+import { isMuted, onMuteChange, resumeAudio, setMuted, unlockAudio } from "@/audio/engine";
 import { playSfx } from "@/audio/sfx";
 
 /** Server snapshot — there is no audio during SSR, so treat it as muted. */
@@ -27,21 +27,26 @@ export function useSound() {
 }
 
 /**
- * Resumes the AudioContext on the first user gesture.
+ * Keeps the AudioContext awake. Mount once, near the root of the app.
  *
- * Browsers block audio until the page has been interacted with; without this
- * the very first click would animate but stay silent. Mount once, near the
- * root of the app.
+ * Browsers block audio until the page has been interacted with, so it is
+ * unlocked on user gestures — every one, not just the first: locking the
+ * phone or switching apps pauses it again. Coming back to the page also
+ * resumes it, so an ambient bed carries on by itself where the browser
+ * allows that.
  */
 export function useAudioUnlock() {
   useEffect(() => {
     const events = ["pointerdown", "keydown", "touchstart"];
-    const unlock = () => {
-      unlockAudio();
-      events.forEach((event) => window.removeEventListener(event, unlock));
+    const handleVisibility = () => {
+      if (document.visibilityState === "visible") resumeAudio();
     };
 
-    events.forEach((event) => window.addEventListener(event, unlock, { passive: true }));
-    return () => events.forEach((event) => window.removeEventListener(event, unlock));
+    events.forEach((event) => window.addEventListener(event, unlockAudio, { passive: true }));
+    document.addEventListener("visibilitychange", handleVisibility);
+    return () => {
+      events.forEach((event) => window.removeEventListener(event, unlockAudio));
+      document.removeEventListener("visibilitychange", handleVisibility);
+    };
   }, []);
 }

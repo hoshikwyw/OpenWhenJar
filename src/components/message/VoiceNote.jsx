@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { duckAmbient } from "@/audio/engine";
 import { useSound } from "@/hooks/useSound";
 import { randomBetween } from "@/lib/random";
 import { warnMissing } from "@/lib/warnMissing";
@@ -36,10 +37,14 @@ export default function VoiceNote({ src }) {
   const audioRef = useRef(null);
   const { play } = useSound();
 
-  // Stop the recording when the note goes away (shuffle or modal close).
+  // Stop the recording when the note goes away (shuffle or modal close),
+  // and bring the ambient sound back up if it was playing under it.
   useEffect(() => {
     const audio = audioRef.current;
-    return () => audio?.pause();
+    return () => {
+      audio?.pause();
+      duckAmbient(false);
+    };
   }, []);
 
   const togglePlayback = () => {
@@ -126,6 +131,9 @@ export default function VoiceNote({ src }) {
         onTimeUpdate={(event) => setCurrentTime(event.currentTarget.currentTime)}
         onEnded={handleEnded}
         onError={handleError}
+        // Rain or music turns down while the voice plays, so it is heard
+        onPlay={() => duckAmbient(true)}
+        onPause={() => duckAmbient(false)}
       />
     </div>
   );

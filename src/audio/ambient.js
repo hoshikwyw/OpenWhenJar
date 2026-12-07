@@ -7,7 +7,7 @@
 // so switching sounds never clicks.
 // ============================================================
 
-import { getAudioContext, getMasterGain } from "./engine";
+import { getAmbientBus, getAudioContext } from "./engine";
 
 export const AMBIENT_SOUNDS = [
   { id: "rain", label: "Rain", icon: "🌧️" },
@@ -279,8 +279,8 @@ const FACTORIES = {
  */
 export function startAmbient(type) {
   const ctx = getAudioContext();
-  const master = getMasterGain();
-  if (!ctx || !master) return null;
+  const bus = getAmbientBus();
+  if (!ctx || !bus) return null;
 
   const factory = FACTORIES[type];
   if (!factory) return null;
@@ -288,7 +288,7 @@ export function startAmbient(type) {
   const gain = ctx.createGain();
   gain.gain.setValueAtTime(0, ctx.currentTime);
   gain.gain.linearRampToValueAtTime(LEVELS[type] ?? 0.08, ctx.currentTime + FADE_IN);
-  gain.connect(master);
+  gain.connect(bus);
 
   const teardown = factory(ctx, gain);
   let stopped = false;
