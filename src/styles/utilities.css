@@ -18,3 +18,24 @@
 .animations-paused * {
   animation-play-state: paused !important;
 }
+
+/* Mood card layout: centred rows of equal-width cards — 2 per row on phones,
+   5 from `sm` up. Flex rather than grid so a short last row (an odd number of
+   moods) sits centred instead of leaving a lone card on the left. */
+@utility mood-grid {
+  --cols: 2;
+  --gap: 0.625rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--gap);
+
+  @variant sm {
+    --cols: 5;
+    --gap: 1rem;
+  }
+}
+
+@utility mood-grid-item {
+  width: calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols));
+}

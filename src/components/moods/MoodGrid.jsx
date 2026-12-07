@@ -25,8 +25,8 @@ function MoodGrid({ onSelect, selectedId }) {
         <span aria-hidden="true" className="flex-1 h-px bg-linear-to-l from-transparent to-blush/50" />
       </div>
 
-      {/* 10 categories: 2 up on phones, 3 on tablets, 5 on desktop (two clean rows) */}
-      <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-2.5 sm:gap-4">
+      {/* 2 per row on phones, 5 from sm up — 10 moods make whole rows either way */}
+      <div className="mood-grid">
         {categories.map((category, i) => {
           const isSelected = selectedId === category.id;
 
@@ -42,7 +42,7 @@ function MoodGrid({ onSelect, selectedId }) {
                 boxShadow: isSelected ? `0 0 24px ${category.glowColor}` : undefined,
               }}
               className={`
-                group relative overflow-hidden isolate
+                mood-grid-item group relative overflow-hidden isolate
                 ${category.color} ${category.textColor}
                 min-h-[5.5rem] sm:min-h-[6.5rem]
                 flex flex-col items-center justify-center

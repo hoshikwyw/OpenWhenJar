@@ -46,7 +46,7 @@ export default function App() {
         className="
           relative z-10 flex-1 w-full
           flex flex-col items-center justify-center
-          max-w-lg lg:max-w-4xl
+          max-w-lg sm:max-w-3xl lg:max-w-4xl
           gap-4 sm:gap-6 compact:gap-3
         "
       >
