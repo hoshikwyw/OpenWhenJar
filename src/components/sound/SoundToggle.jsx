@@ -16,7 +16,7 @@ export default function SoundToggle() {
       aria-label={muted ? "Unmute sounds" : "Mute sounds"}
       title={muted ? "Unmute sounds" : "Mute sounds"}
       className={`
-        w-9 h-9 rounded-full
+        w-9 h-9 pointer-coarse:w-11 pointer-coarse:h-11 rounded-full
         ${muted ? "text-ink-soft" : "text-plum"}
         flex items-center justify-center
         transition-[transform,background-color,color] duration-200

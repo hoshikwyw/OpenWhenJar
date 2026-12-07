@@ -35,7 +35,7 @@ function StickyNote({ text }) {
         className="absolute -top-2 left-6 w-9 h-3.5 rounded-xs bg-gold/25 border-x border-gold/20"
         style={{ transform: "rotate(-3deg)" }}
       />
-      <p className="font-note text-sm italic text-plum/80">— {text}</p>
+      <p className="font-note text-sm sm:text-base italic text-plum/80">— {text}</p>
     </div>
   );
 }

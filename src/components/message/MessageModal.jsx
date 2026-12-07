@@ -88,7 +88,7 @@ export default function MessageModal({ category, onClose }) {
           mid-flight.
         */
         className={`
-          relative flex flex-col w-full max-w-sm sm:max-w-md
+          relative flex flex-col w-full max-w-sm sm:max-w-md lg:max-w-lg
           max-h-[90dvh]
           bg-warm-white rounded-3xl
           shadow-2xl border border-blush/30
@@ -103,11 +103,15 @@ export default function MessageModal({ category, onClose }) {
           <span aria-hidden="true" className="absolute inset-0 bg-linear-to-b from-white/30 to-transparent" />
 
           <div className="relative flex items-center gap-2.5 min-w-0">
-            <span className="text-2xl shrink-0 drop-shadow-sm" aria-hidden="true">
+            <span className="text-2xl sm:text-3xl shrink-0 drop-shadow-sm" aria-hidden="true">
               {category.emoji}
             </span>
-            <h3 id={titleId} className={`font-heading text-lg sm:text-xl ${category.textColor}`}>
-              {category.label}
+            {/* "Open when…" lead-in, so the title reads as the full sentence */}
+            <h3 id={titleId} className={`flex flex-col min-w-0 leading-tight ${category.textColor}`}>
+              <span className="font-body text-[0.6875rem] sm:text-xs uppercase tracking-[0.14em] opacity-75">
+                Open when…
+              </span>
+              <span className="font-heading text-xl sm:text-2xl">{category.label}</span>
             </h3>
           </div>
           {/* Ring follows the text colour: the header background changes per mood */}
@@ -115,7 +119,7 @@ export default function MessageModal({ category, onClose }) {
             type="button"
             onClick={handleClose}
             aria-label="Close message"
-            className={`${category.textColor} relative shrink-0 w-8 h-8 flex items-center justify-center rounded-full text-xl font-bold leading-none transition-[transform,background-color] hover:bg-white/30 active:scale-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-current`}
+            className={`${category.textColor} relative shrink-0 w-10 h-10 flex items-center justify-center rounded-full text-xl font-bold leading-none transition-[transform,background-color] hover:bg-white/30 active:scale-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-current`}
           >
             ×
           </button>

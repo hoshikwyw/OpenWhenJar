@@ -37,7 +37,7 @@ export default function AmbientMenu() {
         aria-label={activeId ? `Ambient sound: ${activeId}` : "Ambient sounds"}
         title="Ambient sounds"
         className={`
-          w-9 h-9 rounded-full
+          w-9 h-9 pointer-coarse:w-11 pointer-coarse:h-11 rounded-full
           ${activeId ? "bg-blush text-white shadow-soft" : "text-ink-soft hover:bg-blush/15"}
           flex items-center justify-center text-lg leading-none
           transition-[transform,background-color,color] duration-200
@@ -53,7 +53,7 @@ export default function AmbientMenu() {
       {isOpen && (
         <div
           role="menu"
-          className="absolute right-0 top-12 min-w-[158px] p-1.5 flex flex-col gap-0.5 rounded-2xl bg-warm-white/95 backdrop-blur-md shadow-float border border-white/80 animate-[slide-up_0.2s_ease-out]"
+          className="absolute right-0 top-full mt-3 min-w-[158px] p-1.5 flex flex-col gap-0.5 rounded-2xl bg-warm-white/95 backdrop-blur-md shadow-float border border-white/80 animate-[slide-up_0.2s_ease-out]"
         >
           {AMBIENT_SOUNDS.map((sound, i) => {
             const isActive = activeId === sound.id;
@@ -66,7 +66,7 @@ export default function AmbientMenu() {
                 onClick={() => selectSound(sound.id)}
                 style={{ animation: `slide-up 0.15s ease-out ${i * 0.04}s both` }}
                 className={`
-                  flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-body text-left
+                  flex items-center gap-2 px-3 py-2 pointer-coarse:py-3 rounded-xl text-sm font-body text-left
                   transition-colors duration-200
                   ${isActive ? "bg-blush/20 text-plum" : "text-ink-soft hover:bg-cream"}
                   focus-ring
