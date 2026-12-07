@@ -1,3 +1,4 @@
+import { useState } from "react";
 import VoiceNote from "./VoiceNote";
 
 /** Height of one ruled line on the letter; the text's line-height matches it. */
@@ -18,8 +19,15 @@ const RULED_TEXT = {
 /**
  * A printed snapshot: white border, deeper at the bottom like an instant
  * photo, taped in at a slight tilt the opposite way to the sticky note.
+ *
+ * If the image will not load (a mistyped path in messages.js, say), the print
+ * is left out rather than showing the browser's broken-image icon. The message
+ * body is keyed per message, so each photo gets a fresh try.
  */
 function Photo({ src }) {
+  const [failed, setFailed] = useState(false);
+  if (failed) return null;
+
   return (
     <figure className="relative mx-3 mt-2 rounded-md bg-white p-2 pb-5 sm:p-2.5 sm:pb-6 shadow-lift" style={{ transform: "rotate(1deg)" }}>
       {/* Strip of tape holding the print on */}
@@ -32,6 +40,7 @@ function Photo({ src }) {
         src={src}
         alt="A memory of us"
         loading="lazy"
+        onError={() => setFailed(true)}
         /* Height follows the screen's height too, so on a landscape phone
            the print leaves room for the letter below it */
         className="block w-full h-[clamp(7rem,28svh,10rem)] sm:h-[clamp(7rem,28svh,13rem)] rounded-xs object-cover bg-peach/40"
