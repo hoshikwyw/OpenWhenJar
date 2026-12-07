@@ -2,9 +2,12 @@
 
 /* Keyboard focus indicator shared by every control. Pair with
    `focus-ring-offset` to leave a gap between the ring and the control, so
-   the ring stands clear of the element's own colour. */
+   the ring stands clear of the element's own colour.
+   The ring is a box-shadow, which Windows High Contrast removes, so the
+   outline is only hidden, not removed: in that mode it comes back in the
+   system's own focus colour. */
 @utility focus-ring {
-  @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--focus-color);
+  @apply focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-(--focus-color);
 }
 
 /* The gap is painted in the colour behind the control: the page's

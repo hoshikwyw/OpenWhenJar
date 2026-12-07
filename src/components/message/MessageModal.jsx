@@ -120,7 +120,7 @@ export default function MessageModal({ category, onClose }) {
             type="button"
             onClick={handleClose}
             aria-label="Close message"
-            className={`${category.textColor} relative shrink-0 w-10 h-10 flex items-center justify-center rounded-full text-xl font-bold leading-none transition-[transform,background-color] hover:bg-white/30 active:scale-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-current`}
+            className={`${category.textColor} relative shrink-0 w-10 h-10 flex items-center justify-center rounded-full text-xl font-bold leading-none transition-[transform,background-color] hover:bg-white/30 active:scale-90 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-current`}
           >
             ×
           </button>
