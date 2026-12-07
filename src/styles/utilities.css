@@ -1,0 +1,20 @@
+/* Project utilities, usable like any Tailwind class. */
+
+/* Keyboard focus indicator shared by every control. Pair with
+   `focus-ring-offset` on controls that sit directly on the cream page, so the
+   ring stands clear of the element's own colour. */
+@utility focus-ring {
+  @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plum;
+}
+
+@utility focus-ring-offset {
+  @apply focus-visible:ring-offset-2 focus-visible:ring-offset-cream;
+}
+
+/* Freezes a subtree's animations. Used for the background particles while a
+   modal is open: they are hidden behind the backdrop, but any movement there
+   forces the backdrop-filter to re-blur on every frame. */
+.animations-paused,
+.animations-paused * {
+  animation-play-state: paused !important;
+}

@@ -1,83 +1,5 @@
-/* Google Fonts are linked from index.html so they download in parallel with
-   this stylesheet rather than after it. */
-@import "tailwindcss";
-
-@theme {
-  --font-heading: 'Dancing Script', cursive;
-  --font-body: 'Kalam', cursive;
-  --font-note: 'Indie Flower', cursive;
-  --font-logo: 'Pacifico', cursive;
-
-  --color-cream: #FFF5E4;
-  --color-blush: #F4B6C2;
-  --color-dusty-rose: #D4818A;
-  --color-lavender: #E8D5E0;
-  --color-peach: #FFE0CC;
-  --color-gold: #D4A574;
-  --color-taupe: #B8A9A0;
-  --color-plum: #6B4C5A;
-  --color-night: #2D2438;
-  --color-sage: #B5C5A3;
-  --color-soft-pink: #FCEEF1;
-  --color-warm-white: #FFFAF5;
-
-  /* Fluid type — scales with the viewport instead of stepping at breakpoints,
-     so the layout holds together on every screen between the breakpoints too. */
-  --text-fluid-hero: clamp(1.75rem, 6vw, 3.25rem);
-  --text-fluid-heading: clamp(1.375rem, 4.5vw, 2rem);
-  --text-fluid-lead: clamp(0.9375rem, 2.5vw, 1.125rem);
-  --text-fluid-body: clamp(0.9375rem, 2vw, 1.125rem);
-
-  /* Depth. Warm-tinted rather than neutral grey — a grey shadow on cream
-     reads as dirt, while a plum-tinted one reads as soft light. */
-  --shadow-soft: 0 1px 2px rgba(107, 76, 90, 0.06), 0 4px 12px -2px rgba(107, 76, 90, 0.1);
-  --shadow-lift: 0 2px 4px rgba(107, 76, 90, 0.06), 0 16px 32px -10px rgba(107, 76, 90, 0.28);
-  --shadow-float: 0 8px 32px -8px rgba(107, 76, 90, 0.22), 0 2px 8px rgba(107, 76, 90, 0.08);
-}
-
-/* Short viewports — landscape phones especially, where vertical space, not
-   width, is what runs out. */
-@custom-variant compact (@media (max-height: 700px));
-
-/* Keyboard focus indicator shared by every control. Pair with
-   `focus-ring-offset` on controls that sit directly on the cream page, so the
-   ring stands clear of the element's own colour. */
-@utility focus-ring {
-  @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plum;
-}
-
-@utility focus-ring-offset {
-  @apply focus-visible:ring-offset-2 focus-visible:ring-offset-cream;
-}
-
-html {
-  /* Keep the scrollbar's space reserved at all times. Without this, locking
-     scroll to open a modal removes the scrollbar, the page gets wider, and
-     everything behind the modal jumps sideways. */
-  scrollbar-gutter: stable;
-}
-
-body {
-  margin: 0;
-  padding: 0;
-  min-height: 100dvh;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-
-  /* Three soft pools of colour instead of flat cream — warm light from the
-     top-left, a blush hint top-right, lavender settling at the bottom. Keeps
-     the page from looking like an empty sheet behind the content. */
-  background-color: var(--color-cream);
-  background-image:
-    radial-gradient(ellipse 90% 55% at 15% 0%, rgba(255, 224, 204, 0.75), transparent 62%),
-    radial-gradient(ellipse 70% 45% at 88% 8%, rgba(244, 182, 194, 0.4), transparent 60%),
-    radial-gradient(ellipse 100% 55% at 50% 100%, rgba(232, 213, 224, 0.55), transparent 68%);
-  background-repeat: no-repeat;
-  /* Stop iOS from inflating text in landscape. */
-  -webkit-text-size-adjust: 100%;
-  /* Removes the 300ms tap delay and the grey flash on tap. */
-  -webkit-tap-highlight-color: transparent;
-}
+/* Keyframes referenced by name from components, plus the reduced-motion
+   override that settles all of them. */
 
 /* Floating animation for jar elements */
 @keyframes float {
@@ -183,26 +105,6 @@ body {
   25% { transform: translateY(-8px) rotate(5deg); }
   50% { transform: translateY(-3px) rotate(-5deg); }
   75% { transform: translateY(-10px) rotate(10deg); }
-}
-
-/* Freezes a subtree's animations. Used for the background particles while a
-   modal is open: they are hidden behind the backdrop, but any movement there
-   forces the backdrop-filter to re-blur on every frame. */
-.animations-paused,
-.animations-paused * {
-  animation-play-state: paused !important;
-}
-
-/* Scrollbar styling */
-::-webkit-scrollbar {
-  width: 6px;
-}
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-::-webkit-scrollbar-thumb {
-  background: var(--color-blush);
-  border-radius: 3px;
 }
 
 /* ============================================================

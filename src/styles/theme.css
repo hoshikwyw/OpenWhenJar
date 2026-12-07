@@ -1,0 +1,38 @@
+/* Design tokens: fonts, palette, fluid type, shadows and custom variants. */
+
+@theme {
+  --font-heading: 'Dancing Script', cursive;
+  --font-body: 'Kalam', cursive;
+  --font-note: 'Indie Flower', cursive;
+  --font-logo: 'Pacifico', cursive;
+
+  --color-cream: #FFF5E4;
+  --color-blush: #F4B6C2;
+  --color-dusty-rose: #D4818A;
+  --color-lavender: #E8D5E0;
+  --color-peach: #FFE0CC;
+  --color-gold: #D4A574;
+  --color-taupe: #B8A9A0;
+  --color-plum: #6B4C5A;
+  --color-night: #2D2438;
+  --color-sage: #B5C5A3;
+  --color-soft-pink: #FCEEF1;
+  --color-warm-white: #FFFAF5;
+
+  /* Fluid type — scales with the viewport instead of stepping at breakpoints,
+     so the layout holds together on every screen between the breakpoints too. */
+  --text-fluid-hero: clamp(1.75rem, 6vw, 3.25rem);
+  --text-fluid-heading: clamp(1.375rem, 4.5vw, 2rem);
+  --text-fluid-lead: clamp(0.9375rem, 2.5vw, 1.125rem);
+  --text-fluid-body: clamp(0.9375rem, 2vw, 1.125rem);
+
+  /* Depth. Warm-tinted rather than neutral grey — a grey shadow on cream
+     reads as dirt, while a plum-tinted one reads as soft light. */
+  --shadow-soft: 0 1px 2px rgba(107, 76, 90, 0.06), 0 4px 12px -2px rgba(107, 76, 90, 0.1);
+  --shadow-lift: 0 2px 4px rgba(107, 76, 90, 0.06), 0 16px 32px -10px rgba(107, 76, 90, 0.28);
+  --shadow-float: 0 8px 32px -8px rgba(107, 76, 90, 0.22), 0 2px 8px rgba(107, 76, 90, 0.08);
+}
+
+/* Short viewports — landscape phones especially, where vertical space, not
+   width, is what runs out. */
+@custom-variant compact (@media (max-height: 700px));
