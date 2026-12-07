@@ -148,6 +148,7 @@ src/
     message/
       MessageModal.jsx      # Message dialog: open/close, shuffle, header/footer
       MessageBody.jsx       # Photo, letter and sticky note for one message
+      LetterHearts.jsx      # One heart per letter: open, read, or not read yet
       VoiceNote.jsx         # Voice-note player with waveform
     sound/
       SoundControls.jsx     # Top-right pill holding the two sound buttons

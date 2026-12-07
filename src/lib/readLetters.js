@@ -81,3 +81,9 @@ export function pickLetter(mood, current = -1) {
   if (candidates.length === 0) return 0; // a mood with one letter
   return candidates[Math.floor(Math.random() * candidates.length)];
 }
+
+/** Which of this mood's letters (by index) she has ever read. */
+export function readIndexes(mood) {
+  const { shown } = record(mood);
+  return new Set(mood.messages.flatMap((message, i) => (shown.includes(letterKey(message)) ? [i] : [])));
+}

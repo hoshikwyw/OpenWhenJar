@@ -5,6 +5,7 @@ import { useSound } from "@/hooks/useSound";
 import { useTimers } from "@/hooks/useTimers";
 import { ShuffleIcon } from "@/components/ui/icons";
 import { markRead, pickLetter } from "@/lib/readLetters";
+import LetterHearts from "./LetterHearts";
 import MessageBody from "./MessageBody";
 
 const CLOSE_ANIMATION_MS = 300;
@@ -151,7 +152,6 @@ export default function MessageModal({ category, onClose }) {
         <p role="status" className="sr-only">
           {hasShuffled &&
             [
-              `Message ${messageIndex + 1} of ${messages.length}.`,
               message.photo && "With a photo.",
               message.audio && "With a voice note.",
               message.text,
@@ -175,9 +175,7 @@ export default function MessageModal({ category, onClose }) {
               <ShuffleIcon />
               Another message
             </button>
-            <span className="text-xs text-ink-soft font-body whitespace-nowrap">
-              {messageIndex + 1} of {messages.length}
-            </span>
+            <LetterHearts mood={category} current={messageIndex} />
           </div>
         )}
       </div>
