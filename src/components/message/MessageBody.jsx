@@ -32,7 +32,9 @@ function Photo({ src }) {
         src={src}
         alt="A memory of us"
         loading="lazy"
-        className="block w-full h-40 sm:h-52 rounded-xs object-cover bg-peach/40"
+        /* Height follows the screen's height too, so on a landscape phone
+           the print leaves room for the letter below it */
+        className="block w-full h-[clamp(7rem,28svh,10rem)] sm:h-[clamp(7rem,28svh,13rem)] rounded-xs object-cover bg-peach/40"
       />
     </figure>
   );
