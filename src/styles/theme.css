@@ -34,7 +34,7 @@
      so the layout holds together on every screen between the breakpoints too. */
   /* The two display sizes also track viewport height (`svh`), so a landscape
      phone — wide but very short — does not get a headline sized for its width. */
-  --text-fluid-hero: clamp(1.75rem, min(6vw, 8svh), 3.25rem);
+  --text-fluid-hero: clamp(1.75rem, min(6vw, 6.75svh), 3.25rem);
   --text-fluid-heading: clamp(1.375rem, min(4.5vw, 6svh), 2rem);
   --text-fluid-lead: clamp(0.9375rem, 2.5vw, 1.125rem);
   --text-fluid-body: clamp(0.9375rem, 2vw, 1.125rem);
