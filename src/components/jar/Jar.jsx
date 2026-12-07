@@ -40,12 +40,15 @@ function Jar({ isOpen, onClick }) {
          control can say "tap Open When" and it works */
       aria-label={isOpen ? "ဖွင့်ဖတ်ရန်… အချစ်နဲ့ လုပ်ထားတယ်။ ပုလင်း ပွင့်နေပြီ၊ အောက်က ခံစားချက်တစ်ခုကို ရွေးပါ။" : "ဖွင့်ဖတ်ရန်… နှိပ်ပြီး ဖွင့်ကြည့်ပါ"}
       /* Hover wiggle is pure CSS — as React state it re-rendered this entire
-         SVG tree on every pointer enter and leave. */
-      className="
+         SVG tree on every pointer enter and leave.
+         Open, the lifted lid rises above the jar's box; below lg there is no
+         spare gap above it, so 8px keeps the lid off the greeting's last line. */
+      className={`
         group relative select-none rounded-3xl cursor-pointer
+        ${isOpen ? "max-lg:mt-2" : ""}
         origin-bottom hover:animate-wiggle
         focus-ring focus-visible:ring-offset-4 focus-visible:ring-offset-(--sky-base)
-      "
+      `}
       style={{
         filter: "drop-shadow(0 4px 12px rgba(107, 76, 90, 0.15))",
       }}
