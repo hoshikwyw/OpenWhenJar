@@ -18,11 +18,11 @@ export default function LetterHearts({ mood, current }) {
   const label = unread ? `စာ ${total} စောင် ရှိတယ်၊ ${unread} စောင် မဖတ်ရသေးဘူး` : `စာ ${total} စောင်လုံး ဖတ်ပြီးပြီ`;
 
   if (total > MAX_HEARTS) {
-    return <span className="text-xs text-ink-soft font-body whitespace-nowrap">{unread ? `${unread} စောင် မဖတ်ရသေး` : "အားလုံး ဖတ်ပြီးပြီ"}</span>;
+    return <span className="ml-auto text-xs text-ink-soft font-body whitespace-nowrap">{unread ? `${unread} စောင် မဖတ်ရသေး` : "အားလုံး ဖတ်ပြီးပြီ"}</span>;
   }
 
   return (
-    <span role="img" aria-label={label} title={label} className="flex items-center gap-1">
+    <span role="img" aria-label={label} title={label} className="ml-auto flex shrink-0 items-center gap-1">
       {mood.messages.map((_, i) => {
         const isCurrent = i === current;
         const isRead = read.has(i);

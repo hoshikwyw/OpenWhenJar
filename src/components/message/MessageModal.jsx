@@ -166,9 +166,11 @@ export default function MessageModal({ category, onClose }) {
         </p>
 
         {/* Footer: only when there is another message to show. With a single
-            message it held a button that could never work, and "1 of 1". */}
+            message it held a button that could never work, and "1 of 1".
+            With very large text the hearts wrap onto a line of their own,
+            rather than squeezing the button's words and running off the edge. */}
         {canShuffle && (
-          <div className="shrink-0 px-4 sm:px-5 py-3 border-t border-blush/20 flex items-center justify-between gap-3 bg-soft-pink/30">
+          <div className="shrink-0 px-4 sm:px-5 py-3 border-t border-blush/20 flex flex-wrap items-center justify-between gap-x-3 gap-y-2 bg-soft-pink/30">
             {/* On touch screens the tap area grows to 44px into the footer's own
                 padding (the negative margins), so the footer stays the same height */}
             <button
