@@ -9,6 +9,10 @@
 //
 // For voice notes: place audio in /public/audio/ and reference
 // them as "/audio/your-note.mp3"
+//
+// Write Burmese in Unicode, not Zawgyi: Zawgyi text shows as
+// jumbled letters. (While developing, the browser console says
+// if any text looks like Zawgyi.)
 // ============================================================
 
 export const PARTNER_NAME = "Babe"; // Her name for greetings

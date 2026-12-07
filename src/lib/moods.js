@@ -8,6 +8,8 @@ import { categories } from "@/data/messages";
  *   Empty letter        ({} or only blank text) skipped
  *   Same id twice       the second gets "-2", so both cards work
  *   Missing colours     the hug card's pink; missing emoji 💌
+ *   Zawgyi text         shown as typed, with a warning (it cannot be fixed
+ *                       safely here; convert it to Unicode)
  *
  * Each fix is explained in the browser console while developing.
  */
@@ -23,6 +25,17 @@ const DEFAULTS = {
 function hint(text) {
   if (import.meta.env.DEV) console.warn(`${text} Check src/data/messages.js.`);
 }
+
+/**
+ * True for Burmese typed in Zawgyi, the older encoding some keyboards still
+ * use. It looks right on a Zawgyi phone, but the app reads Unicode, so she
+ * would see jumbled letters. Each pattern is impossible in Unicode Burmese:
+ *   ေ starting a word   Zawgyi stores it before its consonant, as drawn
+ *   ္ before no letter   Zawgyi uses it as the asat (Unicode: ်)
+ *   U+1060–U+1097        Zawgyi's stacked forms; unused in Unicode Burmese
+ */
+const ZAWGYI = /(^|[\s\p{P}])ေ|္(?![က-အ])|[ၠ-႗]/u;
+const looksLikeZawgyi = (value) => typeof value === "string" && ZAWGYI.test(value);
 
 const filled = (value) => typeof value === "string" && value.trim() !== "";
 const hasContent = (message) => message && ["text", "note", "photo", "audio"].some((key) => filled(message[key]));
@@ -49,6 +62,11 @@ function tidy(list) {
       id = `${id}-${n}`;
     }
     seen.add(id);
+
+    const zawgyi = [category.label, ...messages.flatMap((message) => [message.text, message.note])].filter(looksLikeZawgyi);
+    if (zawgyi.length) {
+      hint(`${name}: ${zawgyi.length} piece${zawgyi.length === 1 ? " of text looks" : "s of text look"} like Zawgyi, not Unicode, and will show as jumbled letters (e.g. "${zawgyi[0].slice(0, 24)}…"). Convert to Unicode first, for example with a Zawgyi-to-Unicode converter.`);
+    }
 
     const missing = Object.keys(DEFAULTS).filter((key) => !filled(category[key]));
     if (missing.length) hint(`${name} has no ${missing.join(", ")}; using the default.`);
