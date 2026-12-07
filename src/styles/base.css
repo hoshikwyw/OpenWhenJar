@@ -116,8 +116,22 @@ body {
   background-repeat: no-repeat;
   /* Stop iOS from inflating text in landscape. */
   -webkit-text-size-adjust: 100%;
-  /* Removes the 300ms tap delay and the grey flash on tap. */
+  /* No grey flash on tap; buttons show their own pressed state. */
   -webkit-tap-highlight-color: transparent;
+}
+
+/* Controls under a finger. A quick second tap is a second tap, not a zoom
+   (tapping "Another message" twice zoomed the page on iPhone), and pressing
+   and holding a mood card no longer selects its label or pops up "Copy /
+   Look Up". In the base layer so a utility can still override either. */
+@layer base {
+  button,
+  [role="menuitemradio"] {
+    touch-action: manipulation;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
 }
 
 /* Scrollbar styling */

@@ -90,7 +90,7 @@ export default function AmbientMenu() {
                   onClick={() => selectSound(sound.id)}
                   style={{ animation: `fade-up 0.3s var(--ease-smooth) ${i * 0.025}s both` }}
                   className={`
-                    flex items-center gap-2 px-2.5 py-2 pointer-coarse:py-2.5 rounded-xl text-sm font-body text-left
+                    flex items-center gap-2 px-2.5 py-2 pointer-coarse:min-h-11 rounded-xl text-sm font-body text-left
                     transition-colors duration-200
                     ${isActive
                       ? "bg-blush/25 text-plum-deep dark:bg-blush/20 dark:text-moon"

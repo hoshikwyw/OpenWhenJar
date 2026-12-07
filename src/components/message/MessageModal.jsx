@@ -132,7 +132,7 @@ export default function MessageModal({ category, onClose }) {
             type="button"
             onClick={handleClose}
             aria-label="Close message"
-            className={`${category.textColor} relative cramped:absolute cramped:top-1 cramped:right-1 shrink-0 w-10 h-10 cramped:size-[44px] cramped:text-base flex items-center justify-center rounded-full text-xl font-bold leading-none transition-[transform,background-color] hover:bg-white/30 active:scale-90 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-current`}
+            className={`${category.textColor} relative cramped:absolute cramped:top-1 cramped:right-1 shrink-0 w-10 h-10 pointer-coarse:size-11 cramped:size-[44px] cramped:text-base flex items-center justify-center rounded-full text-xl font-bold leading-none transition-[transform,background-color] hover:bg-white/30 active:scale-90 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-current`}
           >
             ×
           </button>
@@ -164,11 +164,13 @@ export default function MessageModal({ category, onClose }) {
 
         {/* Footer */}
         <div className="shrink-0 px-4 sm:px-5 py-3 border-t border-blush/20 flex items-center justify-between gap-3 bg-soft-pink/30">
+          {/* On touch screens the tap area grows to 44px into the footer's own
+              padding (the negative margins), so the footer stays the same height */}
           <button
             type="button"
             onClick={handleShuffle}
             disabled={!canShuffle}
-            className="flex items-center gap-2 font-body text-sm text-ink-soft transition-colors hover:text-plum disabled:opacity-40 disabled:hover:text-ink-soft focus-ring rounded"
+            className="flex items-center gap-2 pointer-coarse:min-h-11 pointer-coarse:-my-3 pointer-coarse:-mx-2 pointer-coarse:px-2 font-body text-sm text-ink-soft transition-colors hover:text-plum disabled:opacity-40 disabled:hover:text-ink-soft focus-ring rounded"
           >
             <ShuffleIcon />
             Another message
