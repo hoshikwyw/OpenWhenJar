@@ -4,9 +4,15 @@ import VoiceNote from "./VoiceNote";
 const RULE = "1.65rem";
 const RULE_COLOR = "rgba(212, 165, 116, 0.14)";
 
-/** Faint ruled lines so the letter reads as notepaper. */
-const RULED_PAPER = {
-  backgroundImage: `repeating-linear-gradient(to bottom, transparent, transparent ${RULE}, ${RULE_COLOR} ${RULE}, ${RULE_COLOR} calc(${RULE} + 1px))`,
+/**
+ * Faint ruled lines so the letter reads as notepaper. The pattern repeats
+ * every RULE exactly, with the rule as the last pixel, and is painted on the
+ * paragraph itself — so each line of text sits on its own rule, however long
+ * the letter runs.
+ */
+const RULED_TEXT = {
+  lineHeight: RULE,
+  backgroundImage: `repeating-linear-gradient(to bottom, transparent 0, transparent calc(${RULE} - 1px), ${RULE_COLOR} calc(${RULE} - 1px), ${RULE_COLOR} ${RULE})`,
 };
 
 function Photo({ src }) {
@@ -19,8 +25,10 @@ function Photo({ src }) {
 
 function Letter({ text }) {
   return (
-    <div className="relative rounded-2xl border border-gold/25 bg-cream/70 p-4 sm:p-5 shadow-soft" style={RULED_PAPER}>
-      <p className="font-note text-fluid-body text-plum leading-[1.65rem]">{text}</p>
+    <div className="relative rounded-2xl border border-gold/25 bg-cream/70 p-4 sm:p-5 shadow-soft">
+      <p className="font-note text-fluid-body text-plum" style={RULED_TEXT}>
+        {text}
+      </p>
     </div>
   );
 }
