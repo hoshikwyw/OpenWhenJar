@@ -12,6 +12,7 @@ import Countdown from "@/components/sections/Countdown";
 import Greeting from "@/components/sections/Greeting";
 import HeartPing from "@/components/sections/HeartPing";
 import SoundControls from "@/components/sound/SoundControls";
+import ErrorBoundary from "@/components/ui/ErrorBoundary";
 import { WEBHOOK_URL } from "@/data/messages";
 
 export default function App() {
@@ -84,8 +85,11 @@ export default function App() {
         <div aria-hidden="true" className="flex-[3]" />
       </main>
 
+      {/* A letter that cannot be drawn closes instead of blanking the page */}
       {selectedCategory && (
-        <MessageModal key={selectedCategory.id} category={selectedCategory} onClose={handleCloseModal} />
+        <ErrorBoundary key={selectedCategory.id} onError={handleCloseModal}>
+          <MessageModal category={selectedCategory} onClose={handleCloseModal} />
+        </ErrorBoundary>
       )}
     </div>
   );

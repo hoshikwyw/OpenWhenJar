@@ -1,5 +1,5 @@
 import { memo } from "react";
-import { categories } from "@/data/messages";
+import { moods } from "@/lib/moods";
 import { useSound } from "@/hooks/useSound";
 
 /** Stagger the entrance, but cap it so later cards do not lag noticeably. */
@@ -27,7 +27,7 @@ function MoodGrid({ onSelect, selectedId }) {
 
       {/* 2 per row on phones, 5 from sm up — 10 moods make whole rows either way */}
       <div className="mood-grid">
-        {categories.map((category, i) => {
+        {moods.map((category, i) => {
           const isSelected = selectedId === category.id;
 
           return (

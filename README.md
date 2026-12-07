@@ -160,6 +160,7 @@ src/
       FloatingParticles.jsx # Background hearts and sparkles
       ConfettiBurst.jsx     # Confetti explosion on jar open
     ui/
+      ErrorBoundary.jsx     # A part that breaks closes instead of blanking the page
       icons.jsx             # Small inline SVG icons
   hooks/
     useJarReveal.js         # Jar opening sequence (lid, confetti, mood reveal)
@@ -179,6 +180,7 @@ src/
     timeOfDay.js            # Parts of the day, shared by the greeting and the background
     offline.js              # Registers the offline worker (production builds only)
     assetUrl.js             # Makes "/photos/..." paths work when the site lives in a folder
+    moods.js                # messages.js tidied: half-written moods are hidden, not fatal
     warnMissing.js          # Dev-time console warning for a missing photo or voice note
   styles/
     index.css               # Entry: imports Tailwind and the files below

@@ -89,14 +89,14 @@ function StickyNote({ text }) {
 
 /**
  * Everything one message holds: an optional photo and voice note, the letter
- * itself, and an optional sticky note.
+ * itself, and an optional sticky note. Any of them may be left out.
  */
 export default function MessageBody({ message }) {
   return (
     <>
       {message.photo && <Photo src={message.photo} />}
       {message.audio && <VoiceNote src={message.audio} />}
-      <Letter text={message.text} />
+      {message.text && <Letter text={message.text} />}
       {message.note && <StickyNote text={message.note} />}
     </>
   );
