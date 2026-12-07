@@ -54,7 +54,7 @@ function MoodGrid({ onSelect, selectedId }) {
                 motion-safe:hover:-translate-y-1 motion-safe:hover:scale-[1.03] hover:shadow-lift
                 active:scale-[0.96] active:translate-y-0
                 focus-ring focus-ring-offset
-                ${isSelected ? "ring-2 ring-plum ring-offset-2 ring-offset-cream" : ""}
+                ${isSelected ? "ring-2 ring-plum ring-offset-2 ring-offset-(--sky-base)" : ""}
               `}
             >
               {/* Light falling from above, and a touch of shade at the base —

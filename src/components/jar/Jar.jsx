@@ -37,7 +37,7 @@ function Jar({ isOpen, onClick }) {
       className="
         group relative select-none rounded-3xl cursor-pointer
         origin-bottom hover:animate-wiggle
-        focus-ring focus-visible:ring-offset-4 focus-visible:ring-offset-cream
+        focus-ring focus-visible:ring-offset-4 focus-visible:ring-offset-(--sky-base)
       "
       style={{
         filter: "drop-shadow(0 4px 12px rgba(107, 76, 90, 0.15))",

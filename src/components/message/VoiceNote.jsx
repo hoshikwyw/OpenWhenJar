@@ -68,7 +68,7 @@ export default function VoiceNote({ src }) {
   const timeLabel = !hasDuration ? null : currentTime > 0 ? `${formatTime(currentTime)} / ${formatTime(duration)}` : formatTime(duration);
 
   return (
-    <div className="flex items-center gap-3 rounded-2xl border border-gold/20 bg-cream p-3 shadow-soft">
+    <div className="flex items-center gap-3 rounded-2xl border border-gold/20 bg-cream p-3 shadow-soft [--ring-surface:var(--color-cream)]">
       {/* Plum, not blush: a white icon on blush was about 1.6:1 and hard to see */}
       <button
         type="button"

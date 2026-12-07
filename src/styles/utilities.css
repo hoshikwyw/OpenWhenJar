@@ -1,14 +1,17 @@
 /* Project utilities, usable like any Tailwind class. */
 
 /* Keyboard focus indicator shared by every control. Pair with
-   `focus-ring-offset` on controls that sit directly on the cream page, so the
-   ring stands clear of the element's own colour. */
+   `focus-ring-offset` to leave a gap between the ring and the control, so
+   the ring stands clear of the element's own colour. */
 @utility focus-ring {
   @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plum;
 }
 
+/* The gap is painted in the colour behind the control: the page's
+   time-of-day sky by default, or `--ring-surface` where a control sits on a
+   card of its own (set it on the card). */
 @utility focus-ring-offset {
-  @apply focus-visible:ring-offset-2 focus-visible:ring-offset-cream;
+  @apply focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--ring-surface,var(--sky-base))];
 }
 
 /* Freezes a subtree's animations. Used for the background particles while a
