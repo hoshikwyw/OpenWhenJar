@@ -38,9 +38,9 @@ export default function AmbientMenu() {
         aria-label={activeSound ? `နောက်ခံအသံ: ${activeSound.label}` : "နောက်ခံအသံများ"}
         title="နောက်ခံအသံများ"
         className={`
-          w-9 h-9 pointer-coarse:w-11 pointer-coarse:h-11 rounded-full
+          w-9 h-9 pointer-coarse:w-11 pointer-coarse:h-11 cramped:size-[44px] rounded-full
           ${activeId ? "bg-blush text-white shadow-soft" : "text-ink-soft dark:text-moon-soft hover:bg-blush/15"}
-          flex items-center justify-center text-lg leading-none
+          flex items-center justify-center text-lg cramped:text-[20px] leading-none
           transition-[transform,background-color,color] duration-200
           active:scale-90
           focus-ring
@@ -51,12 +51,18 @@ export default function AmbientMenu() {
         </span>
       </button>
 
+      {/* Never wider or taller than the screen: with large text it ran off
+          the left edge, hiding half the sounds. Past that it scrolls. The
+          cramped sizes match the px pill in SoundControls. */}
       {isOpen && (
         <div
           role="menu"
           aria-label="နောက်ခံအသံများ"
           className="
-            absolute right-0 top-full mt-3 w-60 p-2
+            absolute right-0 top-full mt-3 cramped:mt-[10px] w-60 p-2
+            max-w-[calc(100vw-1.25rem-16px)] cramped:max-w-[calc(100vw-36px)]
+            max-h-[calc(100dvh-5.5rem-12px)] cramped:max-h-[calc(100dvh-88px)]
+            overflow-y-auto overscroll-contain
             rounded-2xl bg-warm-white border border-blush/20 shadow-float
             dark:bg-night-surface dark:border-white/10
             origin-top-right animate-menu-in
@@ -78,8 +84,9 @@ export default function AmbientMenu() {
             )}
           </div>
 
-          {/* Two columns keep all seven sounds in a short panel on phones */}
-          <div role="group" className="grid grid-cols-2 gap-1">
+          {/* Two columns keep all seven sounds in a short panel on phones;
+              one with very large text, so no name is cut short */}
+          <div role="group" className="grid grid-cols-2 cramped:grid-cols-1 gap-1">
             {AMBIENT_SOUNDS.map((sound, i) => {
               const isActive = activeId === sound.id;
               return (
@@ -102,7 +109,8 @@ export default function AmbientMenu() {
                   <span aria-hidden="true" className={isActive ? "animate-bounce" : ""}>
                     {sound.icon}
                   </span>
-                  <span className="truncate">{sound.label}</span>
+                  {/* Wraps rather than truncating: "တေး…" told her nothing */}
+                  <span className="min-w-0 leading-normal">{sound.label}</span>
                   {isActive && (
                     <span aria-hidden="true" className="ml-auto w-1.5 h-1.5 shrink-0 rounded-full bg-dusty-rose animate-pulse" />
                   )}
