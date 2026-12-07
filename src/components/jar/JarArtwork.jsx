@@ -189,7 +189,7 @@ export default function JarArtwork({ isOpen }) {
       <rect x="29" y="71" width="42" height="25" rx="3" fill="#B08560" opacity="0.15" />
       <rect x="29" y="70" width="42" height="25" rx="3" fill="#FFF8EC" stroke="#D4A574" strokeWidth="0.8" />
       <rect x="31" y="72" width="38" height="21" rx="2" fill="none" stroke="#E8C9A4" strokeWidth="0.4" strokeDasharray="1.2 1" />
-      <text x="50" y="82" textAnchor="middle" fontSize="6" fontFamily="'Dancing Script', cursive" fill="#6B4C5A" fontWeight="700">
+      <text x="50" y="82" textAnchor="middle" fontSize="6" fontFamily="'Dancing Script', cursive" fill="#6B4C5A" fontWeight="600">
         Open When...
       </text>
       {/* The invitation only makes sense until the jar has been opened */}

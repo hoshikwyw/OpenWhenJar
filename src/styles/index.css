@@ -1,5 +1,4 @@
-/* Entry stylesheet. Google Fonts are linked from index.html so they download
-   in parallel with this stylesheet rather than after it. */
+/* Entry stylesheet. The web fonts are imported in main.jsx. */
 @import "tailwindcss";
 
 @import "./theme.css";
