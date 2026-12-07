@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { randomBetween, randomPick } from "@/lib/random";
-import { getPeriod } from "@/lib/timeOfDay";
+import { currentPeriod } from "@/lib/timeOfDay";
 
 /**
  * What drifts up the page in each part of the day, matching its light:
@@ -14,8 +14,6 @@ const EMOJIS_BY_PERIOD = {
   night: ["✨", "⭐", "🌙", "💫", "🌟", "💜", "🫧", "✨", "💤"],
 };
 
-// Picked once per visit, like the greeting.
-const EMOJIS = EMOJIS_BY_PERIOD[getPeriod().id];
 const INITIAL_COUNT = 8;
 const MAX_PARTICLES = 12;
 const SPAWN_INTERVAL_MS = 2000;
@@ -38,7 +36,8 @@ function createParticle(staggered = false) {
 
   return {
     id: seed,
-    emoji: randomPick(seed, EMOJIS),
+    // New ones follow the clock (see lib/timeOfDay); those in the air finish rising.
+    emoji: randomPick(seed, EMOJIS_BY_PERIOD[currentPeriod().id]),
     // Outer element rises; inner element sways. Both animate `transform`, and
     // two such animations on one element do not combine — the last one wins.
     riseStyle: {

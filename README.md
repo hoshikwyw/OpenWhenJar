@@ -171,6 +171,7 @@ src/
     useDismiss.js           # Close a popover on outside click or Escape
     useTimers.js            # setTimeout that is cleared on unmount
     usePrefersReducedMotion.js
+    usePeriod.js            # Part of the day; catches up when the app is reopened
   audio/                    # Plain Web Audio, no React
     engine.js               # Shared AudioContext + master gain (also the mute bus)
     sfx.js                  # Synthesised one-shot UI sound effects

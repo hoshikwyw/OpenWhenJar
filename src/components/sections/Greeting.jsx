@@ -1,5 +1,5 @@
 import { PARTNER_NAME } from "@/data/messages";
-import { getPeriod } from "@/lib/timeOfDay";
+import { usePeriod } from "@/hooks/usePeriod";
 
 /** What to say in each part of the day (see lib/timeOfDay). */
 const GREETINGS = {
@@ -22,7 +22,7 @@ const GREETINGS = {
 };
 
 export default function Greeting() {
-  const { title, subtitle } = GREETINGS[getPeriod().id];
+  const { title, subtitle } = GREETINGS[usePeriod().id];
 
   return (
     <div className="text-center py-2 sm:py-4 compact:py-1 px-4 animate-fade-in">

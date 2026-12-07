@@ -20,18 +20,54 @@ export function getPeriod(hour = new Date().getHours()) {
 
 const darkScheme = window.matchMedia("(prefers-color-scheme: dark)");
 
+let current = getPeriod();
+const listeners = new Set();
+
+/** The part of the day the page is showing now. */
+export const currentPeriod = () => current;
+
+/** Calls `listener` when the part of the day changes; returns an unsubscribe. */
+export function onPeriodChange(listener) {
+  listeners.add(listener);
+  return () => listeners.delete(listener);
+}
+
 /**
- * Sets the page's light for the current time: the `data-time` attribute the
+ * The page's light for the current period: the `data-time` attribute the
  * background reads, and the browser's theme colour to match (dark if the
- * device is in dark mode, following it if that changes). Call before the
- * first render so the page never paints in the wrong light.
+ * device is in dark mode).
  */
-export function applyTimeOfDay(period = getPeriod()) {
-  document.documentElement.dataset.time = period.id;
-  const setThemeColor = () =>
-    document
-      .querySelector('meta[name="theme-color"]')
-      ?.setAttribute("content", darkScheme.matches ? period.themeColorDark : period.themeColor);
-  setThemeColor();
-  darkScheme.addEventListener("change", setThemeColor);
+function paint() {
+  document.documentElement.dataset.time = current.id;
+  document
+    .querySelector('meta[name="theme-color"]')
+    ?.setAttribute("content", darkScheme.matches ? current.themeColorDark : current.themeColor);
+}
+
+/**
+ * Looks at the clock again. Only when the page comes back into view: an
+ * app on the home screen can sit in the background for hours, and should
+ * not wake up at midnight saying "Good morning". While it is being looked
+ * at, nothing shifts under the reader.
+ */
+function recheck() {
+  if (document.hidden) return;
+  const next = getPeriod();
+  if (next.id === current.id) return;
+  current = next;
+  paint();
+  listeners.forEach((listener) => listener());
+}
+
+/**
+ * Sets the page's light and keeps it in step with the clock and the
+ * device's dark mode. Call before the first render so the page never paints
+ * in the wrong light.
+ */
+export function applyTimeOfDay() {
+  paint();
+  darkScheme.addEventListener("change", paint);
+  document.addEventListener("visibilitychange", recheck);
+  // Back to the page from another site, restored as it was left.
+  window.addEventListener("pageshow", recheck);
 }
