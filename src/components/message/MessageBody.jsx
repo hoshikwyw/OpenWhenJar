@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { assetUrl } from "@/lib/assetUrl";
 import { warnMissing } from "@/lib/warnMissing";
+import BurmeseText from "@/components/ui/BurmeseText";
 import VoiceNote from "./VoiceNote";
 
 /**
@@ -72,7 +73,7 @@ function Letter({ text }) {
   return (
     <div className="relative rounded-2xl border border-gold/25 bg-cream/70 p-4 sm:p-5 shadow-soft">
       <p className={`font-note text-fluid-body text-plum ${WRITTEN_TEXT}`} style={RULED_TEXT}>
-        {text}
+        <BurmeseText text={text} />
       </p>
     </div>
   );
@@ -97,7 +98,7 @@ function StickyNote({ text }) {
       {/* Upright with room between lines: Burmese has no italics (the
           browser would only fake a slant), and its stacked marks need the
           height */}
-      <p className={`font-note text-sm sm:text-base leading-relaxed text-plum ${WRITTEN_TEXT}`}>— {text}</p>
+      <p className={`font-note text-sm sm:text-base leading-relaxed text-plum ${WRITTEN_TEXT}`}>— <BurmeseText text={text} /></p>
     </div>
   );
 }
