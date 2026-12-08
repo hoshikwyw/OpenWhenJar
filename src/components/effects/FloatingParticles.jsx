@@ -89,10 +89,13 @@ export default function FloatingParticles({ active = true, paused = false }) {
 
   if (!active) return null;
 
+  // Hidden in high contrast mode (Windows), where the emoji draw as black
+  // outlines drifting over the jar: moving clutter in a mode chosen for
+  // clarity. (They stop at MAX_PARTICLES there, never retiring unseen.)
   return (
     <div
       aria-hidden="true"
-      className={`fixed inset-0 pointer-events-none z-0 overflow-hidden ${paused ? "animations-paused" : ""}`}
+      className={`fixed inset-0 pointer-events-none z-0 overflow-hidden forced-colors:hidden ${paused ? "animations-paused" : ""}`}
     >
       {particles.map((particle) => (
         <div

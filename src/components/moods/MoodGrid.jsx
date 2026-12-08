@@ -66,7 +66,7 @@ function MoodGrid({ onSelect, selectedId }) {
               />
 
               <span
-                className="block mb-1.5 cramped:mb-0 shrink-0 text-[1.75rem] sm:text-2xl md:text-3xl leading-none drop-shadow-sm transition-transform duration-300 motion-safe:group-hover:scale-110 motion-safe:group-hover:-rotate-6"
+                className="block mb-1.5 cramped:mb-0 shrink-0 text-[1.75rem] sm:text-2xl md:text-3xl leading-none drop-shadow-sm forced-colors:drop-shadow-none transition-transform duration-300 motion-safe:group-hover:scale-110 motion-safe:group-hover:-rotate-6"
                 aria-hidden="true"
               >
                 {category.emoji}

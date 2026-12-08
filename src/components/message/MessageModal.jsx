@@ -122,7 +122,7 @@ export default function MessageModal({ category, onClose }) {
             {/* With very large text the emoji moves up beside "Open when…" and
                 the close button to the corner (below), giving the title the
                 whole width instead of a narrow column */}
-            <span className="text-2xl sm:text-3xl shrink-0 drop-shadow-sm cramped:hidden" aria-hidden="true">
+            <span className="text-2xl sm:text-3xl shrink-0 drop-shadow-sm forced-colors:drop-shadow-none cramped:hidden" aria-hidden="true">
               {category.emoji}
             </span>
             {/* "Open when…" lead-in, so the title reads as the full sentence.

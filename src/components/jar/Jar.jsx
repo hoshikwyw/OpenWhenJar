@@ -7,12 +7,29 @@ import JarArtwork from "./JarArtwork";
  *
  * Computed once at module load rather than per render — previously these
  * re-rolled their position on every render, making them twitch.
+ *
+ * Placed by hand around the label rather than at random: a random spot put
+ * one sparkle in the middle of the label's words, twinkling over them.
+ * [top, left] in % of the jar; the label covers roughly 50–76% down and
+ * 22–75% across.
  */
-const SPARKLES = Array.from({ length: 6 }, (_, i) => ({
+const SPARKLE_SPOTS = [
+  [16, 24],
+  [24, 72],
+  [40, 48],
+  [58, 12],
+  [62, 88],
+  [86, 40],
+];
+
+const SPARKLES = SPARKLE_SPOTS.map(([top, left], i) => ({
   id: i,
   style: {
-    top: `${randomBetween(i * 7 + 1, 15, 85)}%`,
-    left: `${randomBetween(i * 7 + 2, 10, 90)}%`,
+    top: `${top}%`,
+    left: `${left}%`,
+    // The spot is the sparkle's centre, not its corner (`translate`, like
+    // `scale` below, combines with the keyframes' `transform`)
+    translate: "-50% -50%",
     // 8–16px, drawn once at 16px and shrunk: a different font size per
     // sparkle made the browser lay each one out afresh as the jar opened,
     // a long freeze on slow phones. (`scale` combines with the keyframes'

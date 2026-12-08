@@ -42,11 +42,11 @@ function Photo({ src }) {
   };
 
   return (
-    <figure className="relative mx-3 mt-2 rounded-md bg-white p-2 pb-5 sm:p-2.5 sm:pb-6 shadow-lift" style={{ transform: "rotate(1deg)" }}>
+    <figure className="relative mx-3 mt-2 rounded-md bg-white p-2 pb-5 sm:p-2.5 sm:pb-6 shadow-lift forced-colors:border" style={{ transform: "rotate(1deg)" }}>
       {/* Strip of tape holding the print on */}
       <span
         aria-hidden="true"
-        className="absolute -top-2 right-8 z-10 w-10 h-3.5 rounded-xs bg-gold/25 border-x border-gold/20"
+        className="absolute -top-2 right-8 z-10 w-10 h-3.5 rounded-xs bg-gold/25 border-x border-gold/20 forced-colors:hidden"
         style={{ transform: "rotate(4deg)" }}
       />
       <img
@@ -78,14 +78,20 @@ function Letter({ text }) {
   );
 }
 
-/** A post-it taped on at a slight angle. */
+/**
+ * A post-it taped on at a slight angle.
+ *
+ * In high contrast mode (Windows) backgrounds are dropped: the note and the
+ * photo print get an outline there so they still read as paper, and the
+ * tape, which drew as two stray lines, is hidden.
+ */
 function StickyNote({ text }) {
   return (
-    <div className="relative ml-4 mr-1 rounded-lg bg-peach/70 p-3 sm:p-4 shadow-soft" style={{ transform: "rotate(-1.2deg)" }}>
+    <div className="relative ml-4 mr-1 rounded-lg bg-peach/70 p-3 sm:p-4 shadow-soft forced-colors:border" style={{ transform: "rotate(-1.2deg)" }}>
       {/* Strip of tape holding the note on */}
       <span
         aria-hidden="true"
-        className="absolute -top-2 left-6 w-9 h-3.5 rounded-xs bg-gold/25 border-x border-gold/20"
+        className="absolute -top-2 left-6 w-9 h-3.5 rounded-xs bg-gold/25 border-x border-gold/20 forced-colors:hidden"
         style={{ transform: "rotate(-3deg)" }}
       />
       {/* Upright with room between lines: Burmese has no italics (the
