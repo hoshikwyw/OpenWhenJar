@@ -106,7 +106,8 @@ export default function AmbientMenu() {
                     focus-ring
                   `}
                 >
-                  <span aria-hidden="true" className={isActive ? "animate-bounce" : ""}>
+                  {/* 16px: at the 14px of the name beside it the emoji were specks */}
+                  <span aria-hidden="true" className={`text-base leading-none ${isActive ? "animate-bounce" : ""}`}>
                     {sound.icon}
                   </span>
                   {/* Wraps rather than truncating: "တေး…" told her nothing */}

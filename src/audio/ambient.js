@@ -10,9 +10,11 @@
 import { getAmbientBus, getAudioContext } from "./engine";
 
 export const AMBIENT_SOUNDS = [
+  // Names in Burmese only: a Latin name ("Lo-fi") fell back to the slanted
+  // handwriting font and stood out among the Burmese ones.
   { id: "rain", label: "မိုးသံ", icon: "🌧️" },
   { id: "ocean", label: "လှိုင်းသံ", icon: "🌊" },
-  { id: "lofi", label: "Lo-fi", icon: "🎵" },
+  { id: "lofi", label: "ဂီတသံ", icon: "🎵" },
   { id: "lullaby", label: "တေးချော့", icon: "🌙" },
   { id: "fire", label: "မီးပုံ", icon: "🔥" },
   { id: "birds", label: "ငှက်သံ", icon: "🐦" },
