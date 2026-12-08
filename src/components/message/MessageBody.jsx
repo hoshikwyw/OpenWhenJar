@@ -3,8 +3,13 @@ import { assetUrl } from "@/lib/assetUrl";
 import { warnMissing } from "@/lib/warnMissing";
 import VoiceNote from "./VoiceNote";
 
-/** Height of one ruled line on the letter; the text's line-height matches it. */
-const RULE = "1.65rem";
+/**
+ * Height of one ruled line on the letter; the text's line-height matches it.
+ * In em, so it follows the letter's text size: 1.75x gives the marks Burmese
+ * stacks above and below room between lines. (A fixed 1.65rem suited the
+ * phone's 15px text but was only 1.47x the 18px desktop text: cramped.)
+ */
+const RULE = "1.75em";
 const RULE_COLOR = "rgba(212, 165, 116, 0.14)";
 
 /**
