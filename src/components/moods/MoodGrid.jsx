@@ -46,7 +46,7 @@ function MoodGrid({ onSelect, selectedId }) {
                 ${category.color} ${category.textColor}
                 min-h-24 sm:min-h-[6.5rem] sm:compact:min-h-22
                 flex flex-col items-center justify-center
-                rounded-2xl p-2.5 sm:px-2 sm:py-4 md:px-4 sm:compact:py-3
+                rounded-2xl p-2.5 sm:px-2 sm:py-4 md:px-3 lg:px-4 sm:compact:py-3
                 cramped:min-h-0 cramped:flex-row cramped:justify-start cramped:gap-[12px] cramped:px-[16px] cramped:py-3 cramped:text-left
                 border ${category.borderColor}
                 font-body
@@ -78,7 +78,10 @@ function MoodGrid({ onSelect, selectedId }) {
                   Always two lines tall (3em at 1.5), a one-line label centred
                   within: the emoji then line up across a row, where a card
                   with a two-line label used to push its emoji up. The cards'
-                  minimum height already held two lines, so none grows. */}
+                  minimum height already held two lines, so none grows.
+                  Tablets pad the card 12px at the sides, not 16: the longest
+                  word, ပြည့်လျှံနေတဲ့အခါ, then fits on a line and its label
+                  takes two lines instead of three. */}
               <span className="grid place-items-center min-h-[3em] cramped:min-h-0 cramped:justify-items-start min-w-0 wrap-anywhere text-sm leading-normal text-balance">
                 {category.label}
               </span>
