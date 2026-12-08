@@ -33,7 +33,7 @@ export default function LetterHearts({ mood, current }) {
             aria-hidden="true"
             className={`
               transition-[width,height,color] duration-300 ease-smooth
-              ${isCurrent ? "size-3.5 text-dusty-rose" : `size-2.5 ${isRead ? "text-dusty-rose/50" : "text-dusty-rose"}`}
+              ${isCurrent ? "size-4 text-dusty-rose" : `size-3 ${isRead ? "text-dusty-rose/55" : "text-dusty-rose"}`}
             `}
           >
             <path
