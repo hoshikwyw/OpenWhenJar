@@ -8,12 +8,14 @@ export default function PageError() {
       <span className="text-6xl" aria-hidden="true">
         🫙
       </span>
-      <h1 className="font-heading text-3xl text-plum dark:text-moon text-balance">
+      <h1 className="font-heading text-3xl leading-normal text-plum dark:text-moon text-balance">
         {/* Each phrase wraps as one piece: left to itself the browser split
-            ဖွင့်မရ ("can't open") across two lines */}
+            ဖွင့်မရ ("can't open") across two lines. Line heights here are
+            Burmese ones (1.5 and 1.8): the defaults let marks touch between
+            lines */}
         <span className="inline-block">ပုလင်းလေး</span> <span className="inline-block">ဖွင့်မရ ဖြစ်သွားတယ်</span>
       </h1>
-      <p className="font-body text-ink-soft dark:text-moon-soft max-w-xs text-balance">
+      <p className="font-body leading-[1.8] text-ink-soft dark:text-moon-soft max-w-xs text-balance">
         ဒီစာမျက်နှာမှာ တစ်ခုခု မှားသွားတယ်။ ပြန်ဖွင့်ကြည့်ရင် များသောအားဖြင့် ပြန်ကောင်းသွားပါတယ်။
       </p>
       <button
