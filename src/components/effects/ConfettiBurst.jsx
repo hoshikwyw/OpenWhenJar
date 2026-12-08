@@ -75,8 +75,12 @@ export default function ConfettiBurst({ trigger, origin }) {
 
   if (pieces.length === 0) return null;
 
+  // Hidden in high contrast mode (Windows), like the floating emoji: each
+  // piece is text there and is drawn on a solid box. The jar opening and
+  // the moods appearing still say what happened. (Pieces leave on a timer,
+  // so hidden ones are not left behind.)
   return (
-    <div className="fixed inset-0 pointer-events-none z-50 overflow-hidden" aria-hidden="true">
+    <div className="fixed inset-0 pointer-events-none z-50 overflow-hidden forced-colors:hidden" aria-hidden="true">
       {pieces.map((piece) => (
         <span key={piece.id} style={piece.style}>
           {/* Sized on an inner span: on the piece itself, `scale` would also

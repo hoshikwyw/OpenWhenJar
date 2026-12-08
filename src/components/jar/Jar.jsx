@@ -104,9 +104,11 @@ function Jar({ isOpen, onClick }) {
 
       <JarArtwork isOpen={isOpen} />
 
+      {/* Not in high contrast mode (Windows): there each sparkle, being
+          text, sat on a solid box drawn over the glass */}
       {isOpen &&
         SPARKLES.map((sparkle) => (
-          <span key={sparkle.id} className="absolute text-gold pointer-events-none" style={sparkle.style} aria-hidden="true">
+          <span key={sparkle.id} className="absolute text-gold pointer-events-none forced-colors:hidden" style={sparkle.style} aria-hidden="true">
             ✦
           </span>
         ))}
