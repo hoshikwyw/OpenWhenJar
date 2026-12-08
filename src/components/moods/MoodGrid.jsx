@@ -74,8 +74,12 @@ function MoodGrid({ onSelect, selectedId }) {
               {/* 1.5, not tighter: Burmese marks above and below reach into the next line.
                   Allowed to shrink beside the emoji (min-w-0), and a word too
                   long for the card breaks rather than being cut off. Very large
-                  text (cramped) keeps the card padding in px for the same reason. */}
-              <span className="block min-w-0 wrap-anywhere text-sm leading-normal text-balance">
+                  text (cramped) keeps the card padding in px for the same reason.
+                  Always two lines tall (3em at 1.5), a one-line label centred
+                  within: the emoji then line up across a row, where a card
+                  with a two-line label used to push its emoji up. The cards'
+                  minimum height already held two lines, so none grows. */}
+              <span className="grid place-items-center min-h-[3em] cramped:min-h-0 cramped:justify-items-start min-w-0 wrap-anywhere text-sm leading-normal text-balance">
                 {category.label}
               </span>
 
