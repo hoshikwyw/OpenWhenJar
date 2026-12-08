@@ -6,6 +6,39 @@ import { useSound } from "@/hooks/useSound";
 const STAGGER_STEP_S = 0.06;
 const MAX_STAGGER_S = 0.5;
 
+/**
+ * A label as phrases, each kept whole on a line when it fits: split at its
+ * spaces, and before a closing "အခါ" or "ချိန်မှာ" ("when"). On a tablet,
+ * labels written without spaces, like အဖက်ခံချင်တဲ့အခါ, are a few px too
+ * wide for the card; the browser then broke them mid-word (အဖက်ခံ /
+ * ချင်တဲ့အခါ) where အဖက်ခံချင်တဲ့ / အခါ reads naturally.
+ *
+ * @returns {{ text: string, spaceBefore: boolean }[]}
+ */
+function labelPhrases(label) {
+  return label.split(" ").flatMap((word, i) =>
+    word
+      .split(/(?=(?:အခါ|ချိန်မှာ)$)/)
+      .filter(Boolean)
+      .map((text, j) => ({ text, spaceBefore: i > 0 && j === 0 })),
+  );
+}
+
+/** Each phrase is an inline-block: a line breaks between phrases first, and
+ *  inside one (wrap-anywhere) only when that phrase alone is too wide. */
+function Label({ text }) {
+  return (
+    <span>
+      {labelPhrases(text).map((phrase, i) => (
+        <span key={i}>
+          {phrase.spaceBefore && " "}
+          <span className="inline-block max-w-full">{phrase.text}</span>
+        </span>
+      ))}
+    </span>
+  );
+}
+
 function MoodGrid({ onSelect, selectedId }) {
   const { play } = useSound();
 
@@ -83,7 +116,7 @@ function MoodGrid({ onSelect, selectedId }) {
                   word, ပြည့်လျှံနေတဲ့အခါ, then fits on a line and its label
                   takes two lines instead of three. */}
               <span className="grid place-items-center min-h-[3em] cramped:min-h-0 cramped:justify-items-start min-w-0 wrap-anywhere text-sm leading-normal text-balance">
-                {category.label}
+                <Label text={category.label} />
               </span>
 
               {/* Shimmer sweep on hover */}
