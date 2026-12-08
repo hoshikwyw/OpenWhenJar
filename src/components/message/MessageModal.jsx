@@ -57,6 +57,8 @@ export default function MessageModal({ category, onClose }) {
     play("shuffle");
     setMessageIndex((current) => pickLetter(category, current));
     setHasShuffled(true);
+    // The next letter starts at its top, not wherever the last one was scrolled to
+    contentRef.current?.scrollTo({ top: 0 });
   };
 
   const message = messages[messageIndex];
