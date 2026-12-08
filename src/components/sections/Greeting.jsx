@@ -27,8 +27,10 @@ export default function Greeting() {
 
   return (
     <div className="text-center py-2 sm:py-4 compact:py-1 px-4 animate-fade-in">
+      {/* Tighter on short screens so a laptop fits without scrolling (one
+          line there), but not with very large text, where the title wraps */}
       <h1
-        className="reduce-motion-safe-text font-logo text-fluid-hero cramped:text-[min(var(--text-fluid-hero),14vw)] -mt-1 mb-3 compact:mb-2 leading-[1.55] compact:leading-[1.45] bg-clip-text text-transparent text-balance wrap-anywhere"
+        className="reduce-motion-safe-text font-logo text-fluid-hero cramped:text-[min(var(--text-fluid-hero),14vw)] -mt-1 mb-3 compact:mb-2 leading-[1.55] compact:leading-[1.45] cramped:leading-[1.55] bg-clip-text text-transparent text-balance wrap-anywhere"
         style={{
           backgroundImage: "var(--title-gradient)", // light and dark versions in base.css
           backgroundSize: "200% auto",
