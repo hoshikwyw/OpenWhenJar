@@ -137,7 +137,9 @@ export default function MessageModal({ category, onClose }) {
                 </span>
                 ဖွင့်ဖတ်ရန်…
               </span>
-              <span className="font-heading text-xl sm:text-2xl text-balance">{category.label}</span>
+              {/* leading-normal after the size: text-xl brings its own 1.4, too
+                  tight for Burmese when the title wraps */}
+              <span className="font-heading text-xl sm:text-2xl leading-normal text-balance">{category.label}</span>
             </h3>
           </div>
           {/* Ring follows the text colour: the header background changes per mood */}
@@ -194,7 +196,7 @@ export default function MessageModal({ category, onClose }) {
             <button
               type="button"
               onClick={handleShuffle}
-              className="flex items-center gap-2 pointer-coarse:min-h-11 pointer-coarse:-my-3 cramped:pointer-coarse:my-0 pointer-coarse:-mx-2 pointer-coarse:px-2 font-body text-sm text-ink-soft transition-colors hover:text-plum focus-ring rounded"
+              className="flex items-center gap-2 leading-normal pointer-coarse:min-h-11 pointer-coarse:-my-3 cramped:pointer-coarse:my-0 pointer-coarse:-mx-2 pointer-coarse:px-2 font-body text-sm text-ink-soft transition-colors hover:text-plum focus-ring rounded"
             >
               <ShuffleIcon />
               နောက်တစ်စောင်

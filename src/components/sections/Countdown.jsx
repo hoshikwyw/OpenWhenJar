@@ -84,7 +84,7 @@ export default function Countdown() {
       <div className="text-center py-2 sm:py-3 compact:py-1 px-4 cramped:px-0">
         {/* Opaque enough to read without a backdrop-filter — one less surface
             to re-blur every frame as particles drift past behind it */}
-        <p className={`${PANEL} inline-block max-w-full px-5 cramped:px-[16px] py-2 font-heading text-balance text-xl sm:text-2xl text-plum dark:text-moon`}>
+        <p className={`${PANEL} inline-block max-w-full px-5 cramped:px-[16px] py-2 font-heading text-balance text-xl sm:text-2xl leading-normal text-plum dark:text-moon`}>
           ဒီနေ့ပဲ ရောက်ပြီ <span aria-hidden="true">✨</span>
         </p>
       </div>
