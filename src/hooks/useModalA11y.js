@@ -20,8 +20,10 @@ const INERT_DELAY_MS = 400;
  * @param {React.RefObject<HTMLElement>} containerRef The dialog element. Its
  *   parent is the modal's overlay; everything beside that overlay is the page.
  * @param {() => void} onDismiss Must be referentially stable (useCallback).
+ * @param {React.RefObject<HTMLElement>} [initialFocusRef] Where focus starts,
+ *   inside the dialog; the dialog itself if left out.
  */
-export function useModalA11y(containerRef, onDismiss) {
+export function useModalA11y(containerRef, onDismiss, initialFocusRef) {
   // Noted while the modal first renders, before anything moves focus.
   const [opener] = useState(() => document.activeElement);
 
@@ -55,7 +57,7 @@ export function useModalA11y(containerRef, onDismiss) {
       documentElement.style.setProperty("--scrollbar-shift", `${shift}px`);
     }
 
-    container?.focus({ preventScroll: true });
+    (initialFocusRef?.current ?? container)?.focus({ preventScroll: true });
 
     // The page behind goes inert: out of reach of the keyboard and of a screen
     // reader's swipe, which aria-modal alone does not stop everywhere. Once
@@ -105,5 +107,5 @@ export function useModalA11y(containerRef, onDismiss) {
       documentElement.style.removeProperty("--scrollbar-shift");
       opener?.focus?.({ preventScroll: true });
     };
-  }, [containerRef, onDismiss, opener]);
+  }, [containerRef, onDismiss, opener, initialFocusRef]);
 }

@@ -22,6 +22,7 @@ export default function MessageModal({ category, onClose }) {
   const [hasShuffled, setHasShuffled] = useState(false);
 
   const dialogRef = useRef(null);
+  const contentRef = useRef(null);
   const isClosingRef = useRef(false);
   const { setTimer } = useTimers();
   const { play } = useSound();
@@ -49,7 +50,7 @@ export default function MessageModal({ category, onClose }) {
   // Back closes the letter instead of leaving the site; every other way of
   // closing goes through `dismiss`, which tidies that history entry away.
   const dismiss = useCloseOnBack(handleClose);
-  useModalA11y(dialogRef, dismiss);
+  useModalA11y(dialogRef, dismiss, contentRef);
 
   const handleShuffle = () => {
     if (!canShuffle) return;
@@ -150,8 +151,15 @@ export default function MessageModal({ category, onClose }) {
 
         {/* Content */}
         {/* min-h-0 lets this shrink inside the flex column instead of forcing
-            the footer off the bottom of short screens */}
-        <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain p-4 sm:p-6 cramped:p-[12px] space-y-4">
+            the footer off the bottom of short screens.
+            Focus starts here, so the arrow keys, Page Down and Space scroll a
+            long letter at once (from the dialog itself they did nothing). The
+            ring is inset: the dialog clips anything outside its edges. */}
+        <div
+          ref={contentRef}
+          tabIndex={0}
+          className="flex-1 min-h-0 overflow-y-auto overscroll-contain p-4 sm:p-6 cramped:p-[12px] space-y-4 focus-ring focus-visible:ring-inset"
+        >
           {/* Keyed so each message starts fresh — a playing voice note stops on shuffle */}
           <MessageBody key={messageIndex} message={message} />
         </div>
