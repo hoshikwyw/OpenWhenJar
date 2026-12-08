@@ -188,18 +188,20 @@ export default function JarArtwork({ isOpen }) {
 
       {/* Label */}
       {/* Paper label with a soft shadow so it sits on the glass, not in it.
-          Text is sized to stay legible on a phone: at the old 3.5 units the
-          second line rendered about 6px tall. */}
+          One line, as large as the label holds, and a heart. A second line
+          of words ("tap to open") drew at 7px on a phone and under 4px once
+          the jar shrinks open, too small to read in Burmese, and the hint
+          under the jar already says it. */}
       <rect x="29" y="71" width="42" height="25" rx="3" fill="#B08560" opacity="0.15" />
       <rect x="29" y="70" width="42" height="25" rx="3" fill="#FFF8EC" stroke="#D4A574" strokeWidth="0.8" />
       <rect x="31" y="72" width="38" height="21" rx="2" fill="none" stroke="#E8C9A4" strokeWidth="0.4" strokeDasharray="1.2 1" />
-      <text x="50" y="82" textAnchor="middle" fontSize="6" fontFamily="'Dancing Script', 'Padauk', cursive" fill="#6B4C5A" fontWeight="600">
+      <text x="50" y="80.5" textAnchor="middle" fontSize="7" fontFamily="'Dancing Script', 'Padauk', cursive" fill="#6B4C5A" fontWeight="600">
         ဖွင့်ဖတ်ရန်…
       </text>
-      {/* The invitation only makes sense until the jar has been opened */}
-      <text x="50" y="89.5" textAnchor="middle" fontSize="4.3" fontFamily="'Kalam', 'Padauk', cursive" fill="#6F5D55">
-        {isOpen ? "အချစ်နဲ့ လုပ်ထားတယ် ♡" : "နှိပ်ပြီး ဖွင့်ကြည့်ပါ"}
-      </text>
+      <path
+        d="M50,91.6 C47.6,90 46.4,88.8 46.4,87.8 C46.4,86.8 47.2,86.2 48,86.2 C48.8,86.2 49.6,86.7 50,87.4 C50.4,86.7 51.2,86.2 52,86.2 C52.8,86.2 53.6,86.8 53.6,87.8 C53.6,88.8 52.4,90 50,91.6 Z"
+        fill="#F4B6C2"
+      />
 
       {/* Ribbon bow */}
       <path d="M38,65 Q50,60 62,65" fill="none" stroke="#F4B6C2" strokeWidth="1.5" strokeLinecap="round" />
