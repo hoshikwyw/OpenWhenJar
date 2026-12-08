@@ -19,7 +19,7 @@ const LABELS = {
 
 /** Said aloud by screen readers, which do not re-read a focused button. */
 const ANNOUNCEMENTS = {
-  sent: "ပို့ပြီးပြီ။ မင်း ဒီမှာ ရောက်နေတာ သိသွားပြီ။",
+  sent: "ပို့ပြီးပြီ။ မမ ဒီမှာ ရောက်နေတာ ခိုင် သိသွားပြီ။",
   failed: "မပို့နိုင်ဘူး။ အင်တာနက်ကို စစ်ပြီး ထပ်စမ်းကြည့်ပါ။",
 };
 
@@ -30,9 +30,10 @@ async function notify() {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
+        // To ခိုင်, who wrote the jar: "မမ opened the jar and misses you".
         // <t:…:f> is Discord's timestamp: it shows in the reader's own time
         // zone and language, not in her phone's.
-        content: `💕 သူ ပုလင်းလေးကို ဖွင့်လိုက်ပြီ၊ မင်းကို သတိရနေတယ်! (<t:${Math.floor(Date.now() / 1000)}:f>)`,
+        content: `💕 မမ ပုလင်းလေးကို ဖွင့်လိုက်ပြီ၊ ခိုင့်ကို သတိရနေတယ်! (<t:${Math.floor(Date.now() / 1000)}:f>)`,
       }),
       signal: AbortSignal.timeout(SEND_TIMEOUT_MS),
     });

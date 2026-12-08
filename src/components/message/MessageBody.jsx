@@ -51,7 +51,7 @@ function Photo({ src }) {
       />
       <img
         src={assetUrl(src)}
-        alt="ကိုယ်တို့ရဲ့ အမှတ်တရ"
+        alt="ခိုင်တို့ရဲ့ အမှတ်တရ"
         loading="lazy"
         onError={handleError}
         /* Height follows the screen's height too, so on a landscape phone
