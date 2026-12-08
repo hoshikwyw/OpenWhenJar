@@ -92,7 +92,10 @@ export default function Countdown() {
   }
 
   return (
-    <div className="text-center py-2 sm:py-3 compact:py-1 px-4 cramped:px-0">
+    /* The bottom padding is 4px less than the top: it pays for the caption's
+       8px gap, so short laptop screens still fit without scrolling. (The top
+       padding stays: App.jsx lines the heart button up with the panel.) */
+    <div className="text-center pt-2 pb-1 sm:pt-3 sm:pb-2 compact:pt-1 compact:pb-0 px-4 cramped:px-0">
       {/* With very large text on a narrow phone (cramped) the four tiles
           sit two by two; in one row they ran off both sides of the screen */}
       <div className={`${PANEL} inline-flex cramped:grid cramped:grid-cols-2 cramped:gap-y-2 items-center gap-1 px-2 py-1.5 max-w-full`}>
@@ -118,7 +121,9 @@ export default function Countdown() {
           </div>
         ))}
       </div>
-      <p className="font-body text-[0.8125rem] text-ink-soft dark:text-moon-soft mt-1 text-balance">{COUNTDOWN_LABEL}</p>
+      {/* 8px below the panel: at 4px the marks Burmese puts above its letters
+          all but touched the panel's edge and shadow */}
+      <p className="font-body text-[0.8125rem] text-ink-soft dark:text-moon-soft mt-2 text-balance">{COUNTDOWN_LABEL}</p>
     </div>
   );
 }
