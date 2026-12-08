@@ -4,6 +4,7 @@ import { useModalA11y } from "@/hooks/useModalA11y";
 import { useSound } from "@/hooks/useSound";
 import { useTimers } from "@/hooks/useTimers";
 import { ShuffleIcon } from "@/components/ui/icons";
+import PhraseText from "@/components/ui/PhraseText";
 import { markRead, pickLetter } from "@/lib/readLetters";
 import LetterHearts from "./LetterHearts";
 import MessageBody from "./MessageBody";
@@ -139,7 +140,9 @@ export default function MessageModal({ category, onClose }) {
               </span>
               {/* leading-normal after the size: text-xl brings its own 1.4, too
                   tight for Burmese when the title wraps */}
-              <span className="font-heading text-xl sm:text-2xl leading-normal text-balance">{category.label}</span>
+              <span className="font-heading text-xl sm:text-2xl leading-normal text-balance">
+                <PhraseText text={category.label} />
+              </span>
             </h3>
           </div>
           {/* Ring follows the text colour: the header background changes per mood */}
