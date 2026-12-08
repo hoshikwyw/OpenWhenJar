@@ -104,20 +104,21 @@ export default function Countdown() {
                 above its letters (they touched the digits); taken from the
                 tile padding, so the panel stays the height App.jsx aligns
                 the heart button with */}
-            <div className="flex flex-col items-center gap-1 rounded-xl px-2 min-w-11">
+            <div className="flex flex-col items-center gap-0.5 rounded-xl px-2 min-w-11">
               <span className="font-heading text-xl sm:text-2xl leading-none text-plum dark:text-moon tabular-nums">
                 {String(value).padStart(2, "0")}
               </span>
               {/* Not letter-spaced: that pulls Burmese syllables apart. In rem
-                  (11px at the usual size) so it grows with her text setting */}
-              <span className="font-body text-[0.6875rem] leading-snug text-ink-soft dark:text-moon-soft">
+                  (12px at the usual size: smaller, Burmese marks blur) so it grows
+                  with her text setting */}
+              <span className="font-body text-xs leading-snug text-ink-soft dark:text-moon-soft">
                 {UNITS[unit]}
               </span>
             </div>
           </div>
         ))}
       </div>
-      <p className="font-body text-xs text-ink-soft dark:text-moon-soft mt-2 text-balance">{COUNTDOWN_LABEL}</p>
+      <p className="font-body text-[0.8125rem] text-ink-soft dark:text-moon-soft mt-1 text-balance">{COUNTDOWN_LABEL}</p>
     </div>
   );
 }

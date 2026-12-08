@@ -69,7 +69,7 @@ export default function AmbientMenu() {
           "
         >
           <div className="flex items-center justify-between gap-2 px-1.5 pb-2 mb-1.5 border-b border-blush/15">
-            <span aria-hidden="true" className="font-body text-xs text-ink-soft dark:text-moon-soft">
+            <span aria-hidden="true" className="font-body text-[0.8125rem] text-ink-soft dark:text-moon-soft">
               နောက်ခံအသံများ
             </span>
             {activeId && (
@@ -77,7 +77,7 @@ export default function AmbientMenu() {
                 type="button"
                 role="menuitem"
                 onClick={stopAll}
-                className="px-2 py-0.5 rounded-full text-xs font-body text-plum dark:text-moon hover:bg-blush/15 transition-colors focus-ring"
+                className="px-2 py-0.5 rounded-full text-[0.8125rem] font-body text-plum dark:text-moon hover:bg-blush/15 transition-colors focus-ring"
               >
                 ရပ်ရန်
               </button>

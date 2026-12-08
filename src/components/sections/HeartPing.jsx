@@ -109,7 +109,7 @@ export default function HeartPing() {
           {sent ? "💗" : "🤍"}
         </span>
         {/* Never wider than the screen: with very large text the words wrap */}
-        <span className="min-w-0 text-xs sm:text-sm text-balance">{LABELS[status]}</span>
+        <span className="min-w-0 text-sm text-balance">{LABELS[status]}</span>
 
         {isSending && <span className="absolute inset-0 rounded-full border-2 border-blush animate-ping" aria-hidden="true" />}
       </button>

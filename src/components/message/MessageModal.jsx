@@ -128,7 +128,7 @@ export default function MessageModal({ category, onClose }) {
                 title's two lines on a phone */}
             <h3 id={titleId} className={`flex flex-col min-w-0 leading-snug ${category.textColor}`}>
               {/* No letter-spacing: it pulls Burmese syllables apart */}
-              <span className="font-body text-xs sm:text-sm opacity-80 cramped:pr-[44px]">
+              <span className="font-body text-[0.8125rem] sm:text-sm opacity-80 cramped:pr-[44px]">
                 <span className="hidden cramped:inline" aria-hidden="true">
                   {category.emoji}{" "}
                 </span>

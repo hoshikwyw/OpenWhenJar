@@ -105,7 +105,7 @@ export default function VoiceNote({ src }) {
         {/* Wraps rather than truncating (with large text it shrank to "🎤 ."),
             and the time drops below it when both do not fit */}
         <div className="flex flex-wrap items-baseline justify-between gap-x-2">
-          <p className="min-w-0 font-body text-xs leading-normal text-ink-soft">🎤 ကိုယ့်ဆီက အသံစာ</p>
+          <p className="min-w-0 font-body text-[0.8125rem] leading-normal text-ink-soft">🎤 ကိုယ့်ဆီက အသံစာ</p>
           {timeLabel && (
             <span className="ml-auto shrink-0 whitespace-nowrap font-body text-xs text-ink-soft tabular-nums">{timeLabel}</span>
           )}
