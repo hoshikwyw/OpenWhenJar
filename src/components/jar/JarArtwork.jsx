@@ -95,16 +95,17 @@ const ITEM_COMPONENTS = {
 };
 
 /*
- * Closed, the jar is the hero: it takes the smaller of ~half the width and
+ * Closed, the jar is the hero: it takes the smaller of 56% of the width and
  * ~a quarter of the height, so it fills a tall phone, yet shrinks on short
- * laptops and landscape phones. Height comes from the viewBox aspect ratio.
+ * laptops and landscape phones. (At 46% of the width, a phone's jar sat
+ * small above 200px of empty screen; every phone still fits at 56%.) Height comes from the viewBox aspect ratio.
  * The cap is high enough for a portrait tablet: at 16rem an iPad's jar
  * stopped growing at a quarter of the screen, over empty space.
  *
  * Once open, the jar steps back to make room for the mood cards: it has done
  * its job, and on phones its full size pushed the moods below the fold.
  */
-const CLOSED_WIDTH = "w-[clamp(8rem,min(46vw,26svh),22rem)]";
+const CLOSED_WIDTH = "w-[clamp(8rem,min(56vw,26svh),22rem)]";
 // Open, the moods below are the point: on a short laptop screen the jar
 // steps back (14svh) so they, the countdown and "I was here" all fit.
 const OPEN_WIDTH = "w-[clamp(4.5rem,min(22vw,14svh),11rem)]";
