@@ -1,6 +1,7 @@
 import { memo } from "react";
 import { moods } from "@/lib/moods";
 import { useSound } from "@/hooks/useSound";
+import { hasNewLetters } from "@/lib/readLetters";
 import PhraseText from "@/components/ui/PhraseText";
 
 /** Stagger the entrance, but cap it so later cards do not lag noticeably. */
@@ -30,6 +31,8 @@ function MoodGrid({ onSelect, selectedId }) {
       <div className="mood-grid">
         {moods.map((category, i) => {
           const isSelected = selectedId === category.id;
+          // Checked on every render: the grid re-renders as a letter closes
+          const isNew = hasNewLetters(category);
 
           return (
             <button
@@ -43,12 +46,13 @@ function MoodGrid({ onSelect, selectedId }) {
                 boxShadow: isSelected ? `0 0 24px ${category.glowColor}` : undefined,
               }}
               className={`
-                mood-grid-item animate-pop-in group relative overflow-hidden isolate
+                mood-grid-item animate-pop-in group relative overflow-hidden isolate @container
                 ${category.color} ${category.textColor}
                 min-h-24 sm:min-h-[6.5rem] sm:compact:min-h-22
                 flex flex-col items-center justify-center
                 rounded-2xl p-2.5 sm:px-2 sm:py-4 md:px-3 lg:px-4 sm:compact:py-3
                 cramped:min-h-0 cramped:flex-row cramped:justify-start cramped:gap-[12px] cramped:px-[16px] cramped:py-3 cramped:text-left
+                ${isNew ? "cramped:pr-[34px]" : ""}
                 border ${category.borderColor}
                 font-body
                 shadow-soft inset-shadow-[0_1px_0_rgb(255_255_255/0.6)]
@@ -86,6 +90,26 @@ function MoodGrid({ onSelect, selectedId }) {
               <span className="grid place-items-center min-h-[3em] cramped:min-h-0 cramped:justify-items-start min-w-0 wrap-anywhere text-sm leading-normal text-balance">
                 <PhraseText text={category.label} />
               </span>
+
+              {/* A letter written since she read them all, and part of the
+                  card's name for screen readers. The word fits a card at least
+                  144px across inside (a container query: the card's own
+                  width); on a narrower one it covered the emoji, so a small
+                  dot instead. The dot too with very large text: in the card's
+                  row, the word squeezed the label to a letter per line. There
+                  it is kept small, in px, and the card's right padding makes
+                  room for it, so the label wraps before reaching it. */}
+              {isNew && (
+                <>
+                  <span
+                    aria-hidden="true"
+                    className="hidden @max-[143.98px]:block cramped:block absolute top-2 right-2 size-2.5 cramped:top-[14px] cramped:right-[14px] cramped:size-[12px] rounded-full bg-dusty-rose ring-2 ring-white/90 forced-colors:bg-[CanvasText]"
+                  />
+                  <span className="@max-[143.98px]:sr-only cramped:sr-only absolute top-1.5 right-1.5 rounded-full bg-white/85 px-2 text-xs leading-normal font-body text-plum-deep shadow-soft forced-colors:border">
+                    {" "}အသစ်
+                  </span>
+                </>
+              )}
 
               {/* Shimmer sweep on hover */}
               <span
