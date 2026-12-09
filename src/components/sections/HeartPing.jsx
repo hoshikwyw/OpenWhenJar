@@ -2,18 +2,19 @@ import { useState } from "react";
 import { WEBHOOK_URL } from "@/data/messages";
 import { useSound } from "@/hooks/useSound";
 import { useTimers } from "@/hooks/useTimers";
+import BurmeseText from "@/components/ui/BurmeseText";
 
 /** The heart beats at least this long, however fast Discord answers. */
 const ANIMATION_MS = 1500;
-/** How long "They know you're here!" stays before the button resets. */
+/** How long "ခိုင် knows you're here!" stays before the button resets. */
 const RESET_MS = 6000;
 /** Give up on a send that hangs (a weak signal), rather than beat forever. */
 const SEND_TIMEOUT_MS = 10000;
 
 const LABELS = {
   idle: "ဒီကို ရောက်ခဲ့တယ်",
-  sending: "ဒီကို ရောက်ခဲ့တယ်",
-  sent: "ရောက်နေတာ သိသွားပြီ!",
+  sending: "ခိုင့်ဆီ ပို့နေတယ်…",
+  sent: "ရောက်နေတာ ခိုင် သိသွားပြီ!",
   failed: "မပို့နိုင်ဘူး · ထပ်စမ်းပါ",
 };
 
@@ -110,7 +111,9 @@ export default function HeartPing() {
           {sent ? "💗" : "🤍"}
         </span>
         {/* Never wider than the screen: with very large text the words wrap */}
-        <span className="min-w-0 text-sm leading-normal text-balance">{LABELS[status]}</span>
+        <span className="min-w-0 text-sm leading-normal text-balance">
+          <BurmeseText text={LABELS[status]} />
+        </span>
 
         {isSending && <span className="absolute inset-0 rounded-full border-2 border-blush animate-ping" aria-hidden="true" />}
       </button>
