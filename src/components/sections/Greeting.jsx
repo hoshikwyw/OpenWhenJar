@@ -1,4 +1,5 @@
-import { PARTNER_NAME, SPECIAL_DAYS } from "@/data/messages";
+import { PARTNER_NAME } from "@/data/messages";
+import { todaysOccasion } from "@/lib/occasions";
 import { usePeriod } from "@/hooks/usePeriod";
 import BurmeseText from "@/components/ui/BurmeseText";
 import PhraseText from "@/components/ui/PhraseText";
@@ -76,33 +77,13 @@ function subtitleFor(periodId) {
   return lines[chosenLines[periodId]];
 }
 
-/**
- * Today's entry in SPECIAL_DAYS (messages.js), if any. An entry whose date
- * is not a real "MM-DD" is skipped, with a warning while developing.
- */
-const VALID_DAYS = (Array.isArray(SPECIAL_DAYS) ? SPECIAL_DAYS : []).filter((day) => {
-  const match = /^(\d{2})-(\d{2})$/.exec(day?.date ?? "");
-  // Checked against a leap year, so "02-29" counts
-  const real = match && new Date(2024, match[1] - 1, match[2]).getDate() === Number(match[2]);
-  const ok = Boolean(real && typeof day.title === "string" && day.title.trim());
-  if (!ok && import.meta.env.DEV) {
-    console.warn(`SPECIAL_DAYS: ${JSON.stringify(day)} needs a date like "02-14" and a title, so it is skipped. Check src/data/messages.js.`);
-  }
-  return ok;
-});
-
-function specialDay(now = new Date()) {
-  const today = `${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
-  return VALID_DAYS.find((day) => day.date === today);
-}
-
 export default function Greeting() {
   const periodId = usePeriod().id;
   // Looked up as the greeting renders, which it does again when the page is
   // reopened in a new part of the day
-  const special = specialDay();
-  const title = special?.title ?? GREETINGS[periodId].title;
-  const subtitle = special?.subtitle || subtitleFor(periodId);
+  const occasion = todaysOccasion();
+  const title = occasion?.title ?? GREETINGS[periodId].title;
+  const subtitle = occasion?.subtitle || subtitleFor(periodId);
 
   return (
     <div className="text-center py-2 sm:py-4 compact:py-1 px-4 animate-fade-in">

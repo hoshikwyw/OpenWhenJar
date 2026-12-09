@@ -14,7 +14,7 @@ A digital "Open When" letter jar for your long-distance partner. Tap the jar, pi
 - **Interactive sound effects** - Every tap responds: the jar opens with a sparkle arpeggio, mood cards pop, pages riffle when you shuffle. All synthesised in-browser, with a mute switch that remembers your choice
 - **"I Was Here" heart ping** - Send a notification to your partner via Discord webhook (the button appears once a webhook is set, and says so if a send fails)
 - **Countdown timer** - Live countdown to your next date or anniversary
-- **Time-based greetings** - Morning, afternoon, evening, and late-night greetings, with the page's light shifting to match; the line under each greeting changes every visit, and special days (her birthday, your anniversary, Valentine's Day) get their own greeting
+- **Time-based greetings** - Morning, afternoon, evening, and late-night greetings, with the page's light shifting to match; the line under each greeting changes every visit, and special days (her birthday, Valentine's Day) get their own greeting, and so does every 100th day together and each anniversary
 - **Dark mode** - Follows the phone's setting: a warm night version of each sky, with the letters still on light paper
 - **Floating particles** - Hearts, butterflies and sparkles drift across the background; stars and moons at night
 - **Cute animations** - Shimmer text, bouncy cards, breathing glow, staggered entrances
@@ -57,9 +57,19 @@ export const COUNTDOWN_DATE = "2027-02-14";
 export const COUNTDOWN_LABEL = "ခိုင်တို့ရဲ့ နောက်ထပ် ခရီးစဉ်အထိ ✨"; // "until our next adventure"
 ```
 
+### Set the day you got together
+
+With this set, the greeting celebrates on its own: every 100th day together ("ရက် ၁၀၀ ပြည့်ပြီ", day 200, … day 1000) and each anniversary ("၁ နှစ်ပြည့် မင်္ဂလာပါ"). Write it as year-month-day; leave it `""` to turn this off. If you got together on 29 February, the anniversary falls on the 28th in other years.
+
+```js
+export const TOGETHER_SINCE = "2024-03-21";
+```
+
+A day in `SPECIAL_DAYS` (below) wins if the two fall on the same date.
+
 ### Add special days
 
-On these days, every year, the greeting at the top says something special all day. Valentine's Day is set up already; add her birthday and your anniversary as month-day (`"MM-DD"`). The `subtitle` is optional: without it, the usual line shows.
+On these days, every year, the greeting at the top says something special all day. Valentine's Day is set up already; add her birthday and other days as month-day (`"MM-DD"`). The `subtitle` is optional: without it, the usual line shows.
 
 ```js
 export const SPECIAL_DAYS = [
@@ -217,6 +227,7 @@ src/
     assetUrl.js             # Makes "/photos/..." paths work when the site lives in a folder
     moods.js                # messages.js tidied: half-written moods are hidden, not fatal
     readLetters.js          # Remembers read letters; unread (and newly added) ones come first
+    occasions.js            # What today is: a special day, an anniversary or a 100th day together
     syllables.js            # Finds Burmese syllables a line must not split (ခို / င့်)
     warnMissing.js          # Dev-time console warning for a missing photo or voice note
   styles/

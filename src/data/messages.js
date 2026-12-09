@@ -22,13 +22,17 @@ export const PARTNER_NAME = "Babe"; // Her name for greetings
 export const COUNTDOWN_DATE = "2025-08-14";
 export const COUNTDOWN_LABEL = "ခိုင်တို့ရဲ့ နောက်ထပ် ခရီးစဉ်အထိ ✨";
 
+// The day you got together (YYYY-MM-DD). The greeting then celebrates each
+// anniversary ("၁ နှစ်ပြည့် မင်္ဂလာပါ") and every 100th day together
+// ("ရက် ၅၀၀ ပြည့်ပြီ"). Left as "", no milestones.
+export const TOGETHER_SINCE = "";
+
 // Special days, every year (month-day, "MM-DD"): all that day the greeting
-// at the top says this instead. Add her birthday and your anniversary;
+// at the top says this instead (before any milestone). Add her birthday;
 // `subtitle` is optional (without it, the usual lines).
 export const SPECIAL_DAYS = [
   { date: "02-14", title: "ချစ်သူများနေ့ မင်္ဂလာပါ", subtitle: "ဒီနေ့ရော နေ့တိုင်းရော ခိုင် မမကို ချစ်တယ် 💝" },
   // { date: "MM-DD", title: "မွေးနေ့ မင်္ဂလာပါ", subtitle: "ကမ္ဘာပေါ် ရောက်လာပေးလို့ ကျေးဇူးပါ မမ 🎂" },
-  // { date: "MM-DD", title: "နှစ်ပတ်လည် မင်္ဂလာပါ", subtitle: "ခိုင့်ဘဝထဲ ရောက်လာပေးလို့ ကျေးဇူးပါ 💞" },
 ];
 
 // Discord webhook URL for the "I Was Here" heart ping
