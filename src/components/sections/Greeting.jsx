@@ -1,29 +1,84 @@
 import { PARTNER_NAME } from "@/data/messages";
 import { usePeriod } from "@/hooks/usePeriod";
+import BurmeseText from "@/components/ui/BurmeseText";
 
 /** What to say in each part of the day (see lib/timeOfDay). The title is
- *  followed by her name. */
+ *  followed by her name; under it, one of the lines below, a different one
+ *  each time she opens the jar. */
 const GREETINGS = {
   morning: {
     title: "မင်္ဂလာနံနက်ခင်းပါ",
-    subtitle: "အချစ်လေးနဲ့ နေ့သစ်ကို စလိုက်ပါ 🌸",
+    subtitles: [
+      "အချစ်လေးနဲ့ နေ့သစ်ကို စလိုက်ပါ 🌸",
+      "နိုးလာပြီလား? ခိုင် မမကို သတိရနေတယ် ☀️",
+      "ဒီနေ့လည်း မမ ပြုံးနေပါစေ 🌷",
+      "မနက်တိုင်း မမကို အရင်ဆုံး သတိရတယ် 💕",
+    ],
   },
   afternoon: {
     title: "မင်္ဂလာနေ့လယ်ခင်းပါ",
-    subtitle: "ခဏနားနေတာလား? မမအတွက် တစ်ခုခု ရှိတယ် 💝",
+    subtitles: [
+      "ခဏနားနေတာလား? မမအတွက် တစ်ခုခု ရှိတယ် 💝",
+      "နေ့လယ်စာ စားပြီးပြီလား မမ? 🍱",
+      "ခဏ နားလိုက်ဦး၊ မမ ကြိုးစားနေတာ သိတယ် 💛",
+      "နေ့တစ်ဝက် ရောက်ပြီ၊ မမ တော်လိုက်တာ ✨",
+    ],
   },
   evening: {
     title: "မင်္ဂလာညနေခင်းပါ",
-    subtitle: "ချိုမြိန်တဲ့ တစ်ခုခုနဲ့ အနားယူလိုက်ပါ 🌅",
+    subtitles: [
+      "ချိုမြိန်တဲ့ တစ်ခုခုနဲ့ အနားယူလိုက်ပါ 🌅",
+      "ပင်ပန်းခဲ့လား? ခိုင့်ဆီမှာ ခဏ နားပါ 🫶",
+      "နေဝင်ချိန်တိုင်း မမကို လွမ်းတယ် 🧡",
+      "ဒီည မမ စိတ်အေးအေး နေပါစေ 🌸",
+    ],
   },
   night: {
     title: "ညနက်နေပြီနော်",
-    subtitle: "အိပ်မပျော်ဘူးလား? ခိုင် ဒီမှာ ရှိတယ် 🌙",
+    subtitles: [
+      "အိပ်မပျော်ဘူးလား? ခိုင် ဒီမှာ ရှိတယ် 🌙",
+      "ကြယ်တွေထက် မမက ပိုလင်းတယ် ✨",
+      "အိပ်မက်လှလှ မက်ပါစေ မမ 💜",
+      "အိပ်ခါနီး မမကို ချစ်တယ်လို့ ပြောချင်တယ် 🌙",
+    ],
   },
 };
 
+/** The line shown last time, per part of the day, so the next visit differs. */
+const LAST_LINE_KEY = "openjar-greeting";
+
+/** Chosen once per part of the day per visit: steady while she is here. */
+const chosenLines = {};
+
+/**
+ * This visit's line for a part of the day: picked at random, never the one
+ * she saw last time. Kept on her device only; if storage is unavailable
+ * (private browsing), any line will do.
+ */
+function subtitleFor(periodId) {
+  const lines = GREETINGS[periodId].subtitles;
+  if (!(periodId in chosenLines)) {
+    let last = {};
+    try {
+      last = JSON.parse(window.localStorage.getItem(LAST_LINE_KEY)) ?? {};
+    } catch {
+      // Unreadable or blocked: no memory of last time.
+    }
+    const choices = lines.map((_, i) => i).filter((i) => lines.length < 2 || i !== last[periodId]);
+    chosenLines[periodId] = choices[Math.floor(Math.random() * choices.length)];
+    try {
+      window.localStorage.setItem(LAST_LINE_KEY, JSON.stringify({ ...last, [periodId]: chosenLines[periodId] }));
+    } catch {
+      // Blocked: next time may repeat, which is fine.
+    }
+  }
+  return lines[chosenLines[periodId]];
+}
+
 export default function Greeting() {
-  const { title, subtitle } = GREETINGS[usePeriod().id];
+  const periodId = usePeriod().id;
+  const { title } = GREETINGS[periodId];
+  const subtitle = subtitleFor(periodId);
 
   return (
     <div className="text-center py-2 sm:py-4 compact:py-1 px-4 animate-fade-in">
@@ -48,7 +103,8 @@ export default function Greeting() {
         <span className="inline-block max-w-full">{title}</span> <span className="inline-block max-w-full">{PARTNER_NAME}</span>
       </h1>
       <p className="font-body text-fluid-lead text-ink-soft dark:text-moon-soft animate-fade-up [animation-delay:150ms] text-balance wrap-anywhere">
-        {subtitle}
+        {/* Never split mid-syllable: ခိုင့် could break as ခို / င့် */}
+        <BurmeseText text={subtitle} />
       </p>
     </div>
   );
