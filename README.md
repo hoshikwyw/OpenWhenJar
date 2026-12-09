@@ -14,7 +14,7 @@ A digital "Open When" letter jar for your long-distance partner. Tap the jar, pi
 - **Interactive sound effects** - Every tap responds: the jar opens with a sparkle arpeggio, mood cards pop, pages riffle when you shuffle. All synthesised in-browser, with a mute switch that remembers your choice
 - **"I Was Here" heart ping** - Send a notification to your partner via Discord webhook (the button appears once a webhook is set, and says so if a send fails)
 - **Countdown timer** - Live countdown to your next date or anniversary
-- **Time-based greetings** - Morning, afternoon, evening, and late-night greetings, with the page's light shifting to match; the line under each greeting changes every visit
+- **Time-based greetings** - Morning, afternoon, evening, and late-night greetings, with the page's light shifting to match; the line under each greeting changes every visit, and special days (her birthday, your anniversary, Valentine's Day) get their own greeting
 - **Dark mode** - Follows the phone's setting: a warm night version of each sky, with the letters still on light paper
 - **Floating particles** - Hearts, butterflies and sparkles drift across the background; stars and moons at night
 - **Cute animations** - Shimmer text, bouncy cards, breathing glow, staggered entrances
@@ -56,6 +56,19 @@ The label shows under the countdown. On the day itself the countdown says "ဒ�
 export const COUNTDOWN_DATE = "2027-02-14";
 export const COUNTDOWN_LABEL = "ခိုင်တို့ရဲ့ နောက်ထပ် ခရီးစဉ်အထိ ✨"; // "until our next adventure"
 ```
+
+### Add special days
+
+On these days, every year, the greeting at the top says something special all day. Valentine's Day is set up already; add her birthday and your anniversary as month-day (`"MM-DD"`). The `subtitle` is optional: without it, the usual line shows.
+
+```js
+export const SPECIAL_DAYS = [
+  { date: "02-14", title: "ချစ်သူများနေ့ မင်္ဂလာပါ", subtitle: "ဒီနေ့ရော နေ့တိုင်းရော ခိုင် မမကို ချစ်တယ် 💝" },
+  { date: "07-23", title: "မွေးနေ့ မင်္ဂလာပါ", subtitle: "ကမ္ဘာပေါ် ရောက်လာပေးလို့ ကျေးဇူးပါ မမ 🎂" }, // her birthday
+];
+```
+
+An entry with a date that is not a real month-day is skipped; while you run `npm run dev`, the browser console says which one.
 
 ### Add your own messages
 
