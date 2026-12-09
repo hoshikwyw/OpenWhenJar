@@ -12,8 +12,13 @@ import { applyTimeOfDay } from "./lib/timeOfDay";
 // with the app, and no visitor requests to a third party. Only the weights in
 // use; each file's unicode-range means only the needed alphabets download.
 import "@fontsource/pacifico/400.css"; // font-logo: the greeting
-import "@fontsource/kalam/400.css"; // font-body
-import "@fontsource/kalam/700.css";
+// Kalam's Latin letters only. Its Devanagari (Hindi) part also claims the
+// invisible joiner inside emoji such as 😮‍💨, so a letter with one made the
+// browser download 107kB of letters the page never shows; its
+// Latin-extended part, imported alone, was fetched on every visit. The app's
+// Kalam text is Burmese (from Padauk) and plain Latin.
+import "@fontsource/kalam/latin-400.css"; // font-body
+import "@fontsource/kalam/latin-700.css";
 import "@fontsource/dancing-script/400.css"; // font-heading
 import "@fontsource/dancing-script/600.css";
 import "@fontsource/indie-flower/400.css"; // font-note: the letter
