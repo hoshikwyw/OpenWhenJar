@@ -42,8 +42,10 @@ export default function App() {
       <ConfettiBurst trigger={reducedMotion ? 0 : confettiTrigger} origin={burstOrigin} />
 
       {/* Top padding drops the headline below the fixed sound controls until
-          the screen is wide enough for the two to sit side by side */}
-      <header className="relative z-10 w-full pt-14 md:pt-2 animate-fade-up">
+          the screen is wide enough for the two to sit side by side: from md,
+          or a phone turned sideways at 44rem or more (rem, so a larger text
+          setting needs a wider screen before the title moves up) */}
+      <header className="relative z-10 w-full pt-14 md:pt-2 landscape:min-[44rem]:pt-2 animate-fade-up">
         <Greeting />
       </header>
 
@@ -73,8 +75,10 @@ export default function App() {
 
           {/* Side by side on wide screens, so a laptop shows everything
               without scrolling; stacked on narrow ones. Hidden when empty
-              (no countdown, no heart) so it adds no gap. */}
-          <div className="empty:hidden flex flex-col lg:flex-row items-center lg:items-start justify-center gap-4 sm:gap-6 compact:gap-3 lg:gap-10 pb-4 sm:pb-6 lg:pb-2">
+              (no countdown, no heart) so it adds no gap. No padding below it
+              on a very short screen (a phone turned sideways), so the closed
+              page fits there. */}
+          <div className="empty:hidden flex flex-col lg:flex-row items-center lg:items-start justify-center gap-4 sm:gap-6 compact:gap-3 lg:gap-10 pb-4 sm:pb-6 lg:pb-2 [@media(max-height:30rem)]:pb-0">
             <Countdown />
 
             {/* "I was here" tells them the jar was opened, so it arrives with the
