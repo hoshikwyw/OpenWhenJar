@@ -5,18 +5,30 @@ import { useSound } from "@/hooks/useSound";
 import { useTimers } from "@/hooks/useTimers";
 import { ShuffleIcon } from "@/components/ui/icons";
 import PhraseText from "@/components/ui/PhraseText";
-import { markRead, pickLetter } from "@/lib/readLetters";
+import { completesMood, markRead, pickLetter } from "@/lib/readLetters";
+import BurmeseText from "@/components/ui/BurmeseText";
 import LetterHearts from "./LetterHearts";
 import MessageBody from "./MessageBody";
 
 const CLOSE_ANIMATION_MS = 300;
+
+/** Under the letter that completes a mood: the last one she had not seen. */
+const ALL_READ_NOTE = "မမ ဒီထဲက စာတွေ အားလုံး ဖတ်ပြီးသွားပြီ ✨ ဒါပေမဲ့ ခိုင့်အချစ်ကတော့ ဘယ်တော့မှ မကုန်ဘူးနော် 💕";
+
+/** A letter to show, and whether it is the one that completes the mood
+ *  (decided as it is picked: once it is marked read, it no longer would). */
+function nextLetter(mood, current) {
+  const index = pickLetter(mood, current);
+  return { index, completesMood: completesMood(mood, index) };
+}
 
 export default function MessageModal({ category, onClose }) {
   const { messages } = category;
   const canShuffle = messages.length > 1;
 
   // Letters she has not read yet come first (see lib/readLetters).
-  const [messageIndex, setMessageIndex] = useState(() => pickLetter(category));
+  const [letter, setLetter] = useState(() => nextLetter(category));
+  const messageIndex = letter.index;
   const [isVisible, setIsVisible] = useState(false);
   // Only after a shuffle: when the letter first opens, the screen reader
   // reads it from the dialog itself.
@@ -56,7 +68,7 @@ export default function MessageModal({ category, onClose }) {
   const handleShuffle = () => {
     if (!canShuffle) return;
     play("shuffle");
-    setMessageIndex((current) => pickLetter(category, current));
+    setLetter((current) => nextLetter(category, current.index));
     setHasShuffled(true);
     // The next letter starts at its top, not wherever the last one was scrolled to
     contentRef.current?.scrollTo({ top: 0 });
@@ -169,6 +181,12 @@ export default function MessageModal({ category, onClose }) {
         >
           {/* Keyed so each message starts fresh — a playing voice note stops on shuffle */}
           <MessageBody key={messageIndex} message={message} />
+          {/* Once only, the first time she reaches the end of this mood */}
+          {letter.completesMood && (
+            <p className="pt-1 text-center font-note text-sm sm:text-base leading-relaxed text-plum text-balance animate-fade-up">
+              <BurmeseText text={ALL_READ_NOTE} />
+            </p>
+          )}
         </div>
 
         {/* A new note appears without anything else changing, so a screen
@@ -181,6 +199,7 @@ export default function MessageModal({ category, onClose }) {
               message.audio && "အသံစာ ပါတယ်။",
               message.text,
               message.note,
+              letter.completesMood && ALL_READ_NOTE,
             ]
               .filter(Boolean)
               .join(" ")}

@@ -87,3 +87,12 @@ export function readIndexes(mood) {
   const { shown } = record(mood);
   return new Set(mood.messages.flatMap((message, i) => (shown.includes(letterKey(message)) ? [i] : [])));
 }
+
+/**
+ * Whether the letter at `index` is the last of this mood she had never
+ * seen: opening it completes the mood. Ask before it is marked read.
+ */
+export function completesMood(mood, index) {
+  const seen = readIndexes(mood);
+  return !seen.has(index) && seen.size === mood.messages.length - 1;
+}
