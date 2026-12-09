@@ -6,14 +6,15 @@ A digital "Open When" letter jar for your long-distance partner. Tap the jar, pi
 
 - **Interactive jar** - Tap to open with lid animation, confetti burst, and glowing pulse
 - **10 mood categories** - "Open when you need a hug", "...you're feeling sad", "...you need a laugh", and more
-- **Multiple messages per mood** - Shuffle through different messages each time
+- **Multiple messages per mood** - Shuffle through them at random, letters she hasn't seen first, never the same one twice in a row. Hearts under each letter show how many are left to find, and a little note says so when she has read them all
+- **New letters stand out** - Add a letter to a mood she has finished and its card gets a "အသစ်" ("new") marker until she reads it
 - **In Myanmar (Burmese)** - Every word in the app, the sample letters and the screen-reader labels, set in Padauk (bundled, so it looks the same on every phone and works offline). English names and digits keep the handwriting fonts
 - **Photo & voice note support** - Attach photos and audio recordings to any message
-- **Ambient sounds** - 7 built-in sounds: Rain, Ocean Waves, Lofi Chords, Lullaby (music box), Fireplace, Bird Song, and Wind Chimes
+- **Ambient sounds** - 7 built-in sounds: Rain, Ocean Waves, Music (soft lo-fi chords), Lullaby (music box), Fireplace, Bird Song, and Wind Chimes
 - **Interactive sound effects** - Every tap responds: the jar opens with a sparkle arpeggio, mood cards pop, pages riffle when you shuffle. All synthesised in-browser, with a mute switch that remembers your choice
 - **"I Was Here" heart ping** - Send a notification to your partner via Discord webhook (the button appears once a webhook is set, and says so if a send fails)
 - **Countdown timer** - Live countdown to your next date or anniversary
-- **Time-based greetings** - Morning, afternoon, evening, and late-night messages, with the page's light shifting to match
+- **Time-based greetings** - Morning, afternoon, evening, and late-night greetings, with the page's light shifting to match; the line under each greeting changes every visit
 - **Dark mode** - Follows the phone's setting: a warm night version of each sky, with the letters still on light paper
 - **Floating particles** - Hearts, butterflies and sparkles drift across the background; stars and moons at night
 - **Cute animations** - Shimmer text, bouncy cards, breathing glow, staggered entrances
@@ -37,6 +38,8 @@ All personalization lives in a single file: **`src/data/messages.js`**
 
 The app is in Burmese, so write your letters in Burmese too. Type them in **Unicode, not Zawgyi**: Zawgyi text shows as jumbled letters. While you run `npm run dev`, the browser console warns about any text that looks like Zawgyi.
 
+The letters call her **မမ** ("you") and the writer **ခိုင်** ("I"): ခိုင့် for "my" or "me", ခိုင်တို့ for "we". Keep to these in new letters (not မင်း and ကိုယ်).
+
 ### Set her name
 
 It ends the greeting at the top, as in "မင်္ဂလာနံနက်ခင်းပါ Babe". A Burmese name works as well as an English one.
@@ -51,19 +54,19 @@ The label shows under the countdown. On the day itself the countdown says "ဒ�
 
 ```js
 export const COUNTDOWN_DATE = "2027-02-14";
-export const COUNTDOWN_LABEL = "ကိုယ်တို့ရဲ့ နောက်ထပ် ခရီးစဉ်အထိ ✨"; // "until our next adventure"
+export const COUNTDOWN_LABEL = "ခိုင်တို့ရဲ့ နောက်ထပ် ခရီးစဉ်အထိ ✨"; // "until our next adventure"
 ```
 
 ### Add your own messages
 
-Each category has a `messages` array. Add as many as you want:
+Each category has a `messages` array. Add as many as you want; a letter added later is the next one she gets in that mood:
 
 ```js
 {
-  text: "မင်းကို အရမ်း သတိရတယ်။",       // the letter ("I miss you so much.")
+  text: "မမကို အရမ်း သတိရတယ်။",        // the letter ("I miss you so much.")
   photo: "/photos/your-photo.jpg",   // optional
   audio: "/audio/your-voice.mp3",    // optional
-  note: "မင်းအတွက် အမြဲ ရှိနေမယ်။",       // optional post-it ("I'll always be here for you.")
+  note: "မမအတွက် အမြဲ ရှိနေမယ်။",        // optional post-it ("I'll always be here for you.")
 }
 ```
 
@@ -80,9 +83,13 @@ Add an entry to `categories`. The card shows the `label`; the letter's header pu
   textColor: "text-plum-deep",
   borderColor: "border-peach",
   glowColor: "rgba(255, 224, 204, 0.6)",
-  messages: [{ text: "မင်း လုပ်နိုင်မယ်ဆိုတာ ကိုယ် သိသားပဲ!" }], // "I knew you could do it!"
+  messages: [{ text: "မမ လုပ်နိုင်မယ်ဆိုတာ ခိုင် သိသားပဲ!" }], // "I knew you could do it!"
 }
 ```
+
+### Change the greeting lines
+
+The line under the greeting is picked at random from four per part of the day, in `GREETINGS` in `src/components/sections/Greeting.jsx`. Add or change lines there; keep each short enough for one line on a laptop.
 
 ### Add photos and voice notes
 
@@ -103,7 +110,7 @@ To get a Discord notification when she opens the jar:
 export const WEBHOOK_URL = "https://discord.com/api/webhooks/...";
 ```
 
-The "I was here" button ("ဒီကို ရောက်ခဲ့တယ်") only shows up once this is set. It says "ရောက်နေတာ သိသွားပြီ!" ("They know you're here!") only after Discord accepts the message; if the send fails (no signal, say), it says "မပို့နိုင်ဘူး · ထပ်စမ်းပါ" and can be tapped again. The Discord message itself is in Burmese, with the time shown in your own time zone.
+The "I was here" button ("ဒီကို ရောက်ခဲ့တယ်") only shows up once this is set. While sending it says "ခိုင့်ဆီ ပို့နေတယ်…", and "ရောက်နေတာ ခိုင် သိသွားပြီ!" ("ခိုင် knows you're here!") only after Discord accepts the message; if the send fails (no signal, say), it says "မပို့နိုင်ဘူး · ထပ်စမ်းပါ" and can be tapped again. The Discord message itself is in Burmese, with the time shown in your own time zone.
 
 ## Privacy
 
@@ -153,7 +160,7 @@ src/
       JarArtwork.jsx        # The SVG drawing: lid, glass, drifting contents
       TapHint.jsx           # "Tap the jar" prompt shown before it opens
     moods/
-      MoodGrid.jsx          # Mood category cards
+      MoodGrid.jsx          # Mood category cards, marked "new" for a letter not yet seen
     message/
       MessageModal.jsx      # Message dialog: open/close, shuffle, header/footer
       MessageBody.jsx       # Photo, letter and sticky note for one message
@@ -164,7 +171,7 @@ src/
       SoundToggle.jsx       # Global mute switch
       AmbientMenu.jsx       # Ambient sound picker
     sections/
-      Greeting.jsx          # Time-based greeting with shimmer text
+      Greeting.jsx          # Time-based greeting, with a new line under it each visit
       Countdown.jsx         # Live countdown timer
       HeartPing.jsx         # "I was here" button with Discord webhook
     effects/
@@ -174,6 +181,8 @@ src/
       ErrorBoundary.jsx     # A part that breaks closes instead of blanking the page
       PageError.jsx         # "The jar got stuck" screen, with a reload button
       icons.jsx             # Small inline SVG icons
+      PhraseText.jsx        # Mood labels: wrap between phrases, not mid-word
+      BurmeseText.jsx       # Burmese text that never breaks a line mid-syllable
   hooks/
     useJarReveal.js         # Jar opening sequence (lid, confetti, mood reveal)
     useSound.js             # Sound effects + mute state
@@ -195,6 +204,7 @@ src/
     assetUrl.js             # Makes "/photos/..." paths work when the site lives in a folder
     moods.js                # messages.js tidied: half-written moods are hidden, not fatal
     readLetters.js          # Remembers read letters; unread (and newly added) ones come first
+    syllables.js            # Finds Burmese syllables a line must not split (ခို / င့်)
     warnMissing.js          # Dev-time console warning for a missing photo or voice note
   styles/
     index.css               # Entry: imports Tailwind and the files below
